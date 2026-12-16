@@ -1,0 +1,25 @@
+# Local OpenSearch data
+opensearch-data/
+
+# Environment & secrets
+.env
+.env.*
+
+# Dependencies & Python environments
+node_modules/
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# OS metadata
+.DS_Store
+Thumbs.db
+
+# IDEs & editors
+.vscode/
+.idea/
+*.swp
+*.swo
+*.sublime-project
+*.sublime-workspace

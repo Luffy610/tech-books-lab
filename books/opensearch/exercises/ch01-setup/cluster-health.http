@@ -1,0 +1,15 @@
+@baseUrl = http://localhost:9200
+
+### 1. Root cluster information
+# curl -s http://localhost:9200/
+GET {{baseUrl}}/
+Accept: application/json
+
+### 2. Cluster health overview
+# curl -s "http://localhost:9200/_cluster/health?pretty"
+GET {{baseUrl}}/_cluster/health?pretty
+Accept: application/json
+
+### 3. Node status table
+# curl -s "http://localhost:9200/_cat/nodes?v"
+GET {{baseUrl}}/_cat/nodes?v

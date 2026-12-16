@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chapter 01: Introduction to OpenSearch — tech-books-lab</title>
+  <link rel="stylesheet" href="../../../assets/css/theme.css" />
+  <script defer src="../../../assets/js/main.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../../../index.html">
+        <span class="brand-mark">&gt;_</span>
+        <span>tech-books-lab</span>
+      </a>
+      <div class="header-actions">
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle color theme">
+          🌙 Dark mode
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="../../../index.html">Bookshelf</a>
+      <span class="breadcrumb-sep">/</span>
+      <a href="./index.html">OpenSearch</a>
+      <span class="breadcrumb-sep">/</span>
+      <span class="breadcrumb-current">Ch 01: Introduction to OpenSearch</span>
+    </nav>
+
+    <header class="page-header">
+      <span class="eyebrow">Chapter 01</span>
+      <h1>Introduction to OpenSearch</h1>
+      <p class="page-subtitle">
+        Distributed search and analytics fundamentals: documents, indexes, shards, nodes, and clusters.
+      </p>
+    </header>
+
+    <section class="content-section" id="key-concepts">
+      <h2>1. Key Concepts</h2>
+      <ul>
+        <li>
+          <strong>Document:</strong> The basic unit of data stored in OpenSearch, represented as a JSON object
+          containing typed fields (text, keyword, numeric, dates, geo).
+        </li>
+        <li>
+          <strong>Index:</strong> A logical namespace of documents backed by an inverted index for fast full-text
+          search and column-oriented doc values for aggregations.
+        </li>
+        <li>
+          <strong>Shard (Primary &amp; Replica):</strong> Each index is split into one or more Apache Lucene instances
+          called shards. Primary shards hold authoritative writes; replica shards provide fault tolerance and extra read throughput.
+        </li>
+        <li>
+          <strong>Node &amp; Cluster:</strong> A running OpenSearch process is a node; one or more nodes sharing a
+          <code>cluster.name</code> coordinate shard placement and distributed queries.
+        </li>
+        <li>
+          <strong>OpenSearch Dashboards:</strong> The browser-based visualization and Dev Tools console running on
+          port <code>5601</code> against the OpenSearch REST API on port <code>9200</code>.
+        </li>
+      </ul>
+      <div class="callout">
+        <strong>Why single-node clusters report <code>yellow</code>:</strong> When an index defaults to 1 replica shard on
+        a 1-node cluster, primary shards are active but replica shards stay unassigned (OpenSearch never places a replica
+        on the same node as its primary).
+      </div>
+    </section>
+
+    <section class="content-section" id="visual-playground">
+      <h2>2. Architecture &amp; Visual Playground</h2>
+      <p>
+        High-level request flow from your local client or OpenSearch Dashboards into a single-node learning cluster:
+      </p>
+      <div class="playground-container">
+        <strong>Local Single-Node Request Path</strong>
+        <div class="diagram-grid">
+          <div class="diagram-node">
+            <strong>Client / REST</strong>
+            <span><code>curl</code> or <code>cluster-health.http</code> sending HTTP/JSON</span>
+          </div>
+          <div class="diagram-node">
+            <strong>Dashboards (:5601)</strong>
+            <span>Dev Tools UI forwarding queries to OpenSearch</span>
+          </div>
+          <div class="diagram-node">
+            <strong>Node (:9200)</strong>
+            <span>HTTP coordinator routing to local Lucene shards</span>
+          </div>
+          <div class="diagram-node">
+            <strong>Persistent Data</strong>
+            <span><code>./opensearch-data</code> volume storing index segments</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section" id="commands-snippets">
+      <h2>3. Commands &amp; Snippets</h2>
+      <p>Start the learning cluster and inspect its baseline health and node state:</p>
+      <div class="code-block">
+        <div class="code-header">
+          <span>bash</span>
+          <button class="copy-btn" type="button">Copy</button>
+        </div>
+        <pre><code># Start single-node OpenSearch + Dashboards
+docker compose -f books/opensearch/docker-compose.yml up -d
+
+# Inspect cluster metadata
+curl -s http://localhost:9200/
+
+# Check cluster health and node list
+curl -s "http://localhost:9200/_cluster/health?pretty"
+curl -s "http://localhost:9200/_cat/nodes?v"</code></pre>
+      </div>
+      <p>
+        Hands-on lab files:
+        <a href="../exercises/ch01-setup/README.md">Ch 01 Setup Instructions</a> &middot;
+        <a href="../exercises/ch01-setup/cluster-health.http">cluster-health.http</a> &middot;
+        <a href="../quizzes/ch01-quiz.html">Take Ch 01 Quiz</a>
+      </p>
+    </section>
+
+    <section class="content-section" id="takeaways">
+      <h2>4. Takeaways</h2>
+      <ol>
+        <li>OpenSearch exposes a JSON-over-HTTP REST API on port <code>9200</code> for indexing, search, and cluster management.</li>
+        <li>Indexes are abstractions over one or more Lucene-backed shards, enabling horizontal scaling across nodes.</li>
+        <li>Understanding cluster health states (<code>green</code>, <code>yellow</code>, <code>red</code>) is the fastest way to diagnose shard allocation issues.</li>
+      </ol>
+    </section>
+
+    <nav class="chapter-nav" aria-label="Chapter navigation">
+      <a class="btn btn-secondary is-disabled" aria-disabled="true" href="./index.html">&larr; Previous Chapter</a>
+      <a class="btn btn-secondary" href="./index.html">Table of Contents</a>
+      <a class="btn btn-primary" href="../quizzes/ch01-quiz.html">Chapter 01 Quiz &rarr;</a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <span>OpenSearch &middot; Chapter 01</span>
+    <a href="../../../index.html">Bookshelf</a>
+  </footer>
+</body>
+</html>

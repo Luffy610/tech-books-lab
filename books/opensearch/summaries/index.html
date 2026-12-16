@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OpenSearch — Chapter Summaries | tech-books-lab</title>
+  <link rel="stylesheet" href="../../../assets/css/theme.css" />
+  <script defer src="../../../assets/js/main.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../../../index.html">
+        <span class="brand-mark">&gt;_</span>
+        <span>tech-books-lab</span>
+      </a>
+      <div class="header-actions">
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle color theme">
+          🌙 Dark mode
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="../../../index.html">Bookshelf</a>
+      <span class="breadcrumb-sep">/</span>
+      <span class="breadcrumb-current">OpenSearch</span>
+    </nav>
+
+    <header class="page-header">
+      <span class="eyebrow">Book Workspace</span>
+      <h1>OpenSearch</h1>
+      <p class="page-subtitle">
+        Chapter summaries, architecture diagrams, self-check quizzes, and Docker-backed REST API exercises.
+      </p>
+    </header>
+
+    <section class="content-section">
+      <h2>Table of Contents</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Chapter</th>
+              <th>Topic</th>
+              <th>Status</th>
+              <th>Resources</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Ch 01</strong></td>
+              <td>Introduction to OpenSearch</td>
+              <td><span class="badge badge-progress">In Progress</span></td>
+              <td>
+                <div class="toc-links">
+                  <a class="btn btn-primary" href="./ch01-introduction.html">Summary</a>
+                  <a class="btn btn-secondary" href="../quizzes/ch01-quiz.html">Quiz</a>
+                  <a class="btn btn-secondary" href="../exercises/ch01-setup/README.md">Exercises</a>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="content-section">
+      <h2>Local Lab Quickstart</h2>
+      <p>
+        Run the single-node OpenSearch &amp; Dashboards stack from <code>books/opensearch/</code> before running
+        the chapter exercises:
+      </p>
+      <div class="code-block">
+        <div class="code-header">
+          <span>bash</span>
+          <button class="copy-btn" type="button">Copy</button>
+        </div>
+        <pre><code>cd books/opensearch
+docker compose up -d
+curl -s http://localhost:9200/_cluster/health?pretty</code></pre>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>OpenSearch &middot; tech-books-lab</span>
+    <a href="../../../index.html">&larr; Back to Bookshelf</a>
+  </footer>
+</body>
+</html>

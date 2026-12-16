@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chapter 01 Quiz: Introduction to OpenSearch — tech-books-lab</title>
+  <link rel="stylesheet" href="../../../assets/css/theme.css" />
+  <script defer src="../../../assets/js/main.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../../../index.html">
+        <span class="brand-mark">&gt;_</span>
+        <span>tech-books-lab</span>
+      </a>
+      <div class="header-actions">
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle color theme">
+          🌙 Dark mode
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="../../../index.html">Bookshelf</a>
+      <span class="breadcrumb-sep">/</span>
+      <a href="../summaries/index.html">OpenSearch</a>
+      <span class="breadcrumb-sep">/</span>
+      <a href="../summaries/ch01-introduction.html">Ch 01</a>
+      <span class="breadcrumb-sep">/</span>
+      <span class="breadcrumb-current">Quiz</span>
+    </nav>
+
+    <header class="page-header">
+      <span class="eyebrow">Self-Check Quiz</span>
+      <h1>Chapter 01: Introduction to OpenSearch</h1>
+      <p class="page-subtitle">
+        Test your understanding of OpenSearch cluster basics, shards, and health states.
+      </p>
+    </header>
+
+    <section data-quiz>
+      <div class="quiz-scorebar">
+        <strong id="quiz-score">Score: 0 / 3 (0 answered)</strong>
+        <button id="quiz-reset" class="btn btn-secondary" type="button">Reset Quiz</button>
+      </div>
+
+      <article
+        class="quiz-question"
+        data-correct="1"
+        data-explanation="OpenSearch listens on port 9200 for its HTTP/JSON REST API by default, while port 5601 is used by OpenSearch Dashboards."
+      >
+        <h3>1. Which default port exposes the OpenSearch HTTP REST API?</h3>
+        <div class="quiz-options">
+          <button class="quiz-option" type="button">A. 5601</button>
+          <button class="quiz-option" type="button">B. 9200</button>
+          <button class="quiz-option" type="button">C. 9300</button>
+          <button class="quiz-option" type="button">D. 8080</button>
+        </div>
+        <div class="quiz-feedback" role="status"></div>
+      </article>
+
+      <article
+        class="quiz-question"
+        data-correct="2"
+        data-explanation="Yellow means all primary shards are allocated and operational, but one or more replica shards are unassigned (common on a single-node cluster)."
+      >
+        <h3>2. What does a <code>yellow</code> cluster health status indicate?</h3>
+        <div class="quiz-options">
+          <button class="quiz-option" type="button">A. All primary and replica shards are assigned.</button>
+          <button class="quiz-option" type="button">B. One or more primary shards are missing.</button>
+          <button class="quiz-option" type="button">C. All primary shards are assigned, but some replica shards are unassigned.</button>
+          <button class="quiz-option" type="button">D. The cluster security plugin is disabled.</button>
+        </div>
+        <div class="quiz-feedback" role="status"></div>
+      </article>
+
+      <article
+        class="quiz-question"
+        data-correct="0"
+        data-explanation="Every OpenSearch shard is an independent Apache Lucene index instance that stores documents and executes local searches."
+      >
+        <h3>3. Under the hood, what search library powers each OpenSearch shard?</h3>
+        <div class="quiz-options">
+          <button class="quiz-option" type="button">A. Apache Lucene</button>
+          <button class="quiz-option" type="button">B. SQLite FTS5</button>
+          <button class="quiz-option" type="button">C. RocksDB</button>
+          <button class="quiz-option" type="button">D. Redisearch</button>
+        </div>
+        <div class="quiz-feedback" role="status"></div>
+      </article>
+    </section>
+
+    <nav class="chapter-nav" aria-label="Quiz navigation">
+      <a class="btn btn-secondary" href="../summaries/ch01-introduction.html">&larr; Back to Chapter 01 Summary</a>
+      <a class="btn btn-secondary" href="../summaries/index.html">OpenSearch TOC</a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <span>OpenSearch &middot; Chapter 01 Quiz</span>
+    <a href="../../../index.html">Bookshelf</a>
+  </footer>
+</body>
+</html>

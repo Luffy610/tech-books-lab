@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>tech-books-lab — Technical Book Summaries &amp; Labs</title>
+  <link rel="stylesheet" href="./assets/css/theme.css" />
+  <script defer src="./assets/js/main.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="./index.html">
+        <span class="brand-mark">&gt;_</span>
+        <span>tech-books-lab</span>
+      </a>
+      <div class="header-actions">
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle color theme">
+          🌙 Dark mode
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="eyebrow">Bookshelf &amp; Lab Companion</span>
+      <h1>tech-books-lab</h1>
+      <p>
+        Interactive HTML chapter summaries, architecture playgrounds, self-check quizzes,
+        and hands-on coding exercises from technical books.
+      </p>
+    </section>
+
+    <div class="section-heading">
+      <h2>Bookshelf</h2>
+    </div>
+
+    <!-- BOOK-GRID-START -->
+    <section class="book-grid" aria-label="Technical books">
+      <article class="book-card">
+        <div>
+          <div class="book-card-top">
+            <h3>OpenSearch</h3>
+            <span class="badge badge-progress">In Progress</span>
+          </div>
+          <p>
+            Search engine fundamentals, inverted indexes, cluster architecture, REST APIs,
+            and local Docker labs for OpenSearch &amp; OpenSearch Dashboards.
+          </p>
+        </div>
+
+        <div>
+          <div class="book-card-meta">
+            <span>1 chapter ready</span>
+            <span>&middot;</span>
+            <span>Docker lab + quiz</span>
+          </div>
+          <div class="book-card-actions" style="margin-top: 0.85rem;">
+            <a class="btn btn-primary" href="./books/opensearch/summaries/index.html">Open Summaries</a>
+            <a class="btn btn-secondary" href="./books/opensearch/quizzes/ch01-quiz.html">Ch 01 Quiz</a>
+          </div>
+        </div>
+      </article>
+    </section>
+    <!-- BOOK-GRID-END -->
+  </main>
+
+  <footer class="site-footer">
+    <span>tech-books-lab &middot; Static GitHub Pages Bookshelf</span>
+    <span>Relative paths enabled for local &amp; subpath hosting</span>
+  </footer>
+</body>
+</html>

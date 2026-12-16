@@ -4,7 +4,7 @@ Interactive HTML chapter summaries and hands-on coding exercises from technical 
 
 ## Live Site
 
-- **GitHub Pages (placeholder):** `https://<your-github-username>.github.io/tech-books-lab/`
+- **GitHub Pages:** https://luffy610.github.io/tech-books-lab/
 
 All HTML pages use relative asset and navigation links so the site works identically when opened locally or hosted under a GitHub Pages repository subpath (`/tech-books-lab/`).
 

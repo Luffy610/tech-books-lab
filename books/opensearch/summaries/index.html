@@ -1,93 +1,953 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>OpenSearch — Chapter Summaries | tech-books-lab</title>
-  <link rel="stylesheet" href="../../../assets/css/theme.css" />
-  <script defer src="../../../assets/js/main.js"></script>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Chapter 1: Overview of OpenSearch — 3D Revision Deck & Quiz</title>
+<style>
+  :root {
+    --bg: #070b14;
+    --surface: #0f172a;
+    --surface-2: #162038;
+    --border: rgba(56, 189, 248, 0.22);
+    --accent: #38bdf8;
+    --accent-2: #818cf8;
+    --accent-3: #34d399;
+    --warn: #fbbf24;
+    --danger: #f87171;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --code-bg: #050811;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    background: radial-gradient(circle at 15% 10%, #111c36 0%, #070b14 55%, #04060c 100%);
+    color: var(--text);
+    min-height: 100vh;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(56, 189, 248, 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(56, 189, 248, 0.04) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    position: relative;
+    z-index: 1;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 28px 20px 64px;
+  }
+
+  .breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 14px;
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+
+  .breadcrumb a {
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 600;
+  }
+
+  .breadcrumb a:hover {
+    text-decoration: underline;
+  }
+
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+    padding: 20px 24px;
+    background: rgba(15, 23, 42, 0.82);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45);
+  }
+
+  .badge-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 6px;
+  }
+
+  .badge {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(56, 189, 248, 0.14);
+    color: var(--accent);
+    border: 1px solid rgba(56, 189, 248, 0.3);
+  }
+
+  .badge.green {
+    background: rgba(52, 211, 153, 0.14);
+    color: var(--accent-3);
+    border-color: rgba(52, 211, 153, 0.3);
+  }
+
+  h1 {
+    font-size: clamp(1.45rem, 2.5vw, 2rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    background: linear-gradient(90deg, #ffffff, #7dd3fc, #a5b4fc);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .subtitle {
+    color: var(--muted);
+    font-size: 0.92rem;
+    margin-top: 2px;
+  }
+
+  .controls {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .btn {
+    background: var(--surface-2);
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 9px 14px;
+    border-radius: 10px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.2s ease;
+  }
+
+  .btn:hover {
+    border-color: var(--accent);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px rgba(56, 189, 248, 0.2);
+  }
+
+  .btn.primary {
+    background: linear-gradient(135deg, rgba(56, 189, 248, 0.25), rgba(129, 140, 248, 0.25));
+    border-color: rgba(56, 189, 248, 0.55);
+  }
+
+  .btn.success {
+    background: rgba(52, 211, 153, 0.16);
+    border-color: rgba(52, 211, 153, 0.45);
+    color: var(--accent-3);
+  }
+
+  .btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+  }
+
+  .tabs {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 22px;
+  }
+
+  .tab-btn {
+    background: rgba(15, 23, 42, 0.72);
+    color: var(--muted);
+    border: 1px solid var(--border);
+    padding: 10px 18px;
+    border-radius: 12px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .tab-btn.active {
+    color: var(--text);
+    background: rgba(56, 189, 248, 0.16);
+    border-color: var(--accent);
+    box-shadow: 0 0 20px rgba(56, 189, 248, 0.16);
+  }
+
+  .panel {
+    display: none;
+  }
+
+  .panel.active {
+    display: block;
+  }
+
+  /* Progress Bar */
+  .deck-meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+    padding: 14px 18px;
+    background: rgba(15, 23, 42, 0.78);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+  }
+
+  .progress-track {
+    flex: 1 1 240px;
+    height: 8px;
+    background: var(--surface-2);
+    border-radius: 999px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--accent), var(--accent-3));
+    transition: width 0.3s ease;
+  }
+
+  /* 3D Flashcard Stage */
+  .stage {
+    perspective: 1400px;
+    margin-bottom: 18px;
+  }
+
+  .card-3d {
+    position: relative;
+    width: 100%;
+    min-height: 320px;
+    transform-style: preserve-3d;
+    transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    cursor: pointer;
+  }
+
+  .card-3d.is-flipped {
+    transform: rotateY(180deg);
+  }
+
+  .card-face {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    background: linear-gradient(155deg, rgba(15, 23, 42, 0.96), rgba(22, 32, 56, 0.92));
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 30px 28px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 24px 50px rgba(0, 0, 0, 0.45);
+  }
+
+  .card-face.back {
+    transform: rotateY(180deg);
+    border-color: rgba(52, 211, 153, 0.4);
+  }
+
+  .card-topic {
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .card-face.back .card-topic {
+    color: var(--accent-3);
+  }
+
+  .card-question {
+    font-size: clamp(1.25rem, 2.2vw, 1.65rem);
+    font-weight: 700;
+    line-height: 1.35;
+    margin: 18px 0;
+  }
+
+  .card-answer {
+    font-size: 1.02rem;
+    color: var(--text);
+    margin: 14px 0;
+  }
+
+  .card-code {
+    background: var(--code-bg);
+    border: 1px solid rgba(148, 163, 184, 0.2);
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.85rem;
+    color: #bae6fd;
+    overflow-x: auto;
+    margin-top: 10px;
+  }
+
+  .card-hint {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+
+  .deck-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 24px;
+  }
+
+  .deck-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 12px;
+  }
+
+  .mini-card {
+    text-align: left;
+    padding: 14px;
+    background: rgba(15, 23, 42, 0.78);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    color: var(--text);
+    cursor: pointer;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+  }
+
+  .mini-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+  }
+
+  .mini-card.active {
+    border-color: var(--accent);
+    background: rgba(56, 189, 248, 0.12);
+  }
+
+  .mini-card.mastered {
+    border-color: rgba(52, 211, 153, 0.45);
+  }
+
+  .mini-card small {
+    display: block;
+    color: var(--muted);
+    margin-bottom: 4px;
+    font-size: 0.75rem;
+  }
+
+  /* Architecture Playground */
+  .arch-card {
+    background: rgba(15, 23, 42, 0.84);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px;
+  }
+
+  .arch-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 14px;
+    margin: 18px 0;
+  }
+
+  .arch-node {
+    padding: 16px;
+    border-radius: 14px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    cursor: pointer;
+    text-align: left;
+    color: var(--text);
+    transition: all 0.2s ease;
+  }
+
+  .arch-node:hover,
+  .arch-node.selected {
+    border-color: var(--accent);
+    box-shadow: 0 10px 24px rgba(56, 189, 248, 0.18);
+    transform: translateY(-2px);
+  }
+
+  .arch-node h3 {
+    font-size: 1rem;
+    color: var(--accent);
+    margin-bottom: 4px;
+  }
+
+  .arch-node p {
+    font-size: 0.84rem;
+    color: var(--muted);
+  }
+
+  .arch-detail {
+    padding: 16px 18px;
+    border-radius: 12px;
+    background: var(--code-bg);
+    border: 1px solid rgba(56, 189, 248, 0.26);
+    font-size: 0.94rem;
+  }
+
+  /* Quiz */
+  .quiz-box {
+    display: grid;
+    gap: 16px;
+  }
+
+  .quiz-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 18px;
+    background: rgba(15, 23, 42, 0.84);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+  }
+
+  .q-card {
+    background: rgba(15, 23, 42, 0.84);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px;
+  }
+
+  .q-card h3 {
+    font-size: 1.04rem;
+    margin-bottom: 12px;
+  }
+
+  .q-options {
+    display: grid;
+    gap: 8px;
+  }
+
+  .q-opt {
+    text-align: left;
+    padding: 11px 14px;
+    border-radius: 10px;
+    background: var(--surface-2);
+    color: var(--text);
+    border: 1px solid var(--border);
+    cursor: pointer;
+    font-size: 0.92rem;
+    transition: border-color 0.15s ease, background 0.15s ease;
+  }
+
+  .q-opt:hover:not(:disabled) {
+    border-color: var(--accent);
+  }
+
+  .q-opt:disabled {
+    cursor: default;
+  }
+
+  .q-opt.correct {
+    background: rgba(52, 211, 153, 0.16);
+    border-color: var(--accent-3);
+    color: #bbf7d0;
+    font-weight: 600;
+  }
+
+  .q-opt.wrong {
+    background: rgba(248, 113, 113, 0.16);
+    border-color: var(--danger);
+    color: #fecaca;
+  }
+
+  .q-feedback {
+    display: none;
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 0.88rem;
+  }
+
+  .q-feedback.show {
+    display: block;
+  }
+
+  .q-feedback.correct {
+    background: rgba(52, 211, 153, 0.12);
+    color: var(--accent-3);
+  }
+
+  .q-feedback.wrong {
+    background: rgba(248, 113, 113, 0.12);
+    color: var(--danger);
+  }
+
+  footer {
+    margin-top: 32px;
+    padding-top: 18px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 0.86rem;
+    color: var(--muted);
+  }
+
+  footer a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  footer a:hover {
+    text-decoration: underline;
+  }
+
+  @media (max-width: 640px) {
+    .card-face {
+      padding: 22px 18px;
+    }
+
+    .card-3d {
+      min-height: 360px;
+    }
+  }
+</style>
 </head>
 <body>
-  <header class="site-header">
-    <div class="header-inner">
-      <a class="brand" href="../../../index.html">
-        <span class="brand-mark">&gt;_</span>
-        <span>tech-books-lab</span>
-      </a>
-      <div class="header-actions">
-        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle color theme">
-          🌙 Dark mode
-        </button>
-      </div>
-    </div>
-  </header>
-
-  <main class="container">
+  <div class="container">
     <nav class="breadcrumb" aria-label="Breadcrumb">
       <a href="../../../index.html">Bookshelf</a>
-      <span class="breadcrumb-sep">/</span>
-      <span class="breadcrumb-current">OpenSearch</span>
+      <span>/</span>
+      <span>OpenSearch</span>
+      <span>/</span>
+      <span>Ch 01: 3D Revision Deck &amp; Quiz</span>
     </nav>
 
-    <header class="page-header">
-      <span class="eyebrow">Book Workspace</span>
-      <h1>OpenSearch</h1>
-      <p class="page-subtitle">
-        Chapter summaries, architecture diagrams, self-check quizzes, and Docker-backed REST API exercises.
-      </p>
+    <header>
+      <div>
+        <div class="badge-row">
+          <span class="badge">OpenSearch</span>
+          <span class="badge green">Chapter 01 &middot; In Progress</span>
+        </div>
+        <h1>Chapter 1: Overview of OpenSearch</h1>
+        <p class="subtitle">3D Flashcard Revision Deck, Cluster Architecture Explorer &amp; Quick Quiz</p>
+      </div>
+      <div class="controls">
+        <a class="btn" href="./ch01-introduction.html">Chapter Notes</a>
+        <a class="btn" href="../exercises/ch01-setup/README.md">Docker Lab</a>
+        <a class="btn" href="../quizzes/ch01-quiz.html">Full Quiz Page</a>
+      </div>
     </header>
 
-    <section class="content-section">
-      <h2>Table of Contents</h2>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Chapter</th>
-              <th>Topic</th>
-              <th>Status</th>
-              <th>Resources</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>Ch 01</strong></td>
-              <td>Introduction to OpenSearch</td>
-              <td><span class="badge badge-progress">In Progress</span></td>
-              <td>
-                <div class="toc-links">
-                  <a class="btn btn-primary" href="./ch01-introduction.html">Summary</a>
-                  <a class="btn btn-secondary" href="../quizzes/ch01-quiz.html">Quiz</a>
-                  <a class="btn btn-secondary" href="../exercises/ch01-setup/README.md">Exercises</a>
-                </div>
-              </td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
+    <div class="tabs" role="tablist" aria-label="Study views">
+      <button class="tab-btn active" type="button" data-tab="deck" role="tab" aria-selected="true">3D Revision Deck</button>
+      <button class="tab-btn" type="button" data-tab="arch" role="tab" aria-selected="false">Cluster Explorer</button>
+      <button class="tab-btn" type="button" data-tab="quiz" role="tab" aria-selected="false">Quick Quiz (4 Qs)</button>
+    </div>
 
-    <section class="content-section">
-      <h2>Local Lab Quickstart</h2>
-      <p>
-        Run the single-node OpenSearch &amp; Dashboards stack from <code>books/opensearch/</code> before running
-        the chapter exercises:
-      </p>
-      <div class="code-block">
-        <div class="code-header">
-          <span>bash</span>
-          <button class="copy-btn" type="button">Copy</button>
+    <!-- PANEL 1: 3D FLASHCARD DECK -->
+    <section id="panel-deck" class="panel active">
+      <div class="deck-meta">
+        <div>
+          <strong id="card-counter">Card 1 of 8</strong>
+          <span style="color: var(--muted); margin-left: 10px;" id="mastery-counter">0 / 8 mastered</span>
         </div>
-        <pre><code>cd books/opensearch
-docker compose up -d
-curl -s http://localhost:9200/_cluster/health?pretty</code></pre>
+        <div class="progress-track" aria-label="Mastery progress">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+        <button class="btn" id="reset-deck" type="button">Reset Deck</button>
+      </div>
+
+      <div class="stage">
+        <div class="card-3d" id="flashcard" tabindex="0" role="button" aria-label="Flip flashcard">
+          <div class="card-face front">
+            <div class="card-topic" id="front-topic">Core Concept</div>
+            <div class="card-question" id="front-question">Loading...</div>
+            <div class="card-hint">
+              <span>Click card or press Space / Enter to flip</span>
+              <span style="color: var(--accent);">Front &rarr;</span>
+            </div>
+          </div>
+          <div class="card-face back">
+            <div class="card-topic" id="back-topic">Answer &amp; Takeaway</div>
+            <div>
+              <div class="card-answer" id="back-answer"></div>
+              <pre class="card-code" id="back-code"></pre>
+            </div>
+            <div class="card-hint">
+              <span>Click to flip back</span>
+              <span style="color: var(--accent-3);">Back &crarr;</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="deck-actions">
+        <div class="controls">
+          <button class="btn" id="prev-card" type="button">&larr; Previous</button>
+          <button class="btn primary" id="flip-card" type="button">Flip Card</button>
+          <button class="btn" id="next-card" type="button">Next &rarr;</button>
+        </div>
+        <button class="btn success" id="mark-mastered" type="button">Mark Mastered</button>
+      </div>
+
+      <div class="deck-grid" id="deck-grid" aria-label="All cards"></div>
+    </section>
+
+    <!-- PANEL 2: ARCHITECTURE EXPLORER -->
+    <section id="panel-arch" class="panel">
+      <div class="arch-card">
+        <h2 style="margin-bottom: 6px;">Single-Node &amp; Cluster Request Flow</h2>
+        <p style="color: var(--muted); font-size: 0.92rem;">
+          Click any component below to inspect its role, default port, and learning-cluster behavior.
+        </p>
+
+        <div class="arch-grid">
+          <button class="arch-node selected" type="button" data-node="client">
+            <h3>REST Client / curl</h3>
+            <p>HTTP/JSON requests</p>
+          </button>
+          <button class="arch-node" type="button" data-node="dashboards">
+            <h3>OpenSearch Dashboards</h3>
+            <p>Port 5601 &middot; Dev Tools UI</p>
+          </button>
+          <button class="arch-node" type="button" data-node="node">
+            <h3>OpenSearch Node</h3>
+            <p>Port 9200 (HTTP) &middot; 9300 (Transport)</p>
+          </button>
+          <button class="arch-node" type="button" data-node="shards">
+            <h3>Lucene Shards</h3>
+            <p>Primary &amp; Replica segments</p>
+          </button>
+        </div>
+
+        <div class="arch-detail" id="arch-detail"></div>
       </div>
     </section>
-  </main>
 
-  <footer class="site-footer">
-    <span>OpenSearch &middot; tech-books-lab</span>
-    <a href="../../../index.html">&larr; Back to Bookshelf</a>
-  </footer>
+    <!-- PANEL 3: QUICK QUIZ -->
+    <section id="panel-quiz" class="panel">
+      <div class="quiz-box" id="quiz-box">
+        <div class="quiz-header">
+          <strong id="quiz-score">Score: 0 / 4 (0 answered)</strong>
+          <button class="btn" id="reset-quiz" type="button">Reset Quiz</button>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span>OpenSearch &middot; Chapter 01 Revision Deck</span>
+      <a href="../../../index.html">&larr; Back to Bookshelf</a>
+    </footer>
+  </div>
+
+<script>
+  (function () {
+    const cards = [
+      {
+        topic: "Origins & License",
+        question: "What is OpenSearch and how does it relate to Apache Lucene?",
+        answer: "OpenSearch is an Apache 2.0-licensed distributed search and analytics engine built on Apache Lucene (forked from Elasticsearch 7.10.2 & Kibana 7.10.2).",
+        code: "Client (JSON/HTTP) -> OpenSearch Coordinator -> Apache Lucene Shards"
+      },
+      {
+        topic: "Data Model",
+        question: "How is data structured inside an OpenSearch index?",
+        answer: "Data is stored as schema-flexible JSON documents grouped into an index. Each document has metadata (_index, _id) and a _source JSON payload.",
+        code: "PUT /books/_doc/1\n{ \"title\": \"OpenSearch\", \"chapter\": 1 }"
+      },
+      {
+        topic: "Inverted Index",
+        question: "Why can OpenSearch perform full-text search in milliseconds?",
+        answer: "Text fields are tokenized and stored in an inverted index mapping each term to the list of document IDs containing it, while doc values support fast sorting and aggregations.",
+        code: "\"search\" -> [doc_1, doc_4, doc_19]\n\"cluster\" -> [doc_2, doc_4]"
+      },
+      {
+        topic: "Shards",
+        question: "What is the difference between a primary shard and a replica shard?",
+        answer: "Each shard is an independent Lucene instance. Primary shards accept writes first and replicate changes; replica shards provide fault tolerance and scale read queries.",
+        code: "Index (1P, 1R): 1 Primary shard + 1 Replica copy"
+      },
+      {
+        topic: "Nodes & Cluster",
+        question: "How do nodes form an OpenSearch cluster?",
+        answer: "Nodes configured with the same cluster.name discover each other over transport port 9300. Nodes can serve cluster-manager, data, ingest, or coordinating roles.",
+        code: "discovery.type=single-node\ncluster.name=tech-books-lab-cluster"
+      },
+      {
+        topic: "Cluster Health",
+        question: "Why does a 1-node learning cluster turn YELLOW after you create an index?",
+        answer: "OpenSearch defaults to 1 replica per primary shard and refuses to place a replica on the same node as its primary. Primary shards are green, but replicas stay unassigned (yellow).",
+        code: "GET /_cluster/health?pretty\n\"status\": \"yellow\", \"unassigned_shards\": 1"
+      },
+      {
+        topic: "Ports",
+        question: "Which ports are used by OpenSearch REST API, node transport, and Dashboards?",
+        answer: "Port 9200 serves the HTTP/JSON REST API, port 9300 handles internal node-to-node transport, and port 5601 hosts OpenSearch Dashboards.",
+        code: "REST API:   http://localhost:9200\nDashboards: http://localhost:5601"
+      },
+      {
+        topic: "Cluster Inspection",
+        question: "Which REST endpoints quickly verify a fresh local cluster?",
+        answer: "GET / returns version and cluster metadata, GET /_cluster/health?pretty shows green/yellow/red state, and GET /_cat/nodes?v lists active nodes.",
+        code: "curl -s http://localhost:9200/_cluster/health?pretty\ncurl -s http://localhost:9200/_cat/nodes?v"
+      }
+    ];
+
+    const archInfo = {
+      client: "<strong>REST Client / curl:</strong> Sends JSON-over-HTTP requests to <code>http://localhost:9200</code>. See <code>books/opensearch/exercises/ch01-setup/cluster-health.http</code> for ready-to-run requests.",
+      dashboards: "<strong>OpenSearch Dashboards (:5601):</strong> Web UI providing Dev Tools Console, Index Management, and Visualizations. In <code>docker-compose.yml</code>, it connects internally to <code>http://opensearch-node1:9200</code>.",
+      node: "<strong>OpenSearch Node (:9200 / :9300):</strong> Single-node coordinator and data engine in our local lab (<code>-Xms512m -Xmx512m</code>, security plugin disabled for frictionless queries).",
+      shards: "<strong>Lucene Shards (./opensearch-data):</strong> Every index splits into primary and replica shards backed by Apache Lucene segments persisted on disk via the Docker bind volume."
+    };
+
+    const quizData = [
+      {
+        q: "1. Which port does OpenSearch expose for HTTP/JSON REST API requests?",
+        opts: ["5601", "9200", "9300", "27017"],
+        ans: 1,
+        exp: "Port 9200 serves the HTTP REST API, while 9300 is for inter-node transport and 5601 is OpenSearch Dashboards."
+      },
+      {
+        q: "2. What does a YELLOW status in /_cluster/health mean?",
+        opts: [
+          "All primary and replica shards are assigned",
+          "One or more primary shards are missing",
+          "All primary shards are assigned, but some replica shards are unassigned",
+          "Dashboards cannot reach OpenSearch"
+        ],
+        ans: 2,
+        exp: "Yellow indicates full data availability (all primary shards active) with missing replica redundancy—typical on a single-node cluster."
+      },
+      {
+        q: "3. Which structure enables OpenSearch to perform fast full-text keyword lookups?",
+        opts: ["B-Tree foreign key index", "Inverted index", "Hash ring ledger", "Write-ahead CSV log"],
+        ans: 1,
+        exp: "Apache Lucene builds an inverted index mapping tokenized terms directly to the document IDs that contain them."
+      },
+      {
+        q: "4. Where does our local docker-compose.yml persist OpenSearch index data?",
+        opts: ["./opensearch-data", "/tmp/os-cache", "Browser localStorage", "Port 9600 metrics buffer"],
+        ans: 0,
+        exp: "The compose file mounts ./opensearch-data to /usr/share/opensearch/data inside opensearch-node1."
+      }
+    ];
+
+    let currentIdx = 0;
+    const mastered = new Set();
+
+    const flashcard = document.getElementById("flashcard");
+    const frontTopic = document.getElementById("front-topic");
+    const frontQuestion = document.getElementById("front-question");
+    const backTopic = document.getElementById("back-topic");
+    const backAnswer = document.getElementById("back-answer");
+    const backCode = document.getElementById("back-code");
+    const cardCounter = document.getElementById("card-counter");
+    const masteryCounter = document.getElementById("mastery-counter");
+    const progressFill = document.getElementById("progress-fill");
+    const deckGrid = document.getElementById("deck-grid");
+    const markBtn = document.getElementById("mark-mastered");
+
+    function renderCard() {
+      const c = cards[currentIdx];
+      flashcard.classList.remove("is-flipped");
+      frontTopic.textContent = c.topic;
+      frontQuestion.textContent = c.question;
+      backTopic.textContent = c.topic + " — Answer";
+      backAnswer.textContent = c.answer;
+      backCode.textContent = c.code;
+      cardCounter.textContent = `Card ${currentIdx + 1} of ${cards.length}`;
+      masteryCounter.textContent = `${mastered.size} / ${cards.length} mastered`;
+      progressFill.style.width = `${Math.round((mastered.size / cards.length) * 100)}%`;
+
+      const isMastered = mastered.has(currentIdx);
+      markBtn.textContent = isMastered ? "Mastered ✓" : "Mark Mastered";
+      document.getElementById("prev-card").disabled = currentIdx === 0;
+      document.getElementById("next-card").disabled = currentIdx === cards.length - 1;
+
+      renderMiniGrid();
+    }
+
+    function renderMiniGrid() {
+      deckGrid.innerHTML = "";
+      cards.forEach(function (c, i) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "mini-card" + (i === currentIdx ? " active" : "") + (mastered.has(i) ? " mastered" : "");
+        btn.innerHTML = `<small>Card ${i + 1} &middot; ${c.topic}${mastered.has(i) ? " ✓" : ""}</small><strong>${c.question}</strong>`;
+        btn.addEventListener("click", function () {
+          currentIdx = i;
+          renderCard();
+        });
+        deckGrid.appendChild(btn);
+      });
+    }
+
+    function toggleFlip() {
+      flashcard.classList.toggle("is-flipped");
+    }
+
+    flashcard.addEventListener("click", toggleFlip);
+    flashcard.addEventListener("keydown", function (e) {
+      if (e.key === " " || e.key === "Enter") {
+        e.preventDefault();
+        toggleFlip();
+      }
+    });
+
+    document.getElementById("flip-card").addEventListener("click", toggleFlip);
+    document.getElementById("prev-card").addEventListener("click", function () {
+      if (currentIdx > 0) {
+        currentIdx -= 1;
+        renderCard();
+      }
+    });
+    document.getElementById("next-card").addEventListener("click", function () {
+      if (currentIdx < cards.length - 1) {
+        currentIdx += 1;
+        renderCard();
+      }
+    });
+    markBtn.addEventListener("click", function () {
+      if (mastered.has(currentIdx)) {
+        mastered.delete(currentIdx);
+      } else {
+        mastered.add(currentIdx);
+      }
+      renderCard();
+    });
+    document.getElementById("reset-deck").addEventListener("click", function () {
+      mastered.clear();
+      currentIdx = 0;
+      renderCard();
+    });
+
+    // Tabs
+    const tabBtns = document.querySelectorAll(".tab-btn");
+    const panels = {
+      deck: document.getElementById("panel-deck"),
+      arch: document.getElementById("panel-arch"),
+      quiz: document.getElementById("panel-quiz")
+    };
+
+    tabBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        const target = btn.getAttribute("data-tab");
+        tabBtns.forEach(function (b) {
+          const active = b === btn;
+          b.classList.toggle("active", active);
+          b.setAttribute("aria-selected", String(active));
+        });
+        Object.keys(panels).forEach(function (k) {
+          panels[k].classList.toggle("active", k === target);
+        });
+      });
+    });
+
+    // Architecture Explorer
+    const archDetail = document.getElementById("arch-detail");
+    const archNodes = document.querySelectorAll(".arch-node");
+    function selectArch(key) {
+      archNodes.forEach(function (n) {
+        n.classList.toggle("selected", n.getAttribute("data-node") === key);
+      });
+      archDetail.innerHTML = archInfo[key];
+    }
+    archNodes.forEach(function (n) {
+      n.addEventListener("click", function () {
+        selectArch(n.getAttribute("data-node"));
+      });
+    });
+    selectArch("client");
+
+    // Quiz
+    const quizBox = document.getElementById("quiz-box");
+    const quizScore = document.getElementById("quiz-score");
+    const quizAnswers = new Map();
+
+    function updateQuizScore() {
+      let correct = 0;
+      quizAnswers.forEach(function (ok) { if (ok) correct += 1; });
+      quizScore.textContent = `Score: ${correct} / ${quizData.length} (${quizAnswers.size} answered)`;
+    }
+
+    function buildQuiz() {
+      quizAnswers.clear();
+      quizBox.querySelectorAll(".q-card").forEach(function (el) { el.remove(); });
+      quizData.forEach(function (item, qIdx) {
+        const card = document.createElement("article");
+        card.className = "q-card";
+        const title = document.createElement("h3");
+        title.textContent = item.q;
+        card.appendChild(title);
+
+        const optsWrap = document.createElement("div");
+        optsWrap.className = "q-options";
+        const fb = document.createElement("div");
+        fb.className = "q-feedback";
+
+        item.opts.forEach(function (optText, oIdx) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "q-opt";
+          btn.textContent = optText;
+          btn.addEventListener("click", function () {
+            if (quizAnswers.has(qIdx)) return;
+            const ok = oIdx === item.ans;
+            quizAnswers.set(qIdx, ok);
+            optsWrap.querySelectorAll(".q-opt").forEach(function (b, idx) {
+              b.disabled = true;
+              if (idx === item.ans) b.classList.add("correct");
+              else if (idx === oIdx && !ok) b.classList.add("wrong");
+            });
+            fb.classList.add("show", ok ? "correct" : "wrong");
+            fb.textContent = (ok ? "Correct! " : "Not quite. ") + item.exp;
+            updateQuizScore();
+          });
+          optsWrap.appendChild(btn);
+        });
+
+        card.appendChild(optsWrap);
+        card.appendChild(fb);
+        quizBox.appendChild(card);
+      });
+      updateQuizScore();
+    }
+
+    document.getElementById("reset-quiz").addEventListener("click", buildQuiz);
+
+    renderCard();
+    buildQuiz();
+  })();
+</script>
 </body>
 </html>

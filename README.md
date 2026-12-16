@@ -26,14 +26,11 @@ tech-books-lab/
         ├── README.md
         ├── docker-compose.yml
         ├── summaries/
-        │   ├── index.html
-        │   └── ch01-introduction.html
-        ├── exercises/
-        │   └── ch01-setup/
-        │       ├── README.md
-        │       └── cluster-health.http
-        └── quizzes/
-            └── ch01-quiz.html
+        │   └── index.html
+        └── exercises/
+            └── ch01-setup/
+                ├── README.md
+                └── cluster-health.http
 ```
 
 ## Reading Tracker

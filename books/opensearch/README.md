@@ -6,7 +6,7 @@ Hands-on chapter summaries, interactive quizzes, and REST API exercises for lear
 
 | Chapter | Title | Status | Summary | Exercise | Quiz |
 | :---: | :--- | :--- | :--- | :--- | :--- |
-| 01 | Introduction to OpenSearch | In Progress | [ch01-introduction.html](./summaries/ch01-introduction.html) | [ch01-setup](./exercises/ch01-setup/README.md) | [ch01-quiz.html](./quizzes/ch01-quiz.html) |
+| 01 | Overview of OpenSearch (3D Deck &amp; 10-Q Quiz) | In Progress | [summaries/index.html](./summaries/index.html) | [ch01-setup](./exercises/ch01-setup/README.md) | Built into [summaries/index.html](./summaries/index.html) |
 
 ## Local Docker Stack
 

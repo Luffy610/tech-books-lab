@@ -51,26 +51,6 @@
     padding: 28px 20px 64px;
   }
 
-  .breadcrumb {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px;
-    margin-bottom: 14px;
-    font-size: 0.85rem;
-    color: var(--muted);
-  }
-
-  .breadcrumb a {
-    color: var(--accent);
-    text-decoration: none;
-    font-weight: 600;
-  }
-
-  .breadcrumb a:hover {
-    text-decoration: underline;
-  }
-
   header {
     display: flex;
     flex-wrap: wrap;
@@ -143,811 +123,1092 @@
     font-weight: 600;
     cursor: pointer;
     text-decoration: none;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
     transition: all 0.2s ease;
   }
 
   .btn:hover {
     border-color: var(--accent);
     transform: translateY(-1px);
-    box-shadow: 0 6px 18px rgba(56, 189, 248, 0.2);
+    box-shadow: 0 6px 18px rgba(56, 189, 248, 0.18);
   }
 
-  .btn.primary {
+  .btn.active {
     background: linear-gradient(135deg, rgba(56, 189, 248, 0.25), rgba(129, 140, 248, 0.25));
-    border-color: rgba(56, 189, 248, 0.55);
-  }
-
-  .btn.success {
-    background: rgba(52, 211, 153, 0.16);
-    border-color: rgba(52, 211, 153, 0.45);
-    color: var(--accent-3);
-  }
-
-  .btn:disabled {
-    opacity: 0.45;
-    cursor: not-allowed;
-    transform: none;
-    box-shadow: none;
+    border-color: var(--accent);
+    color: #fff;
   }
 
   .tabs {
     display: flex;
-    gap: 10px;
-    flex-wrap: wrap;
-    margin-bottom: 22px;
-  }
-
-  .tab-btn {
-    background: rgba(15, 23, 42, 0.72);
-    color: var(--muted);
-    border: 1px solid var(--border);
-    padding: 10px 18px;
-    border-radius: 12px;
-    font-size: 0.9rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all 0.2s ease;
-  }
-
-  .tab-btn.active {
-    color: var(--text);
-    background: rgba(56, 189, 248, 0.16);
-    border-color: var(--accent);
-    box-shadow: 0 0 20px rgba(56, 189, 248, 0.16);
-  }
-
-  .panel {
-    display: none;
-  }
-
-  .panel.active {
-    display: block;
-  }
-
-  /* Progress Bar */
-  .deck-meta {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 16px;
-    padding: 14px 18px;
-    background: rgba(15, 23, 42, 0.78);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-  }
-
-  .progress-track {
-    flex: 1 1 240px;
-    height: 8px;
-    background: var(--surface-2);
-    border-radius: 999px;
-    overflow: hidden;
-    border: 1px solid rgba(255, 255, 255, 0.06);
-  }
-
-  .progress-fill {
-    height: 100%;
-    width: 0%;
-    background: linear-gradient(90deg, var(--accent), var(--accent-3));
-    transition: width 0.3s ease;
-  }
-
-  /* 3D Flashcard Stage */
-  .stage {
-    perspective: 1400px;
-    margin-bottom: 18px;
-  }
-
-  .card-3d {
-    position: relative;
-    width: 100%;
-    min-height: 320px;
-    transform-style: preserve-3d;
-    transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
-    cursor: pointer;
-  }
-
-  .card-3d.is-flipped {
-    transform: rotateY(180deg);
-  }
-
-  .card-face {
-    position: absolute;
-    inset: 0;
-    backface-visibility: hidden;
-    -webkit-backface-visibility: hidden;
-    background: linear-gradient(155deg, rgba(15, 23, 42, 0.96), rgba(22, 32, 56, 0.92));
-    border: 1px solid var(--border);
-    border-radius: 20px;
-    padding: 30px 28px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    box-shadow: 0 24px 50px rgba(0, 0, 0, 0.45);
-  }
-
-  .card-face.back {
-    transform: rotateY(180deg);
-    border-color: rgba(52, 211, 153, 0.4);
-  }
-
-  .card-topic {
-    font-size: 0.78rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--accent);
-  }
-
-  .card-face.back .card-topic {
-    color: var(--accent-3);
-  }
-
-  .card-question {
-    font-size: clamp(1.25rem, 2.2vw, 1.65rem);
-    font-weight: 700;
-    line-height: 1.35;
-    margin: 18px 0;
-  }
-
-  .card-answer {
-    font-size: 1.02rem;
-    color: var(--text);
-    margin: 14px 0;
-  }
-
-  .card-code {
-    background: var(--code-bg);
-    border: 1px solid rgba(148, 163, 184, 0.2);
-    border-radius: 10px;
-    padding: 12px 14px;
-    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-    font-size: 0.85rem;
-    color: #bae6fd;
+    gap: 8px;
     overflow-x: auto;
-    margin-top: 10px;
-  }
-
-  .card-hint {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-size: 0.82rem;
-    color: var(--muted);
-  }
-
-  .deck-actions {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 10px;
+    padding-bottom: 8px;
     margin-bottom: 24px;
   }
 
-  .deck-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-    gap: 12px;
-  }
-
-  .mini-card {
-    text-align: left;
-    padding: 14px;
-    background: rgba(15, 23, 42, 0.78);
-    border: 1px solid var(--border);
+  .tab {
+    white-space: nowrap;
+    padding: 10px 16px;
     border-radius: 12px;
-    color: var(--text);
-    cursor: pointer;
-    transition: border-color 0.2s ease, transform 0.2s ease;
-  }
-
-  .mini-card:hover {
-    border-color: var(--accent);
-    transform: translateY(-2px);
-  }
-
-  .mini-card.active {
-    border-color: var(--accent);
-    background: rgba(56, 189, 248, 0.12);
-  }
-
-  .mini-card.mastered {
-    border-color: rgba(52, 211, 153, 0.45);
-  }
-
-  .mini-card small {
-    display: block;
+    background: rgba(15, 23, 42, 0.65);
+    border: 1px solid rgba(148, 163, 184, 0.18);
     color: var(--muted);
-    margin-bottom: 4px;
-    font-size: 0.75rem;
-  }
-
-  /* Architecture Playground */
-  .arch-card {
-    background: rgba(15, 23, 42, 0.84);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 24px;
-  }
-
-  .arch-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-    gap: 14px;
-    margin: 18px 0;
-  }
-
-  .arch-node {
-    padding: 16px;
-    border-radius: 14px;
-    background: var(--surface-2);
-    border: 1px solid var(--border);
+    font-weight: 600;
+    font-size: 0.88rem;
     cursor: pointer;
-    text-align: left;
-    color: var(--text);
     transition: all 0.2s ease;
   }
 
-  .arch-node:hover,
-  .arch-node.selected {
-    border-color: var(--accent);
-    box-shadow: 0 10px 24px rgba(56, 189, 248, 0.18);
-    transform: translateY(-2px);
+  .tab:hover { color: var(--text); border-color: rgba(56, 189, 248, 0.4); }
+
+  .tab.active {
+    background: linear-gradient(135deg, #0284c7, #4f46e5);
+    color: #fff;
+    border-color: transparent;
+    box-shadow: 0 8px 20px rgba(2, 132, 199, 0.35);
   }
 
-  .arch-node h3 {
-    font-size: 1rem;
-    color: var(--accent);
-    margin-bottom: 4px;
-  }
-
-  .arch-node p {
-    font-size: 0.84rem;
-    color: var(--muted);
-  }
-
-  .arch-detail {
-    padding: 16px 18px;
-    border-radius: 12px;
-    background: var(--code-bg);
-    border: 1px solid rgba(56, 189, 248, 0.26);
-    font-size: 0.94rem;
-  }
-
-  /* Quiz */
-  .quiz-box {
+  .grid-2 {
     display: grid;
-    gap: 16px;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 20px;
   }
 
-  .quiz-header {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-    padding: 14px 18px;
-    background: rgba(15, 23, 42, 0.84);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-  }
+  .card-3d-wrap { perspective: 1100px; }
 
-  .q-card {
-    background: rgba(15, 23, 42, 0.84);
+  .card-3d {
+    background: linear-gradient(160deg, rgba(22, 32, 56, 0.9), rgba(11, 17, 32, 0.95));
     border: 1px solid var(--border);
     border-radius: 16px;
+    padding: 22px;
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.4);
+    transform-style: preserve-3d;
+    transition: transform 0.18s ease-out, border-color 0.25s ease, box-shadow 0.25s ease;
+    position: relative;
+  }
+
+  .card-3d:hover {
+    border-color: rgba(56, 189, 248, 0.55);
+    box-shadow: 0 22px 45px rgba(2, 132, 199, 0.18);
+  }
+
+  .card-3d h3 {
+    font-size: 1.08rem;
+    color: #fff;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .card-3d p, .card-3d li {
+    color: #cbd5e1;
+    font-size: 0.92rem;
+  }
+
+  .card-3d ul { padding-left: 18px; margin-top: 8px; }
+  .card-3d li { margin-bottom: 6px; }
+
+  .highlight { color: var(--accent); font-weight: 600; }
+  .highlight-green { color: var(--accent-3); font-weight: 600; }
+  .highlight-warn { color: var(--warn); font-weight: 600; }
+
+  .section { display: none; animation: fadeIn 0.25s ease; }
+  .section.active { display: block; }
+  body.study-all .section { display: block; margin-bottom: 36px; }
+  body.study-all .section-banner { display: flex; }
+
+  .section-banner {
+    display: none;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+    color: var(--accent);
+    font-weight: 700;
+    font-size: 1.1rem;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .pipeline {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin: 16px 0;
+  }
+
+  .pipe-node {
+    flex: 1 1 135px;
+    background: rgba(15, 23, 42, 0.95);
+    border: 1px solid rgba(129, 140, 248, 0.35);
+    border-radius: 12px;
+    padding: 12px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .pipe-node:hover, .pipe-node.selected {
+    border-color: var(--accent);
+    background: rgba(56, 189, 248, 0.14);
+    transform: translateY(-3px);
+  }
+
+  .pipe-node .step-num {
+    font-size: 11px;
+    color: var(--accent);
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+
+  .pipe-node .step-title { font-weight: 700; font-size: 0.95rem; margin: 3px 0; }
+  .pipe-node .step-tools { font-size: 0.78rem; color: var(--muted); }
+  .pipe-arrow { color: var(--accent); font-weight: 800; font-size: 1.2rem; }
+
+  .pipe-detail {
+    margin-top: 12px;
+    padding: 14px 16px;
+    border-radius: 12px;
+    background: rgba(5, 8, 17, 0.75);
+    border-left: 3px solid var(--accent);
+    font-size: 0.92rem;
+    color: #e2e8f0;
+  }
+
+  .callout-warn {
+    margin-top: 14px;
+    padding: 14px 16px;
+    border-radius: 12px;
+    background: rgba(251, 191, 36, 0.08);
+    border: 1px solid rgba(251, 191, 36, 0.35);
+    font-size: 0.9rem;
+    color: #fef3c7;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+    font-size: 0.88rem;
+  }
+
+  th, td {
+    padding: 10px 12px;
+    text-align: left;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.15);
+  }
+
+  th {
+    color: var(--accent);
+    font-weight: 700;
+    background: rgba(56, 189, 248, 0.08);
+  }
+
+  .timeline {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 14px;
+    margin-top: 12px;
+  }
+
+  .t-item {
+    background: rgba(5, 8, 17, 0.65);
+    border: 1px solid rgba(56, 189, 248, 0.2);
+    border-radius: 12px;
+    padding: 14px;
+  }
+
+  .t-date {
+    font-size: 0.78rem;
+    font-weight: 800;
+    color: var(--accent-3);
+    text-transform: uppercase;
+  }
+
+  pre {
+    background: var(--code-bg);
+    border: 1px solid rgba(56, 189, 248, 0.22);
+    border-radius: 10px;
+    padding: 12px 14px;
+    overflow-x: auto;
+    font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    font-size: 0.83rem;
+    color: #bae6fd;
+    margin-top: 8px;
+    position: relative;
+  }
+
+  .copy-btn {
+    float: right;
+    background: rgba(56, 189, 248, 0.15);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    color: var(--accent);
+    font-size: 0.75rem;
+    padding: 3px 8px;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+
+  .copy-btn:hover { background: rgba(56, 189, 248, 0.3); }
+
+  .flash-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 18px;
+  }
+
+  .flashcard { height: 220px; perspective: 1000px; cursor: pointer; }
+
+  .flash-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    transform-style: preserve-3d;
+  }
+
+  .flashcard.flipped .flash-inner { transform: rotateY(180deg); }
+
+  .flash-front, .flash-back {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    border-radius: 16px;
     padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border: 1px solid var(--border);
   }
 
-  .q-card h3 {
-    font-size: 1.04rem;
+  .flash-front { background: linear-gradient(145deg, #16223d, #0d1527); }
+
+  .flash-back {
+    background: linear-gradient(145deg, #0f293a, #172554);
+    border-color: var(--accent-3);
+    transform: rotateY(180deg);
+  }
+
+  .flash-tag {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  .flash-back .flash-tag { color: var(--accent-3); }
+  .flash-q { font-size: 0.98rem; font-weight: 700; color: #fff; }
+  .flash-a { font-size: 0.87rem; color: #e2e8f0; }
+  .flash-hint { font-size: 0.75rem; color: var(--muted); }
+
+  .stepper { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+
+  .step-pill {
+    padding: 8px 14px;
+    border-radius: 999px;
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 0.84rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .step-pill.active {
+    background: rgba(52, 211, 153, 0.2);
+    border-color: var(--accent-3);
+    color: #fff;
+  }
+
+  /* Built-in Quiz Styles */
+  .quiz-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+
+  .quiz-score {
+    font-weight: 700;
+    color: var(--accent-3);
+    background: rgba(52, 211, 153, 0.12);
+    border: 1px solid rgba(52, 211, 153, 0.3);
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 0.88rem;
+  }
+
+  .quiz-item {
+    background: rgba(5, 8, 17, 0.6);
+    border: 1px solid rgba(148, 163, 184, 0.2);
+    border-radius: 14px;
+    padding: 18px;
+    margin-bottom: 16px;
+  }
+
+  .quiz-q {
+    font-weight: 700;
+    color: #fff;
     margin-bottom: 12px;
+    font-size: 0.96rem;
   }
 
-  .q-options {
+  .quiz-opts {
     display: grid;
     gap: 8px;
   }
 
-  .q-opt {
+  .quiz-opt {
     text-align: left;
-    padding: 11px 14px;
+    padding: 10px 14px;
     border-radius: 10px;
     background: var(--surface-2);
+    border: 1px solid rgba(148, 163, 184, 0.25);
     color: var(--text);
-    border: 1px solid var(--border);
+    font-size: 0.88rem;
     cursor: pointer;
-    font-size: 0.92rem;
-    transition: border-color 0.15s ease, background 0.15s ease;
+    transition: all 0.18s ease;
   }
 
-  .q-opt:hover:not(:disabled) {
+  .quiz-opt:hover:not(:disabled) {
     border-color: var(--accent);
+    background: rgba(56, 189, 248, 0.12);
   }
 
-  .q-opt:disabled {
-    cursor: default;
-  }
-
-  .q-opt.correct {
-    background: rgba(52, 211, 153, 0.16);
+  .quiz-opt.correct {
+    background: rgba(52, 211, 153, 0.18);
     border-color: var(--accent-3);
-    color: #bbf7d0;
-    font-weight: 600;
+    color: #ecfdf5;
   }
 
-  .q-opt.wrong {
-    background: rgba(248, 113, 113, 0.16);
+  .quiz-opt.wrong {
+    background: rgba(248, 113, 113, 0.18);
     border-color: var(--danger);
-    color: #fecaca;
+    color: #fef2f2;
   }
 
-  .q-feedback {
-    display: none;
+  .quiz-rationale {
     margin-top: 10px;
     padding: 10px 12px;
-    border-radius: 10px;
-    font-size: 0.88rem;
-  }
-
-  .q-feedback.show {
-    display: block;
-  }
-
-  .q-feedback.correct {
-    background: rgba(52, 211, 153, 0.12);
-    color: var(--accent-3);
-  }
-
-  .q-feedback.wrong {
-    background: rgba(248, 113, 113, 0.12);
-    color: var(--danger);
+    border-radius: 8px;
+    font-size: 0.85rem;
+    background: rgba(15, 23, 42, 0.9);
+    border-left: 3px solid var(--accent);
+    display: none;
   }
 
   footer {
-    margin-top: 32px;
-    padding-top: 18px;
-    border-top: 1px solid var(--border);
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 12px;
-    font-size: 0.86rem;
+    margin-top: 40px;
+    text-align: center;
     color: var(--muted);
-  }
-
-  footer a {
-    color: var(--accent);
-    text-decoration: none;
-  }
-
-  footer a:hover {
-    text-decoration: underline;
-  }
-
-  @media (max-width: 640px) {
-    .card-face {
-      padding: 22px 18px;
-    }
-
-    .card-3d {
-      min-height: 360px;
-    }
+    font-size: 0.84rem;
   }
 </style>
 </head>
 <body>
-  <div class="container">
-    <nav class="breadcrumb" aria-label="Breadcrumb">
-      <a href="../../../index.html">Bookshelf</a>
-      <span>/</span>
-      <span>OpenSearch</span>
-      <span>/</span>
-      <span>Ch 01: 3D Revision Deck &amp; Quiz</span>
-    </nav>
+<div class="container">
+  <header>
+    <div>
+      <div class="badge-row">
+        <span class="badge">Day 1 · Chapter 1 (pp. 3–23)</span>
+        <span class="badge green">Interactive 3D Revision Deck + Quiz</span>
+      </div>
+      <h1>Overview of OpenSearch</h1>
+      <p class="subtitle">The Definitive Guide to OpenSearch · Architecture, Core Capabilities, Observability, Playground Lab & Self-Test</p>
+    </div>
+    <div class="controls">
+      <a class="btn" href="../../../index.html">&larr; Bookshelf</a>
+      <button class="btn" id="toggleAllBtn" onclick="toggleAllSections()">View All Sections</button>
+      <button class="btn" onclick="flipAllCards()">Flip All Flashcards</button>
+    </div>
+  </header>
 
-    <header>
-      <div>
-        <div class="badge-row">
-          <span class="badge">OpenSearch</span>
-          <span class="badge green">Chapter 01 &middot; In Progress</span>
+  <nav class="tabs" id="navTabs">
+    <button class="tab active" data-target="sec-arch">1. History & Pipeline</button>
+    <button class="tab" data-target="sec-caps">2. 4 Core Capabilities</button>
+    <button class="tab" data-target="sec-search">3. Lexical vs Semantic vs Hybrid</button>
+    <button class="tab" data-target="sec-usecases">4. E-Commerce & Observability</button>
+    <button class="tab" data-target="sec-lab">5. Playground Commands</button>
+    <button class="tab" data-target="sec-cards">6. 3D Flashcards</button>
+    <button class="tab" data-target="sec-quiz">7. Chapter 1 Quiz (10 Qs)</button>
+  </nav>
+
+  <!-- SECTION 1: HISTORY & ARCHITECTURE -->
+  <section class="section active" id="sec-arch">
+    <div class="section-banner">1. Evolution & Production Search Architecture (pp. 4–6)</div>
+    <div class="card-3d-wrap" style="margin-bottom: 20px;">
+      <div class="card-3d">
+        <h3>Evolution Timeline: From Lucene to Linux Foundation</h3>
+        <p>Built on <span class="highlight">Apache Lucene</span> (the core IR library behind Solr & Elasticsearch), OpenSearch was created to keep a true open-source, community-governed search & analytics engine thriving.</p>
+        <div class="timeline">
+          <div class="t-item">
+            <div class="t-date">2010</div>
+            <strong>Elasticsearch Launches</strong>
+            <p>Released under Apache License v2, pairing Lucene speed with a developer-friendly REST API.</p>
+          </div>
+          <div class="t-item">
+            <div class="t-date">January 2021</div>
+            <strong>AWS Forks ES 7.10.2</strong>
+            <p>Amazon forks the last Apache v2 Elasticsearch release to launch the open-source OpenSearch project.</p>
+          </div>
+          <div class="t-item">
+            <div class="t-date">July 2021</div>
+            <strong>OpenSearch 1.0 GA</strong>
+            <p>Production-ready search, analytics, security, alerting, and vector search ship under Apache v2.</p>
+          </div>
+          <div class="t-item">
+            <div class="t-date">September 2024</div>
+            <strong>OpenSearch Software Foundation</strong>
+            <p>Formed under the <span class="highlight">Linux Foundation</span> with AWS, premier members <span class="highlight">SAP & Uber</span>, and 12 general members.</p>
+          </div>
         </div>
-        <h1>Chapter 1: Overview of OpenSearch</h1>
-        <p class="subtitle">3D Flashcard Revision Deck, Cluster Architecture Explorer &amp; Quick Quiz</p>
       </div>
-      <div class="controls">
-        <a class="btn" href="./ch01-introduction.html">Chapter Notes</a>
-        <a class="btn" href="../exercises/ch01-setup/README.md">Docker Lab</a>
-        <a class="btn" href="../quizzes/ch01-quiz.html">Full Quiz Page</a>
-      </div>
-    </header>
-
-    <div class="tabs" role="tablist" aria-label="Study views">
-      <button class="tab-btn active" type="button" data-tab="deck" role="tab" aria-selected="true">3D Revision Deck</button>
-      <button class="tab-btn" type="button" data-tab="arch" role="tab" aria-selected="false">Cluster Explorer</button>
-      <button class="tab-btn" type="button" data-tab="quiz" role="tab" aria-selected="false">Quick Quiz (4 Qs)</button>
     </div>
 
-    <!-- PANEL 1: 3D FLASHCARD DECK -->
-    <section id="panel-deck" class="panel active">
-      <div class="deck-meta">
-        <div>
-          <strong id="card-counter">Card 1 of 8</strong>
-          <span style="color: var(--muted); margin-left: 10px;" id="mastery-counter">0 / 8 mastered</span>
+    <div class="grid-2">
+      <div class="card-3d-wrap">
+        <div class="card-3d">
+          <h3>The 3-Part OpenSearch Suite</h3>
+          <ul>
+            <li><span class="highlight">OpenSearch Core:</span> Distributed, REST API-driven search & analytics engine.</li>
+            <li><span class="highlight">OpenSearch Dashboards:</span> Web GUI for querying (Dev Tools), charting, and observability.</li>
+            <li><span class="highlight">~40 Plugins:</span> Modular extensions for Security (FGAC), SQL/PPL, Alerting, Anomaly Detection, k-NN, and Neural Search.</li>
+          </ul>
         </div>
-        <div class="progress-track" aria-label="Mastery progress">
-          <div class="progress-fill" id="progress-fill"></div>
-        </div>
-        <button class="btn" id="reset-deck" type="button">Reset Deck</button>
       </div>
 
-      <div class="stage">
-        <div class="card-3d" id="flashcard" tabindex="0" role="button" aria-label="Flip flashcard">
-          <div class="card-face front">
-            <div class="card-topic" id="front-topic">Core Concept</div>
-            <div class="card-question" id="front-question">Loading...</div>
-            <div class="card-hint">
-              <span>Click card or press Space / Enter to flip</span>
-              <span style="color: var(--accent);">Front &rarr;</span>
-            </div>
+      <div class="card-3d-wrap">
+        <div class="card-3d">
+          <h3>Supplementary Data Stores (SWE Pattern)</h3>
+          <ul>
+            <li><span class="highlight-green">Blob Storage (Amazon S3):</span> Stores heavy media (images, videos); OpenSearch indexes searchable metadata & pointers.</li>
+            <li><span class="highlight-green">Data Warehouses (Redshift / HDFS):</span> Handles deep historical batch analytics; OpenSearch serves low-latency real-time queries.</li>
+            <li><span class="highlight-green">Primary RDBMS (Postgres / MySQL):</span> Holds authoritative transactional truth; OpenSearch acts as a fast read/search projection.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="card-3d-wrap" style="margin-top: 20px;">
+      <div class="card-3d">
+        <h3>Interactive Component Architecture (Click Any Stage)</h3>
+        <div class="pipeline" id="pipelineStages">
+          <div class="pipe-node selected" data-info="<strong>1. Corpus:</strong> Your raw source data—product catalogs, enterprise documents, application logs, or web pages.">
+            <div class="step-num">Stage 1</div>
+            <div class="step-title">Corpus</div>
+            <div class="step-tools">DB / Docs / Web</div>
           </div>
-          <div class="card-face back">
-            <div class="card-topic" id="back-topic">Answer &amp; Takeaway</div>
-            <div>
-              <div class="card-answer" id="back-answer"></div>
-              <pre class="card-code" id="back-code"></pre>
-            </div>
-            <div class="card-hint">
-              <span>Click to flip back</span>
-              <span style="color: var(--accent-3);">Back &crarr;</span>
-            </div>
+          <div class="pipe-arrow">→</div>
+          <div class="pipe-node" data-info="<strong>2. Collection Agent / Crawler:</strong> Discovers and extracts raw records. Uses custom ingestion scripts for apps or web crawlers like <em>Apache Nutch</em>.">
+            <div class="step-num">Stage 2</div>
+            <div class="step-title">Collector</div>
+            <div class="step-tools">Custom / Nutch</div>
+          </div>
+          <div class="pipe-arrow">→</div>
+          <div class="pipe-node" data-info="<strong>3. Buffer & Transform:</strong> Decouples spikes, cleans, enriches, and normalizes formats before indexing. Powered by <em>Apache Kafka</em> or <em>OpenSearch Data Prepper</em>.">
+            <div class="step-num">Stage 3</div>
+            <div class="step-title">Buffer / Transform</div>
+            <div class="step-tools">Kafka / Data Prepper</div>
+          </div>
+          <div class="pipe-arrow">→</div>
+          <div class="pipe-node" data-info="<strong>4. Delivery:</strong> Pushes normalized JSON payloads into OpenSearch over HTTP/REST APIs (single or <code>_bulk</code> ingestion).">
+            <div class="step-num">Stage 4</div>
+            <div class="step-title">Delivery</div>
+            <div class="step-tools">REST API / _bulk</div>
+          </div>
+          <div class="pipe-arrow">→</div>
+          <div class="pipe-node" data-info="<strong>5. OpenSearch (Indexing + Search Modules):</strong> Indexing module builds inverted & vector indices; Search module executes queries, scores relevance (BM25 / k-NN), and returns JSON hits in milliseconds.">
+            <div class="step-num">Stage 5</div>
+            <div class="step-title">OpenSearch</div>
+            <div class="step-tools">Index + Search Engine</div>
+          </div>
+        </div>
+        <div class="pipe-detail" id="pipeDetail">
+          <strong>1. Corpus:</strong> Your raw source data—product catalogs, enterprise documents, application logs, or web pages.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: 4 CORE CAPABILITIES -->
+  <section class="section" id="sec-caps">
+    <div class="section-banner">2. Four Core Capabilities of OpenSearch (pp. 6–14)</div>
+    <div class="grid-2">
+      <div class="card-3d-wrap">
+        <div class="card-3d">
+          <h3>Capability 1: Distributed Database (RDBMS Adjunct)</h3>
+          <p>Supports full REST CRUD APIs, but <span class="highlight-warn">relaxes strict ACID guarantees</span> (eventual consistency, no multi-row transactions, denormalized JSON) to scale horizontally across clusters.</p>
+          <table>
+            <thead>
+              <tr><th>Relational DB (SQL)</th><th>OpenSearch Equivalent</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Table</td><td><strong>Index</strong></td></tr>
+              <tr><td>Row</td><td><strong>Document</strong> (JSON)</td></tr>
+              <tr><td>Column</td><td><strong>Field</strong></td></tr>
+              <tr><td>Cell Value</td><td><strong>Field Value</strong></td></tr>
+            </tbody>
+          </table>
+          <p style="margin-top: 10px; font-size: 0.85rem;"><span class="highlight-green">Scale Benchmark:</span> 100,000+ ops/sec, petabyte scale, single-digit ms average query latency (~20–30 ms p90).</p>
+        </div>
+      </div>
+
+      <div class="card-3d-wrap">
+        <div class="card-3d">
+          <h3>Capability 2: Lexical Search (BM25 + Analysis)</h3>
+          <p>Matches terms from user queries against indexed fields:</p>
+          <ul>
+            <li><span class="highlight">Structured Metadata:</span> Exact whole-string matching (SKUs, IDs, categories, tags).</li>
+            <li><span class="highlight">Unstructured Text Analysis:</span> Tokenization + stop-word removal + <strong>stemming / lemmatization</strong> (e.g., <em>"running" → "run"</em>).</li>
+            <li><span class="highlight">Relevance Ranking:</span> Uses TF-IDF and <span class="highlight-green">Okapi BM25</span> to score and rank top hits first.</li>
+          </ul>
+          <pre>"the quick brown fox jumped over the lazy dog"
+   ──(English Analyzer)──▶
+["quick", "brown", "fox", "jump", "over", "lazi", "dog"]</pre>
+        </div>
+      </div>
+
+      <div class="card-3d-wrap">
+        <div class="card-3d">
+          <h3>Capability 3: Semantic & Hybrid Search (AI / Vector)</h3>
+          <ul>
+            <li><span class="highlight">Dense Vector Embeddings:</span> Transformer models (e.g., BERT) encode contextual meaning into high-dimensional vectors stored in a <span class="highlight">k-NN index</span>.</li>
+            <li><span class="highlight">Sparse Vectors:</span> Assigns learned weights to tokens—keeping exact lexical precision while capturing contextual synonyms.</li>
+            <li><span class="highlight">ML Commons & Connectors:</span> Run models locally on ML nodes or call <span class="highlight-green">Amazon Bedrock, SageMaker, OpenAI, or Cohere</span> natively.</li>
+            <li><span class="highlight">Hybrid Search:</span> Combines normalized BM25 + k-NN scores for <span class="highlight-green">14–17% higher accuracy</span> on standard benchmarks.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card-3d-wrap">
+        <div class="card-3d">
+          <h3>Capability 4: Log Analytics & Observability</h3>
+          <p>Evolved directly from e-commerce faceted aggregations. Parses semi-structured logs (e.g., Apache web access logs) into JSON fields for real-time time-series analytics:</p>
+          <ul>
+            <li><span class="highlight">Bucket Aggregations:</span> Group by status code, host IP, endpoint, or 5-minute time buckets.</li>
+            <li><span class="highlight">Metric Aggregations:</span> Compute <code>sum</code>, <code>avg</code>, <code>min</code>, <code>max</code>, and <code>std_dev</code> (e.g., bytes over the wire).</li>
+            <li><span class="highlight">Near-Real-Time Ingest:</span> Eliminates monitoring blind spots across 50–100 TB/day log workloads.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: SEARCH PARADIGMS DEEP COMPARISON -->
+  <section class="section" id="sec-search">
+    <div class="section-banner">3. Lexical vs. Semantic vs. Hybrid Search (pp. 8–11)</div>
+    <div class="card-3d-wrap">
+      <div class="card-3d">
+        <h3>Engineering Trade-off Matrix</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Dimension</th>
+              <th>Lexical Search (BM25)</th>
+              <th>Semantic Search (Dense k-NN)</th>
+              <th>Hybrid Search (BM25 + k-NN)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Core Mechanism</strong></td>
+              <td>Inverted index + tokenization + stemming/lemmatization</td>
+              <td>Transformer embeddings + vector distance (HNSW / IVF)</td>
+              <td>Parallel lexical & vector retrieval + score normalization</td>
+            </tr>
+            <tr>
+              <td><strong>Strengths</strong></td>
+              <td>Exact model numbers, SKUs, names, low compute overhead</td>
+              <td>Understands intent, synonyms, & natural language queries</td>
+              <td>Captures both exact terms and conceptual intent</td>
+            </tr>
+            <tr>
+              <td><strong>Weaknesses</strong></td>
+              <td>Misses phrasing variations without manual synonym lists</td>
+              <td>Higher RAM/CPU cost; can miss exact rare identifiers</td>
+              <td>Requires tuning normalization weights & dual pipelines</td>
+            </tr>
+            <tr>
+              <td><strong>Benchmark Gain</strong></td>
+              <td>Baseline relevance standard</td>
+              <td><strong>+10–20%</strong> relevance over BM25 alone</td>
+              <td><strong>+14–17%</strong> accuracy gain on standard benchmarks</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="callout-warn">
+          <strong>Key Exam / Interview Distinction — Exact k-NN vs. Approximate k-NN (ANN):</strong><br>
+          Both work on vector embeddings (not BM25). <strong>Exact k-NN</strong> computes exact distance against every single vector (100% recall, but too slow at multi-million scale). <strong>ANN</strong> uses specialized graph/cluster structures (like HNSW or IVF) to trade a tiny fraction of recall for millisecond latency at scale.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: E-COMMERCE & OBSERVABILITY -->
+  <section class="section" id="sec-usecases">
+    <div class="section-banner">4. Real-World Applications: E-Commerce & Observability (pp. 15–21)</div>
+    <div class="card-3d-wrap" style="margin-bottom: 20px;">
+      <div class="card-3d">
+        <h3>Iva's E-Commerce Search Evolution (Click Each Stage)</h3>
+        <div class="stepper" id="ivaStepper">
+          <button class="step-pill active" data-iva="0">Stage 1: Basic Keyword</button>
+          <button class="step-pill" data-iva="1">Stage 2: Synonyms & Typos</button>
+          <button class="step-pill" data-iva="2">Stage 3: Facets & Aggregations</button>
+          <button class="step-pill" data-iva="3">Stage 4: Semantic Intent</button>
+          <button class="step-pill" data-iva="4">Stage 5: Merchandising & Stock</button>
+        </div>
+        <div class="pipe-detail" id="ivaDetail">
+          <strong>Stage 1 — Basic Keyword (<code>"blue cocktail dress"</code>):</strong> Pure keyword matching returns a noisy flood of items—including shoes and accessories—overwhelming the shopper.
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card-3d-wrap">
+        <div class="card-3d">
+          <h3>5 Pillars of Operational Efficiency (Log Analytics)</h3>
+          <ul>
+            <li><span class="highlight">1. Real-Time Monitoring & Alerting:</span> Instant visibility into infrastructure & service health; triggers proactive alerts before SLAs break.</li>
+            <li><span class="highlight">2. Root Cause Analysis (RCA):</span> Correlates error logs, traces, and metrics to pinpoint bugs or network bottlenecks fast.</li>
+            <li><span class="highlight">3. Capacity Planning:</span> Forecasts traffic & resource demand from historical log trends to avoid over/under-provisioning.</li>
+            <li><span class="highlight">4. Security & Threat Detection:</span> Detects unauthorized access attempts, anomalies, and cyber threats in real time.</li>
+            <li><span class="highlight">5. Compliance & Audit Trails:</span> Centralized, tamper-evident logs & access controls for finance and healthcare regulations.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card-3d-wrap">
+        <div class="card-3d">
+          <h3>Cross-Industry Footprint (pp. 15–17)</h3>
+          <ul>
+            <li><span class="highlight-green">Real Estate:</span> Geo-location bounding-box search + <strong>percolator</strong> queries for instant property alerts.</li>
+            <li><span class="highlight-green">QSR & Delivery:</span> Matching nearby drivers, customers by postal code, and open restaurants in real time.</li>
+            <li><span class="highlight-green">Enterprise Log Giants:</span> Streaming <strong>50 TB to 100 TB/day</strong> of telemetry logs for fraud forensics & SRE observability.</li>
+            <li><span class="highlight-green">Conversational & Media:</span> RAG knowledge bases, typo-tolerant catalog search, and personalized recommendations.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5: PLAYGROUND LAB COMMANDS -->
+  <section class="section" id="sec-lab">
+    <div class="section-banner">5. "Hello OpenSearch" Playground Cheat Sheet (pp. 21–23)</div>
+    <div class="card-3d-wrap">
+      <div class="card-3d">
+        <h3>Run These in <code>https://playground.opensearch.org/</code> → Dev Tools</h3>
+        <p>Use the left editor pane to run REST requests (<code>Ctrl/Cmd + Enter</code>) and inspect JSON responses on the right.</p>
+
+        <p style="margin-top: 14px;"><strong>1. Book's "Hello OpenSearch" Query (Match All Documents):</strong></p>
+        <pre><button class="copy-btn" onclick="copyCode(this)">Copy</button>GET _search
+{
+  "query": {
+    "match_all": {}
+  }
+}</pre>
+
+        <p style="margin-top: 14px;"><strong>2. Inspect Cluster Indices & Document Counts:</strong></p>
+        <pre><button class="copy-btn" onclick="copyCode(this)">Copy</button>GET _cat/indices?v</pre>
+
+        <p style="margin-top: 14px;"><strong>3. Test Chapter 1's English Stemming Analyzer (p. 8):</strong></p>
+        <pre><button class="copy-btn" onclick="copyCode(this)">Copy</button>GET _analyze
+{
+  "analyzer": "english",
+  "text": "the quick brown fox jumped over the lazy dog"
+}</pre>
+
+        <p style="margin-top: 14px;"><strong>4. BM25 Lexical Search on Preloaded eCommerce Sample Data:</strong></p>
+        <pre><button class="copy-btn" onclick="copyCode(this)">Copy</button>GET opensearch_dashboards_sample_data_ecommerce/_search
+{
+  "size": 3,
+  "query": {
+    "match": {
+      "products.product_name": "jacket"
+    }
+  }
+}</pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 6: 3D ACTIVE RECALL FLASHCARDS -->
+  <section class="section" id="sec-cards">
+    <div class="section-banner">6. 3D Active-Recall Revision Flashcards (Click to Flip)</div>
+    <div class="flash-grid">
+      <div class="flashcard" onclick="this.classList.toggle('flipped')">
+        <div class="flash-inner">
+          <div class="flash-front">
+            <span class="flash-tag">Origins & Governance</span>
+            <div class="flash-q">Which exact Elasticsearch version did AWS fork in Jan 2021, and who governs OpenSearch since Sep 2024?</div>
+            <span class="flash-hint">Click card to flip ↻</span>
+          </div>
+          <div class="flash-back">
+            <span class="flash-tag">Answer</span>
+            <div class="flash-a">AWS forked Apache-licensed <strong>Elasticsearch 7.10.2</strong> (OpenSearch 1.0 GA in July 2021). Since Sept 2024, it is governed by the <strong>OpenSearch Software Foundation</strong> under the <strong>Linux Foundation</strong> (with AWS, SAP, Uber, + 12 members).</div>
+            <span class="flash-hint">p. 6</span>
           </div>
         </div>
       </div>
 
-      <div class="deck-actions">
-        <div class="controls">
-          <button class="btn" id="prev-card" type="button">&larr; Previous</button>
-          <button class="btn primary" id="flip-card" type="button">Flip Card</button>
-          <button class="btn" id="next-card" type="button">Next &rarr;</button>
+      <div class="flashcard" onclick="this.classList.toggle('flipped')">
+        <div class="flash-inner">
+          <div class="flash-front">
+            <span class="flash-tag">Distributed DB Trade-off</span>
+            <div class="flash-q">Why shouldn't OpenSearch replace PostgreSQL/MySQL as your primary system of record?</div>
+            <span class="flash-hint">Click card to flip ↻</span>
+          </div>
+          <div class="flash-back">
+            <span class="flash-tag">Answer</span>
+            <div class="flash-a">OpenSearch <strong>relaxes strict ACID guarantees</strong> (eventual consistency, no multi-row transactions, denormalized docs) to scale horizontally and deliver millisecond search latency. Use it in tandem with an RDBMS.</div>
+            <span class="flash-hint">p. 7</span>
+          </div>
         </div>
-        <button class="btn success" id="mark-mastered" type="button">Mark Mastered</button>
       </div>
 
-      <div class="deck-grid" id="deck-grid" aria-label="All cards"></div>
-    </section>
-
-    <!-- PANEL 2: ARCHITECTURE EXPLORER -->
-    <section id="panel-arch" class="panel">
-      <div class="arch-card">
-        <h2 style="margin-bottom: 6px;">Single-Node &amp; Cluster Request Flow</h2>
-        <p style="color: var(--muted); font-size: 0.92rem;">
-          Click any component below to inspect its role, default port, and learning-cluster behavior.
-        </p>
-
-        <div class="arch-grid">
-          <button class="arch-node selected" type="button" data-node="client">
-            <h3>REST Client / curl</h3>
-            <p>HTTP/JSON requests</p>
-          </button>
-          <button class="arch-node" type="button" data-node="dashboards">
-            <h3>OpenSearch Dashboards</h3>
-            <p>Port 5601 &middot; Dev Tools UI</p>
-          </button>
-          <button class="arch-node" type="button" data-node="node">
-            <h3>OpenSearch Node</h3>
-            <p>Port 9200 (HTTP) &middot; 9300 (Transport)</p>
-          </button>
-          <button class="arch-node" type="button" data-node="shards">
-            <h3>Lucene Shards</h3>
-            <p>Primary &amp; Replica segments</p>
-          </button>
+      <div class="flashcard" onclick="this.classList.toggle('flipped')">
+        <div class="flash-inner">
+          <div class="flash-front">
+            <span class="flash-tag">Vector Trade-off</span>
+            <div class="flash-q">What is the core engineering trade-off between Exact k-NN and Approximate k-NN (ANN)?</div>
+            <span class="flash-hint">Click card to flip ↻</span>
+          </div>
+          <div class="flash-back">
+            <span class="flash-tag">Answer</span>
+            <div class="flash-a"><strong>Exact k-NN</strong> checks all vectors for 100% accuracy/recall but suffers high latency at scale. <strong>ANN</strong> trades a small drop in recall for millisecond search speeds on millions of vectors.</div>
+            <span class="flash-hint">pp. 9–10</span>
+          </div>
         </div>
-
-        <div class="arch-detail" id="arch-detail"></div>
       </div>
-    </section>
 
-    <!-- PANEL 3: QUICK QUIZ -->
-    <section id="panel-quiz" class="panel">
-      <div class="quiz-box" id="quiz-box">
+      <div class="flashcard" onclick="this.classList.toggle('flipped')">
+        <div class="flash-inner">
+          <div class="flash-front">
+            <span class="flash-tag">Semantic & Hybrid</span>
+            <div class="flash-q">How much relevance/accuracy improvement do Semantic and Hybrid search achieve over BM25?</div>
+            <span class="flash-hint">Click card to flip ↻</span>
+          </div>
+          <div class="flash-back">
+            <span class="flash-tag">Answer</span>
+            <div class="flash-a"><strong>Semantic search (k-NN embeddings):</strong> 10–20% better relevance.<br><strong>Hybrid search (BM25 + k-NN):</strong> 14–17% improved accuracy on standard benchmarks.</div>
+            <span class="flash-hint">pp. 9–11</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flashcard" onclick="this.classList.toggle('flipped')">
+        <div class="flash-inner">
+          <div class="flash-front">
+            <span class="flash-tag">Architecture Pipeline</span>
+            <div class="flash-q">Name the 5 stages of a standard search pipeline from source data to user query.</div>
+            <span class="flash-hint">Click card to flip ↻</span>
+          </div>
+          <div class="flash-back">
+            <span class="flash-tag">Answer</span>
+            <div class="flash-a"><strong>Corpus</strong> → <strong>Collection Agent / Crawler</strong> (Nutch) → <strong>Buffer / Transform</strong> (Kafka / Data Prepper) → <strong>Delivery</strong> (REST API) → <strong>OpenSearch</strong> (Indexing + Search Modules).</div>
+            <span class="flash-hint">p. 5</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flashcard" onclick="this.classList.toggle('flipped')">
+        <div class="flash-inner">
+          <div class="flash-front">
+            <span class="flash-tag">Log Analytics Origin</span>
+            <div class="flash-q">Which e-commerce search feature directly inspired OpenSearch's log analytics engine?</div>
+            <span class="flash-hint">Click card to flip ↻</span>
+          </div>
+          <div class="flash-back">
+            <span class="flash-tag">Answer</span>
+            <div class="flash-a"><strong>Faceted search & bucket aggregations</strong> (counting attributes like brand/color) combined with numeric metrics (sum, avg, min, max, std_dev) over time-series fields.</div>
+            <span class="flash-hint">pp. 11–13</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 7: INTERACTIVE CHAPTER 1 QUIZ -->
+  <section class="section" id="sec-quiz">
+    <div class="section-banner">7. Chapter 1 Interactive Knowledge Check (10 Questions)</div>
+    <div class="card-3d-wrap">
+      <div class="card-3d">
         <div class="quiz-header">
-          <strong id="quiz-score">Score: 0 / 4 (0 answered)</strong>
-          <button class="btn" id="reset-quiz" type="button">Reset Quiz</button>
+          <div>
+            <h3>Chapter 1 Mastery Quiz</h3>
+            <p>Click an option to check your answer immediately and reveal the explanation.</p>
+          </div>
+          <div style="display: flex; gap: 10px; align-items: center;">
+            <span class="quiz-score" id="quizScore">Score: 0 / 10</span>
+            <button class="btn" onclick="resetQuiz()">Reset Quiz</button>
+          </div>
         </div>
+        <div id="quizContainer"></div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <footer>
-      <span>OpenSearch &middot; Chapter 01 Revision Deck</span>
-      <a href="../../../index.html">&larr; Back to Bookshelf</a>
-    </footer>
-  </div>
+  <footer>
+    The Definitive Guide to OpenSearch · Chapter 1 Complete Revision Card & Quiz
+  </footer>
+</div>
 
 <script>
-  (function () {
-    const cards = [
-      {
-        topic: "Origins & License",
-        question: "What is OpenSearch and how does it relate to Apache Lucene?",
-        answer: "OpenSearch is an Apache 2.0-licensed distributed search and analytics engine built on Apache Lucene (forked from Elasticsearch 7.10.2 & Kibana 7.10.2).",
-        code: "Client (JSON/HTTP) -> OpenSearch Coordinator -> Apache Lucene Shards"
-      },
-      {
-        topic: "Data Model",
-        question: "How is data structured inside an OpenSearch index?",
-        answer: "Data is stored as schema-flexible JSON documents grouped into an index. Each document has metadata (_index, _id) and a _source JSON payload.",
-        code: "PUT /books/_doc/1\n{ \"title\": \"OpenSearch\", \"chapter\": 1 }"
-      },
-      {
-        topic: "Inverted Index",
-        question: "Why can OpenSearch perform full-text search in milliseconds?",
-        answer: "Text fields are tokenized and stored in an inverted index mapping each term to the list of document IDs containing it, while doc values support fast sorting and aggregations.",
-        code: "\"search\" -> [doc_1, doc_4, doc_19]\n\"cluster\" -> [doc_2, doc_4]"
-      },
-      {
-        topic: "Shards",
-        question: "What is the difference between a primary shard and a replica shard?",
-        answer: "Each shard is an independent Lucene instance. Primary shards accept writes first and replicate changes; replica shards provide fault tolerance and scale read queries.",
-        code: "Index (1P, 1R): 1 Primary shard + 1 Replica copy"
-      },
-      {
-        topic: "Nodes & Cluster",
-        question: "How do nodes form an OpenSearch cluster?",
-        answer: "Nodes configured with the same cluster.name discover each other over transport port 9300. Nodes can serve cluster-manager, data, ingest, or coordinating roles.",
-        code: "discovery.type=single-node\ncluster.name=tech-books-lab-cluster"
-      },
-      {
-        topic: "Cluster Health",
-        question: "Why does a 1-node learning cluster turn YELLOW after you create an index?",
-        answer: "OpenSearch defaults to 1 replica per primary shard and refuses to place a replica on the same node as its primary. Primary shards are green, but replicas stay unassigned (yellow).",
-        code: "GET /_cluster/health?pretty\n\"status\": \"yellow\", \"unassigned_shards\": 1"
-      },
-      {
-        topic: "Ports",
-        question: "Which ports are used by OpenSearch REST API, node transport, and Dashboards?",
-        answer: "Port 9200 serves the HTTP/JSON REST API, port 9300 handles internal node-to-node transport, and port 5601 hosts OpenSearch Dashboards.",
-        code: "REST API:   http://localhost:9200\nDashboards: http://localhost:5601"
-      },
-      {
-        topic: "Cluster Inspection",
-        question: "Which REST endpoints quickly verify a fresh local cluster?",
-        answer: "GET / returns version and cluster metadata, GET /_cluster/health?pretty shows green/yellow/red state, and GET /_cat/nodes?v lists active nodes.",
-        code: "curl -s http://localhost:9200/_cluster/health?pretty\ncurl -s http://localhost:9200/_cat/nodes?v"
-      }
-    ];
+  // Tab switching
+  const tabs = document.querySelectorAll('.tab');
+  const sections = document.querySelectorAll('.section');
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.body.classList.remove('study-all');
+      document.getElementById('toggleAllBtn').classList.remove('active');
+      tabs.forEach(t => t.classList.remove('active'));
+      sections.forEach(s => s.classList.remove('active'));
+      tab.classList.add('active');
+      document.getElementById(tab.dataset.target).classList.add('active');
+    });
+  });
 
-    const archInfo = {
-      client: "<strong>REST Client / curl:</strong> Sends JSON-over-HTTP requests to <code>http://localhost:9200</code>. See <code>books/opensearch/exercises/ch01-setup/cluster-health.http</code> for ready-to-run requests.",
-      dashboards: "<strong>OpenSearch Dashboards (:5601):</strong> Web UI providing Dev Tools Console, Index Management, and Visualizations. In <code>docker-compose.yml</code>, it connects internally to <code>http://opensearch-node1:9200</code>.",
-      node: "<strong>OpenSearch Node (:9200 / :9300):</strong> Single-node coordinator and data engine in our local lab (<code>-Xms512m -Xmx512m</code>, security plugin disabled for frictionless queries).",
-      shards: "<strong>Lucene Shards (./opensearch-data):</strong> Every index splits into primary and replica shards backed by Apache Lucene segments persisted on disk via the Docker bind volume."
-    };
-
-    const quizData = [
-      {
-        q: "1. Which port does OpenSearch expose for HTTP/JSON REST API requests?",
-        opts: ["5601", "9200", "9300", "27017"],
-        ans: 1,
-        exp: "Port 9200 serves the HTTP REST API, while 9300 is for inter-node transport and 5601 is OpenSearch Dashboards."
-      },
-      {
-        q: "2. What does a YELLOW status in /_cluster/health mean?",
-        opts: [
-          "All primary and replica shards are assigned",
-          "One or more primary shards are missing",
-          "All primary shards are assigned, but some replica shards are unassigned",
-          "Dashboards cannot reach OpenSearch"
-        ],
-        ans: 2,
-        exp: "Yellow indicates full data availability (all primary shards active) with missing replica redundancy—typical on a single-node cluster."
-      },
-      {
-        q: "3. Which structure enables OpenSearch to perform fast full-text keyword lookups?",
-        opts: ["B-Tree foreign key index", "Inverted index", "Hash ring ledger", "Write-ahead CSV log"],
-        ans: 1,
-        exp: "Apache Lucene builds an inverted index mapping tokenized terms directly to the document IDs that contain them."
-      },
-      {
-        q: "4. Where does our local docker-compose.yml persist OpenSearch index data?",
-        opts: ["./opensearch-data", "/tmp/os-cache", "Browser localStorage", "Port 9600 metrics buffer"],
-        ans: 0,
-        exp: "The compose file mounts ./opensearch-data to /usr/share/opensearch/data inside opensearch-node1."
-      }
-    ];
-
-    let currentIdx = 0;
-    const mastered = new Set();
-
-    const flashcard = document.getElementById("flashcard");
-    const frontTopic = document.getElementById("front-topic");
-    const frontQuestion = document.getElementById("front-question");
-    const backTopic = document.getElementById("back-topic");
-    const backAnswer = document.getElementById("back-answer");
-    const backCode = document.getElementById("back-code");
-    const cardCounter = document.getElementById("card-counter");
-    const masteryCounter = document.getElementById("mastery-counter");
-    const progressFill = document.getElementById("progress-fill");
-    const deckGrid = document.getElementById("deck-grid");
-    const markBtn = document.getElementById("mark-mastered");
-
-    function renderCard() {
-      const c = cards[currentIdx];
-      flashcard.classList.remove("is-flipped");
-      frontTopic.textContent = c.topic;
-      frontQuestion.textContent = c.question;
-      backTopic.textContent = c.topic + " — Answer";
-      backAnswer.textContent = c.answer;
-      backCode.textContent = c.code;
-      cardCounter.textContent = `Card ${currentIdx + 1} of ${cards.length}`;
-      masteryCounter.textContent = `${mastered.size} / ${cards.length} mastered`;
-      progressFill.style.width = `${Math.round((mastered.size / cards.length) * 100)}%`;
-
-      const isMastered = mastered.has(currentIdx);
-      markBtn.textContent = isMastered ? "Mastered ✓" : "Mark Mastered";
-      document.getElementById("prev-card").disabled = currentIdx === 0;
-      document.getElementById("next-card").disabled = currentIdx === cards.length - 1;
-
-      renderMiniGrid();
+  // View all toggle
+  function toggleAllSections() {
+    const isAll = document.body.classList.toggle('study-all');
+    document.getElementById('toggleAllBtn').classList.toggle('active', isAll);
+    if (!isAll) {
+      const activeTab = document.querySelector('.tab.active') || tabs[0];
+      sections.forEach(s => s.classList.remove('active'));
+      document.getElementById(activeTab.dataset.target).classList.add('active');
     }
+  }
 
-    function renderMiniGrid() {
-      deckGrid.innerHTML = "";
-      cards.forEach(function (c, i) {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "mini-card" + (i === currentIdx ? " active" : "") + (mastered.has(i) ? " mastered" : "");
-        btn.innerHTML = `<small>Card ${i + 1} &middot; ${c.topic}${mastered.has(i) ? " ✓" : ""}</small><strong>${c.question}</strong>`;
-        btn.addEventListener("click", function () {
-          currentIdx = i;
-          renderCard();
-        });
-        deckGrid.appendChild(btn);
+  // Flip all flashcards
+  let allFlipped = false;
+  function flipAllCards() {
+    allFlipped = !allFlipped;
+    document.querySelectorAll('.flashcard').forEach(c => {
+      c.classList.toggle('flipped', allFlipped);
+    });
+  }
+
+  // Interactive pipeline nodes
+  document.querySelectorAll('.pipe-node').forEach(node => {
+    node.addEventListener('click', () => {
+      document.querySelectorAll('.pipe-node').forEach(n => n.classList.remove('selected'));
+      node.classList.add('selected');
+      document.getElementById('pipeDetail').innerHTML = node.dataset.info;
+    });
+  });
+
+  // Interactive Iva journey stepper
+  const ivaSteps = [
+    '<strong>Stage 1 — Basic Keyword (<code>"blue cocktail dress"</code>):</strong> Pure keyword matching returns a noisy flood of items—including shoes and accessories—overwhelming the shopper.',
+    '<strong>Stage 2 — Synonyms & Typo Tolerance (<code>"navy party gown"</code> / <code>"bloo floral dres"</code>):</strong> Broadens recall across synonymous terms (dress/gown/apparel) and seamlessly corrects spelling errors.',
+    '<strong>Stage 3 — Faceted Filtering & Aggregations:</strong> Filters by dress length, neckline, and fabric while aggregating price, customer ratings, and popularity for quick comparison.',
+    '<strong>Stage 4 — Semantic Search (<code>"elegant evening gown with lace detail and A-line silhouette"</code>):</strong> Vector embeddings capture natural-language style intent and surface precision matches.',
+    '<strong>Stage 5 — Dynamic Merchandising & Real-Time Inventory:</strong> Boosts high-margin or seasonal items via business rules and hides out-of-stock SKUs immediately.'
+  ];
+  document.querySelectorAll('#ivaStepper .step-pill').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#ivaStepper .step-pill').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('ivaDetail').innerHTML = ivaSteps[Number(btn.dataset.iva)];
+    });
+  });
+
+  // Subtle 3D tilt effect on mouse move
+  document.querySelectorAll('.card-3d').forEach(card => {
+    card.addEventListener('mousemove', (e) => {
+      const rect = card.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width - 0.5;
+      const y = (e.clientY - rect.top) / rect.height - 0.5;
+      card.style.transform = `rotateY(${x * 4}deg) rotateX(${-y * 4}deg)`;
+    });
+    card.addEventListener('mouseleave', () => {
+      card.style.transform = 'rotateY(0deg) rotateX(0deg)';
+    });
+  });
+
+  // Copy code helper
+  function copyCode(btn) {
+    const code = btn.parentElement.innerText.replace(/^Copy\s*/, '');
+    navigator.clipboard.writeText(code);
+    btn.textContent = 'Copied!';
+    setTimeout(() => btn.textContent = 'Copy', 1500);
+  }
+
+  // Built-in Chapter 1 Quiz
+  const quizData = [
+    {
+      q: "1. An engineering team needs filtering, enrichment, and spike absorption before raw catalog records hit OpenSearch's REST API. Which pipeline stage and tools handle this?",
+      opts: [
+        "Collection agent stage using Apache Nutch",
+        "Buffer and transform stage using Apache Kafka or Data Prepper",
+        "Supplementary blob storage layer using Amazon S3",
+        "Search module stage using OpenSearch Dashboards"
+      ],
+      ans: 1,
+      exp: "Kafka and OpenSearch Data Prepper sit in the Buffer & Transform layer to absorb spikes, clean, and enrich records before REST delivery."
+    },
+    {
+      q: "2. Why does Chapter 1 advise running OpenSearch in tandem with an RDBMS (like PostgreSQL) rather than replacing it for payment transactions?",
+      opts: [
+        "OpenSearch does not support JSON documents or REST CRUD APIs",
+        "OpenSearch relaxes strict ACID guarantees to achieve horizontal scale and millisecond latency",
+        "OpenSearch cannot store more than 100,000 rows per index",
+        "OpenSearch requires multi-table foreign key joins on every write"
+      ],
+      ans: 1,
+      exp: "OpenSearch trades strict ACID transactions for horizontal scalability and millisecond search latency, making it an ideal read/search projection alongside an RDBMS."
+    },
+    {
+      q: "3. When OpenSearch's English analyzer indexes 'the quick brown fox jumped over the lazy dog', why does 'jumping foxes' match?",
+      opts: [
+        "Exact k-NN automatically maps every word to a BERT vector",
+        "Tokenization and stemming reduce both indexed text and query terms to shared root forms",
+        "OpenSearch runs regex wildcard expansion across all fields by default",
+        "Percolator queries rewrite the document at search time"
+      ],
+      ans: 1,
+      exp: "Text analysis tokenizes text and stems/lemmatizes words to root forms (e.g., 'jumped'/'jumping' → 'jump', 'foxes' → 'fox')."
+    },
+    {
+      q: "4. What is the key engineering trade-off between Exact k-NN and Approximate k-NN (ANN) on a 50M-product catalog?",
+      opts: [
+        "Exact k-NN only works with BM25 scores, while ANN only works with sparse vectors",
+        "Exact k-NN guarantees 100% accuracy at high latency, while ANN trades slight recall for speed",
+        "Exact k-NN runs only on S3, while ANN runs only in relational tables",
+        "ANN requires zero RAM, while Exact k-NN requires no vector embeddings"
+      ],
+      ans: 1,
+      exp: "Exact k-NN compares every vector (100% recall, slow at scale). ANN uses graph/cluster indexes to achieve millisecond latency with a minimal recall trade-off."
+    },
+    {
+      q: "5. Which retrieval strategy fixes dense vector search missing exact SKUs while delivering a 14–17% accuracy gain?",
+      opts: [
+        "Switching solely to match_all queries",
+        "Running hybrid search to normalize and combine BM25 lexical scores with k-NN vector scores",
+        "Disabling text analyzers across all fields",
+        "Moving catalog text into Amazon Redshift"
+      ],
+      ans: 1,
+      exp: "Hybrid search runs BM25 lexical search and k-NN vector search in parallel, normalizing and merging scores for the best of both worlds."
+    },
+    {
+      q: "6. Which statement accurately captures OpenSearch's origin and governance milestone?",
+      opts: [
+        "Forked from Apache Solr 8.0 in 2018 and governed by Apache Foundation",
+        "Forked by AWS from Elasticsearch 7.10.2 in January 2021 and moved under the Linux Foundation in September 2024",
+        "Created from scratch by Uber in 2020 with no Lucene dependency",
+        "Forked from Elasticsearch 8.5 in 2023 as a closed-source AWS service"
+      ],
+      ans: 1,
+      exp: "AWS forked Apache-licensed ES 7.10.2 in Jan 2021 (1.0 GA July 2021) and founded the OpenSearch Software Foundation under the Linux Foundation in Sept 2024."
+    },
+    {
+      q: "7. In Iva's shopping journey, what powers the breakthrough when she searches 'elegant evening gown with lace detail and A-line silhouette'?",
+      opts: [
+        "Exact SKU keyword matching",
+        "Semantic search understanding nuanced natural-language intent via vector representations",
+        "Log bucket aggregations",
+        "Static hardcoded redirect rules"
+      ],
+      ans: 1,
+      exp: "Semantic search maps natural-language descriptions into vector space to match style intent even without exact keyword overlap."
+    },
+    {
+      q: "8. How did OpenSearch's log analytics engine evolve conceptually from its e-commerce search roots?",
+      opts: [
+        "Faceted search bucket aggregations were paired with numeric metrics over parsed time-series fields",
+        "Typo tolerance was repurposed to auto-correct broken JSON logs",
+        "Shopping cart sessions replaced Apache Lucene segments",
+        "Image embeddings were used to parse server error codes"
+      ],
+      ans: 0,
+      exp: "Faceted sidebar counts (bucket aggregations) combined with sum/avg/min/max metrics on time-series fields unlocked real-time log analytics."
+    },
+    {
+      q: "9. Which OpenSearch feature lets a real estate platform alert buyers instantly when a new listing matches saved criteria?",
+      opts: [
+        "Okapi BM25 stemming",
+        "Percolator queries",
+        "match_all pagination",
+        "UltraWarm storage tiering"
+      ],
+      ans: 1,
+      exp: "Percolator queries index saved queries so incoming documents can be reverse-matched against them for instant alerts."
+    },
+    {
+      q: "10. In playground.opensearch.org Dev Tools, what happens when you run the pre-populated GET _search with match_all?",
+      opts: [
+        "It deletes all sample indices and resets the playground",
+        "It matches every document across accessible indices and returns the JSON response in the right pane",
+        "It opens the eCommerce Revenue Dashboard automatically",
+        "It converts all text fields into dense vector embeddings"
+      ],
+      ans: 1,
+      exp: "match_all matches all accessible documents, displaying metadata (took, _shards, hits) and matching JSON docs in the right response pane."
+    }
+  ];
+
+  let score = 0;
+
+  function renderQuiz() {
+    const container = document.getElementById('quizContainer');
+    container.innerHTML = '';
+    score = 0;
+    document.getElementById('quizScore').textContent = `Score: 0 / ${quizData.length}`;
+
+    quizData.forEach((item, idx) => {
+      const card = document.createElement('div');
+      card.className = 'quiz-item';
+      card.innerHTML = `
+        <div class="quiz-q">${item.q}</div>
+        <div class="quiz-opts" id="opts-${idx}"></div>
+        <div class="quiz-rationale" id="rat-${idx}"></div>
+      `;
+      container.appendChild(card);
+
+      const optsEl = card.querySelector(`#opts-${idx}`);
+      item.opts.forEach((optText, oIdx) => {
+        const btn = document.createElement('button');
+        btn.className = 'quiz-opt';
+        btn.textContent = optText;
+        btn.onclick = () => selectAnswer(idx, oIdx);
+        optsEl.appendChild(btn);
       });
+    });
+  }
+
+  function selectAnswer(qIdx, chosenIdx) {
+    const item = quizData[qIdx];
+    const buttons = document.querySelectorAll(`#opts-${qIdx} .quiz-opt`);
+    buttons.forEach((btn, idx) => {
+      btn.disabled = true;
+      if (idx === item.ans) btn.classList.add('correct');
+      else if (idx === chosenIdx) btn.classList.add('wrong');
+    });
+
+    if (chosenIdx === item.ans) {
+      score++;
+      document.getElementById('quizScore').textContent = `Score: ${score} / ${quizData.length}`;
     }
 
-    function toggleFlip() {
-      flashcard.classList.toggle("is-flipped");
-    }
+    const rat = document.getElementById(`rat-${qIdx}`);
+    rat.style.display = 'block';
+    rat.innerHTML = `<strong>${chosenIdx === item.ans ? 'Correct!' : 'Review:'}</strong> ${item.exp}`;
+  }
 
-    flashcard.addEventListener("click", toggleFlip);
-    flashcard.addEventListener("keydown", function (e) {
-      if (e.key === " " || e.key === "Enter") {
-        e.preventDefault();
-        toggleFlip();
-      }
-    });
+  function resetQuiz() {
+    renderQuiz();
+  }
 
-    document.getElementById("flip-card").addEventListener("click", toggleFlip);
-    document.getElementById("prev-card").addEventListener("click", function () {
-      if (currentIdx > 0) {
-        currentIdx -= 1;
-        renderCard();
-      }
-    });
-    document.getElementById("next-card").addEventListener("click", function () {
-      if (currentIdx < cards.length - 1) {
-        currentIdx += 1;
-        renderCard();
-      }
-    });
-    markBtn.addEventListener("click", function () {
-      if (mastered.has(currentIdx)) {
-        mastered.delete(currentIdx);
-      } else {
-        mastered.add(currentIdx);
-      }
-      renderCard();
-    });
-    document.getElementById("reset-deck").addEventListener("click", function () {
-      mastered.clear();
-      currentIdx = 0;
-      renderCard();
-    });
-
-    // Tabs
-    const tabBtns = document.querySelectorAll(".tab-btn");
-    const panels = {
-      deck: document.getElementById("panel-deck"),
-      arch: document.getElementById("panel-arch"),
-      quiz: document.getElementById("panel-quiz")
-    };
-
-    tabBtns.forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        const target = btn.getAttribute("data-tab");
-        tabBtns.forEach(function (b) {
-          const active = b === btn;
-          b.classList.toggle("active", active);
-          b.setAttribute("aria-selected", String(active));
-        });
-        Object.keys(panels).forEach(function (k) {
-          panels[k].classList.toggle("active", k === target);
-        });
-      });
-    });
-
-    // Architecture Explorer
-    const archDetail = document.getElementById("arch-detail");
-    const archNodes = document.querySelectorAll(".arch-node");
-    function selectArch(key) {
-      archNodes.forEach(function (n) {
-        n.classList.toggle("selected", n.getAttribute("data-node") === key);
-      });
-      archDetail.innerHTML = archInfo[key];
-    }
-    archNodes.forEach(function (n) {
-      n.addEventListener("click", function () {
-        selectArch(n.getAttribute("data-node"));
-      });
-    });
-    selectArch("client");
-
-    // Quiz
-    const quizBox = document.getElementById("quiz-box");
-    const quizScore = document.getElementById("quiz-score");
-    const quizAnswers = new Map();
-
-    function updateQuizScore() {
-      let correct = 0;
-      quizAnswers.forEach(function (ok) { if (ok) correct += 1; });
-      quizScore.textContent = `Score: ${correct} / ${quizData.length} (${quizAnswers.size} answered)`;
-    }
-
-    function buildQuiz() {
-      quizAnswers.clear();
-      quizBox.querySelectorAll(".q-card").forEach(function (el) { el.remove(); });
-      quizData.forEach(function (item, qIdx) {
-        const card = document.createElement("article");
-        card.className = "q-card";
-        const title = document.createElement("h3");
-        title.textContent = item.q;
-        card.appendChild(title);
-
-        const optsWrap = document.createElement("div");
-        optsWrap.className = "q-options";
-        const fb = document.createElement("div");
-        fb.className = "q-feedback";
-
-        item.opts.forEach(function (optText, oIdx) {
-          const btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = "q-opt";
-          btn.textContent = optText;
-          btn.addEventListener("click", function () {
-            if (quizAnswers.has(qIdx)) return;
-            const ok = oIdx === item.ans;
-            quizAnswers.set(qIdx, ok);
-            optsWrap.querySelectorAll(".q-opt").forEach(function (b, idx) {
-              b.disabled = true;
-              if (idx === item.ans) b.classList.add("correct");
-              else if (idx === oIdx && !ok) b.classList.add("wrong");
-            });
-            fb.classList.add("show", ok ? "correct" : "wrong");
-            fb.textContent = (ok ? "Correct! " : "Not quite. ") + item.exp;
-            updateQuizScore();
-          });
-          optsWrap.appendChild(btn);
-        });
-
-        card.appendChild(optsWrap);
-        card.appendChild(fb);
-        quizBox.appendChild(card);
-      });
-      updateQuizScore();
-    }
-
-    document.getElementById("reset-quiz").addEventListener("click", buildQuiz);
-
-    renderCard();
-    buildQuiz();
-  })();
+  renderQuiz();
 </script>
 </body>
 </html>

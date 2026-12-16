@@ -681,9 +681,10 @@
         <div class="card-3d">
           <h3>Capability 3: Semantic & Hybrid Search (AI / Vector)</h3>
           <ul>
-            <li><span class="highlight">Dense Vector Embeddings:</span> Transformer models (e.g., BERT) encode contextual meaning into high-dimensional vectors stored in a <span class="highlight">k-NN index</span>.</li>
+            <li><span class="highlight">Dense Vector Embeddings:</span> Transformer models (e.g., BERT, <em>Amazon Titan Text Embeddings</em>, <em>Anthropic's Claude</em>) map text into <strong>384, 768, or 1,536-dim</strong> vectors in a <span class="highlight">k-NN index</span> (e.g., <em>dog</em> near <em>puppy</em>, far from <em>skyscraper</em>).</li>
+            <li><span class="highlight">3 k-NN Engines &amp; 2 Algorithms:</span> Uses <strong>Lucene</strong>, <strong>NMSLib</strong>, or <strong>FAISS</strong> with <strong>HNSW</strong> (hierarchical graph) or <strong>IVF</strong> (centroid clustering + optional <em>product quantization</em>).</li>
             <li><span class="highlight">Sparse Vectors:</span> Assigns learned weights to tokens—keeping exact lexical precision while capturing contextual synonyms.</li>
-            <li><span class="highlight">ML Commons & Connectors:</span> Run models locally on ML nodes or call <span class="highlight-green">Amazon Bedrock, SageMaker, OpenAI, or Cohere</span> natively.</li>
+            <li><span class="highlight">ML Commons & Connectors:</span> Run models locally on dedicated <code>ml</code> nodes or call <span class="highlight-green">Amazon Bedrock, SageMaker, OpenAI, or Cohere</span> natively.</li>
             <li><span class="highlight">Hybrid Search:</span> Combines normalized BM25 + k-NN scores for <span class="highlight-green">14–17% higher accuracy</span> on standard benchmarks.</li>
           </ul>
         </div>
@@ -692,11 +693,13 @@
       <div class="card-3d-wrap">
         <div class="card-3d">
           <h3>Capability 4: Log Analytics & Observability</h3>
-          <p>Evolved directly from e-commerce faceted aggregations. Parses semi-structured logs (e.g., Apache web access logs) into JSON fields for real-time time-series analytics:</p>
+          <p>Evolved directly from e-commerce faceted aggregations. Parses semi-structured logs (like a 1995 NASA Apache <code>httpd</code> line) into enriched JSON for real-time time-series analytics:</p>
+          <pre>192.168.81.55 - - [01/Jul/1995:00:00:01 -0400] "GET /history/apollo/ HTTP/1.0" 200 6245
+   ──(Parse + IP Geo-Enrich)──▶
+{ "host": "192.168.81.55", "request": "GET /history/apollo/ HTTP 1.0", "status_code": 200, "bytes": 6245 }</pre>
           <ul>
-            <li><span class="highlight">Bucket Aggregations:</span> Group by status code, host IP, endpoint, or 5-minute time buckets.</li>
-            <li><span class="highlight">Metric Aggregations:</span> Compute <code>sum</code>, <code>avg</code>, <code>min</code>, <code>max</code>, and <code>std_dev</code> (e.g., bytes over the wire).</li>
-            <li><span class="highlight">Near-Real-Time Ingest:</span> Eliminates monitoring blind spots across 50–100 TB/day log workloads.</li>
+            <li><span class="highlight">Bucket &amp; Metric Aggregations:</span> Group by status, host, or 5-min windows; compute <code>sum</code>, <code>avg</code>, <code>min</code>, <code>max</code>, and <code>std_dev</code>.</li>
+            <li><span class="highlight">Dashboards &amp; Near-Real-Time:</span> Visualize via pie charts, gauges, area graphs &amp; histograms—avoiding a 15-min blind spot during outages across 50–100 TB/day workloads.</li>
           </ul>
         </div>
       </div>
@@ -746,8 +749,9 @@
           </tbody>
         </table>
         <div class="callout-warn">
-          <strong>Key Exam / Interview Distinction — Exact k-NN vs. Approximate k-NN (ANN):</strong><br>
-          Both work on vector embeddings (not BM25). <strong>Exact k-NN</strong> computes exact distance against every single vector (100% recall, but too slow at multi-million scale). <strong>ANN</strong> uses specialized graph/cluster structures (like HNSW or IVF) to trade a tiny fraction of recall for millisecond latency at scale.
+          <strong>Key Exam / Interview Distinction — Exact k-NN vs. Approximate k-NN (ANN) &amp; When to Use Lexical (pp. 9–11):</strong><br>
+          <strong>Exact k-NN</strong> computes distance against every vector (100% recall, slow at scale). <strong>ANN</strong> uses <strong>HNSW</strong> (Lucene, NMSLib, FAISS) or <strong>IVF</strong> (centroid clustering + optional <em>product quantization</em>) for millisecond latency at scale.<br>
+          <strong>Use-case rule of thumb:</strong> Exact SKU queries like <code>Eastman 10733LF</code> belong in BM25 lexical search; natural-language intent queries like <code>"wholesome family movie with a funny plot line"</code> shine with dense vector search.
         </div>
       </div>
     </div>
@@ -836,6 +840,10 @@
     }
   }
 }</pre>
+
+        <div class="pipe-detail" style="margin-top: 16px;">
+          <strong>Book Walkthrough — Explore Sample Dashboards (p. 22):</strong> The Playground comes preloaded with <strong>logs</strong>, <strong>flights</strong>, and <strong>e-commerce</strong> sample data. Open the top-left menu (<code>☰</code>) → <strong>Dashboards</strong> → click <strong><code>[eCommerce] Revenue Dashboard</code></strong> to inspect real-time visualizations.
+        </div>
       </div>
     </div>
   </section>
@@ -930,6 +938,36 @@
             <span class="flash-tag">Answer</span>
             <div class="flash-a"><strong>Faceted search & bucket aggregations</strong> (counting attributes like brand/color) combined with numeric metrics (sum, avg, min, max, std_dev) over time-series fields.</div>
             <span class="flash-hint">pp. 11–13</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flashcard" onclick="this.classList.toggle('flipped')">
+        <div class="flash-inner">
+          <div class="flash-front">
+            <span class="flash-tag">k-NN Plugin Internals</span>
+            <div class="flash-q">Which 3 vector engines and 2 ANN algorithms does OpenSearch's k-NN plugin support?</div>
+            <span class="flash-hint">Click card to flip ↻</span>
+          </div>
+          <div class="flash-back">
+            <span class="flash-tag">Answer</span>
+            <div class="flash-a">Engines: <strong>Lucene</strong>, <strong>NMSLib</strong>, and <strong>FAISS</strong>.<br>Algorithms: <strong>HNSW</strong> (hierarchical graph across all 3 engines) and <strong>IVF</strong> (centroid clustering, optionally compressed via <em>product quantization</em>).</div>
+            <span class="flash-hint">p. 10</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flashcard" onclick="this.classList.toggle('flipped')">
+        <div class="flash-inner">
+          <div class="flash-front">
+            <span class="flash-tag">Lexical vs. Semantic</span>
+            <div class="flash-q">Why does the book contrast "Eastman 10733LF" with "wholesome family movie with a funny plot line"?</div>
+            <span class="flash-hint">Click card to flip ↻</span>
+          </div>
+          <div class="flash-back">
+            <span class="flash-tag">Answer</span>
+            <div class="flash-a">Exact SKUs/part numbers (<code>Eastman 10733LF</code>) require exact <strong>BM25 lexical</strong> matching, while descriptive natural-language intent queries benefit most from <strong>dense vector semantic</strong> search.</div>
+            <span class="flash-hint">p. 11</span>
           </div>
         </div>
       </div>

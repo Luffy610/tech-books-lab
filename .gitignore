@@ -1,6 +1,9 @@
 # Local OpenSearch data
 opensearch-data/
 
+# Local book PDFs
+*.pdf
+
 # Environment & secrets
 .env
 .env.*

@@ -26,7 +26,8 @@ tech-books-lab/
         ├── README.md
         ├── docker-compose.yml
         ├── summaries/
-        │   └── index.html
+        │   ├── index.html
+        │   └── ch02-installing-and-configuring.html
         └── exercises/
             └── ch01-setup/
                 ├── README.md

@@ -1,0 +1,1429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Chapter 2: Installing and Configuring OpenSearch — 3D Revision Deck & Quiz</title>
+<style>
+  :root {
+    --bg: #070b14;
+    --surface: #0f172a;
+    --surface-2: #162038;
+    --border: rgba(56, 189, 248, 0.22);
+    --accent: #38bdf8;
+    --accent-2: #818cf8;
+    --accent-3: #34d399;
+    --warn: #fbbf24;
+    --danger: #f87171;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --code-bg: #050811;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    background: radial-gradient(circle at 15% 10%, #111c36 0%, #070b14 55%, #04060c 100%);
+    color: var(--text);
+    min-height: 100vh;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(56, 189, 248, 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(56, 189, 248, 0.04) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    position: relative;
+    z-index: 1;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 28px 20px 64px;
+  }
+
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+    padding: 20px 24px;
+    background: rgba(15, 23, 42, 0.82);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45);
+  }
+
+  .badge-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 6px;
+  }
+
+  .badge {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(56, 189, 248, 0.14);
+    color: var(--accent);
+    border: 1px solid rgba(56, 189, 248, 0.3);
+  }
+
+  .badge.green {
+    background: rgba(52, 211, 153, 0.14);
+    color: var(--accent-3);
+    border-color: rgba(52, 211, 153, 0.3);
+  }
+
+  h1 {
+    font-size: clamp(1.45rem, 2.5vw, 2rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    background: linear-gradient(90deg, #ffffff, #7dd3fc, #a5b4fc);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .subtitle {
+    color: var(--muted);
+    font-size: 0.92rem;
+    margin-top: 2px;
+  }
+
+  .controls {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .btn {
+    background: var(--surface-2);
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 9px 14px;
+    border-radius: 10px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.2s ease;
+  }
+
+  .btn:hover {
+    border-color: var(--accent);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px rgba(56, 189, 248, 0.18);
+  }
+
+  .btn.active {
+    background: linear-gradient(135deg, rgba(56, 189, 248, 0.25), rgba(129, 140, 248, 0.25));
+    border-color: var(--accent);
+    color: #fff;
+  }
+
+  .tabs {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 8px;
+    margin-bottom: 24px;
+  }
+
+  .tab {
+    white-space: nowrap;
+    padding: 10px 16px;
+    border-radius: 12px;
+    background: rgba(15, 23, 42, 0.65);
+    border: 1px solid rgba(148, 163, 184, 0.18);
+    color: var(--muted);
+    font-weight: 600;
+    font-size: 0.88rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .tab:hover { color: var(--text); border-color: rgba(56, 189, 248, 0.4); }
+
+  .tab.active {
+    background: linear-gradient(135deg, #0284c7, #4f46e5);
+    color: #fff;
+    border-color: transparent;
+    box-shadow: 0 8px 20px rgba(2, 132, 199, 0.35);
+  }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 20px;
+  }
+
+  .card-3d-wrap { perspective: 1100px; }
+
+  .card-3d {
+    background: linear-gradient(160deg, rgba(22, 32, 56, 0.9), rgba(11, 17, 32, 0.95));
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 22px;
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.4);
+    transform-style: preserve-3d;
+    transition: transform 0.18s ease-out, border-color 0.25s ease, box-shadow 0.25s ease;
+    position: relative;
+  }
+
+  .card-3d:hover {
+    border-color: rgba(56, 189, 248, 0.55);
+    box-shadow: 0 22px 45px rgba(2, 132, 199, 0.18);
+  }
+
+  .card-3d h3 {
+    font-size: 1.08rem;
+    color: #fff;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .card-3d p, .card-3d li {
+    color: #cbd5e1;
+    font-size: 0.92rem;
+  }
+
+  .card-3d ul, .card-3d ol { padding-left: 18px; margin-top: 8px; }
+  .card-3d li { margin-bottom: 6px; }
+
+  .highlight { color: var(--accent); font-weight: 600; }
+  .highlight-green { color: var(--accent-3); font-weight: 600; }
+  .highlight-warn { color: var(--warn); font-weight: 600; }
+
+  .section { display: none; animation: fadeIn 0.25s ease; }
+  .section.active { display: block; }
+  body.study-all .section { display: block; margin-bottom: 36px; }
+  body.study-all .section-banner { display: flex; }
+
+  .section-banner {
+    display: none;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+    color: var(--accent);
+    font-weight: 700;
+    font-size: 1.1rem;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .pipeline {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin: 16px 0;
+  }
+
+  .pipe-node {
+    flex: 1 1 150px;
+    background: rgba(15, 23, 42, 0.95);
+    border: 1px solid rgba(129, 140, 248, 0.35);
+    border-radius: 12px;
+    padding: 12px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .pipe-node:hover, .pipe-node.selected {
+    border-color: var(--accent);
+    background: rgba(56, 189, 248, 0.14);
+    transform: translateY(-3px);
+  }
+
+  .pipe-node .step-num {
+    font-size: 11px;
+    color: var(--accent);
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+
+  .pipe-node .step-title { font-weight: 700; font-size: 0.95rem; margin: 3px 0; }
+  .pipe-node .step-tools { font-size: 0.78rem; color: var(--muted); }
+  .pipe-arrow { color: var(--accent); font-weight: 800; font-size: 1.2rem; }
+
+  .pipe-detail {
+    margin-top: 12px;
+    padding: 14px 16px;
+    border-radius: 12px;
+    background: rgba(5, 8, 17, 0.75);
+    border-left: 3px solid var(--accent);
+    font-size: 0.92rem;
+    color: #e2e8f0;
+  }
+
+  .callout-warn {
+    margin-top: 14px;
+    padding: 14px 16px;
+    border-radius: 12px;
+    background: rgba(251, 191, 36, 0.08);
+    border: 1px solid rgba(251, 191, 36, 0.35);
+    font-size: 0.9rem;
+    color: #fef3c7;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+    font-size: 0.88rem;
+  }
+
+  th, td {
+    padding: 10px 12px;
+    text-align: left;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.15);
+  }
+
+  th {
+    color: var(--accent);
+    font-weight: 700;
+    background: rgba(56, 189, 248, 0.08);
+  }
+
+  .timeline {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    gap: 12px;
+    margin-top: 12px;
+  }
+
+  .t-item {
+    background: rgba(5, 8, 17, 0.65);
+    border: 1px solid rgba(56, 189, 248, 0.2);
+    border-radius: 12px;
+    padding: 14px;
+  }
+
+  .t-date {
+    font-size: 0.76rem;
+    font-weight: 800;
+    color: var(--accent-3);
+    text-transform: uppercase;
+  }
+
+  pre {
+    background: var(--code-bg);
+    border: 1px solid rgba(56, 189, 248, 0.22);
+    border-radius: 10px;
+    padding: 12px 14px;
+    overflow-x: auto;
+    font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    font-size: 0.83rem;
+    color: #bae6fd;
+    margin-top: 8px;
+    position: relative;
+  }
+
+  .copy-btn {
+    float: right;
+    background: rgba(56, 189, 248, 0.15);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    color: var(--accent);
+    font-size: 0.75rem;
+    padding: 3px 8px;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+
+  .copy-btn:hover { background: rgba(56, 189, 248, 0.3); }
+
+  /* Interactive Shard Simulator */
+  .sim-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    align-items: center;
+    margin: 12px 0;
+  }
+
+  .sim-controls label {
+    font-size: 0.85rem;
+    color: #cbd5e1;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .sim-controls input[type="range"] {
+    accent-color: var(--accent);
+  }
+
+  .shard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+    margin-top: 12px;
+  }
+
+  .node-box {
+    background: rgba(5, 8, 17, 0.75);
+    border: 1px solid rgba(56, 189, 248, 0.28);
+    border-radius: 12px;
+    padding: 12px;
+  }
+
+  .node-box h4 {
+    font-size: 0.85rem;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+
+  .shard-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .shard-pill {
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 4px 8px;
+    border-radius: 7px;
+  }
+
+  .shard-p {
+    background: rgba(56, 189, 248, 0.2);
+    border: 1px solid rgba(56, 189, 248, 0.5);
+    color: #e0f2fe;
+  }
+
+  .shard-r {
+    background: rgba(52, 211, 153, 0.16);
+    border: 1px solid rgba(52, 211, 153, 0.45);
+    color: #d1fae5;
+  }
+
+  .shard-unassigned {
+    background: rgba(251, 191, 36, 0.15);
+    border: 1px dashed rgba(251, 191, 36, 0.55);
+    color: #fef3c7;
+  }
+
+  .stepper { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+
+  .step-pill {
+    padding: 8px 14px;
+    border-radius: 999px;
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 0.84rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .step-pill.active {
+    background: rgba(52, 211, 153, 0.2);
+    border-color: var(--accent-3);
+    color: #fff;
+  }
+
+  .flash-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 18px;
+  }
+
+  .flashcard { height: 220px; perspective: 1000px; cursor: pointer; }
+
+  .flash-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    transform-style: preserve-3d;
+  }
+
+  .flashcard.flipped .flash-inner { transform: rotateY(180deg); }
+
+  .flash-front, .flash-back {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    border-radius: 16px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border: 1px solid var(--border);
+  }
+
+  .flash-front { background: linear-gradient(145deg, #16223d, #0d1527); }
+
+  .flash-back {
+    background: linear-gradient(145deg, #0f293a, #172554);
+    border-color: var(--accent-3);
+    transform: rotateY(180deg);
+  }
+
+  .flash-tag {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  .flash-back .flash-tag { color: var(--accent-3); }
+  .flash-q { font-size: 0.98rem; font-weight: 700; color: #fff; }
+  .flash-a { font-size: 0.87rem; color: #e2e8f0; }
+  .flash-hint { font-size: 0.75rem; color: var(--muted); }
+
+  .quiz-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+
+  .quiz-score {
+    font-weight: 700;
+    color: var(--accent-3);
+    background: rgba(52, 211, 153, 0.12);
+    border: 1px solid rgba(52, 211, 153, 0.3);
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 0.88rem;
+  }
+
+  .quiz-item {
+    background: rgba(5, 8, 17, 0.6);
+    border: 1px solid rgba(148, 163, 184, 0.2);
+    border-radius: 14px;
+    padding: 18px;
+    margin-bottom: 16px;
+  }
+
+  .quiz-q {
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 12px;
+    font-size: 0.96rem;
+  }
+
+  .quiz-opts { display: grid; gap: 8px; }
+
+  .quiz-opt {
+    text-align: left;
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: var(--surface-2);
+    border: 1px solid rgba(148, 163, 184, 0.25);
+    color: var(--text);
+    font-size: 0.88rem;
+    cursor: pointer;
+    transition: all 0.18s ease;
+  }
+
+  .quiz-opt:hover:not(:disabled) {
+    border-color: var(--accent);
+    background: rgba(56, 189, 248, 0.12);
+  }
+
+  .quiz-opt.correct {
+    background: rgba(52, 211, 153, 0.18);
+    border-color: var(--accent-3);
+    color: #ecfdf5;
+  }
+
+  .quiz-opt.wrong {
+    background: rgba(248, 113, 113, 0.18);
+    border-color: var(--danger);
+    color: #fef2f2;
+  }
+
+  .quiz-rationale {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    background: rgba(15, 23, 42, 0.9);
+    border-left: 3px solid var(--accent);
+    display: none;
+  }
+
+  footer {
+    margin-top: 40px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    color: var(--muted);
+    font-size: 0.84rem;
+    padding-top: 18px;
+    border-top: 1px solid rgba(148, 163, 184, 0.16);
+  }
+
+  footer a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  footer a:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div>
+      <div class="badge-row">
+        <span class="badge">Day 2 · Chapter 2 (pp. 25–46)</span>
+        <span class="badge green">Interactive 3D Revision Deck + Quiz</span>
+      </div>
+      <h1>Installing and Configuring OpenSearch</h1>
+      <p class="subtitle">The Definitive Guide to OpenSearch · Nodes, Shards, Segments, Ports, Docker/Tarball Setup, TLS &amp; First CRUD</p>
+    </div>
+    <div class="controls">
+      <a class="btn" href="../../../index.html">&larr; Bookshelf</a>
+      <a class="btn" href="./index.html">&larr; Ch 01</a>
+      <button class="btn" id="toggleAllBtn" onclick="toggleAllSections()">View All Sections</button>
+      <button class="btn" onclick="flipAllCards()">Flip All Flashcards</button>
+    </div>
+  </header>
+
+  <nav class="tabs" id="navTabs">
+    <button class="tab active" data-target="sec-nodes">1. Nodes &amp; Cluster</button>
+    <button class="tab" data-target="sec-storage">2. Shards &amp; Segments</button>
+    <button class="tab" data-target="sec-reqs">3. System &amp; Ports</button>
+    <button class="tab" data-target="sec-config">4. Config &amp; Security</button>
+    <button class="tab" data-target="sec-lab">5. Install &amp; First CRUD</button>
+    <button class="tab" data-target="sec-cards">6. 3D Flashcards</button>
+    <button class="tab" data-target="sec-quiz">7. Chapter 2 Quiz (10 Qs)</button>
+  </nav>
+
+  <!-- SECTION 1: NODES & CLUSTER BASICS -->
+  <section class="section active" id="sec-nodes">
+    <div class="section-banner">1. Nodes Basics &amp; Cluster Architecture (pp. 25–28)</div>
+    <div class="card-3d-wrap" style="margin-bottom: 20px;">
+      <div class="card-3d">
+        <h3>Interactive Node Roles Explorer (Click Any Role)</h3>
+        <p>Nodes are the fundamental building blocks of an OpenSearch cluster. In dev/small environments one process can hold multiple roles; in production, separate specialized roles.</p>
+        <div class="pipeline" id="nodeRoles">
+          <div class="pipe-node selected" data-info="<strong>Data Node (Required for production):</strong> Holds primary &amp; replica shards, stores/manages data, executes indexing, search queries, and real-time analytics. Provides <em>data resilience, fault tolerance, and high availability</em>. <code>node.role: data</code>">
+            <div class="step-num">Required (Prod)</div>
+            <div class="step-title">Data Node</div>
+            <div class="step-tools">Shards &amp; Storage</div>
+          </div>
+          <div class="pipe-node" data-info="<strong>Cluster Manager Node (Required · formerly Master):</strong> Maintains cluster state, orchestrates index creation/deletion, tracks node membership, and handles cluster-wide changes &amp; quorum stability. <code>node.role: cluster_manager</code>">
+            <div class="step-num">Required</div>
+            <div class="step-title">Cluster Manager</div>
+            <div class="step-tools">State &amp; Quorum</div>
+          </div>
+          <div class="pipe-node" data-info="<strong>Ingest Node (Optional):</strong> Preprocesses incoming documents via pipelines (transformation, enrichment, filtering) before indexing into data nodes—ideal for log cleaning and streaming pipelines. <code>node.role: ingest</code>">
+            <div class="step-num">Optional</div>
+            <div class="step-title">Ingest Node</div>
+            <div class="step-tools">Transform &amp; Enrich</div>
+          </div>
+          <div class="pipe-node" data-info="<strong>Coordinating Node (Optional):</strong> Acts as client entry point—distributes search/indexing requests to relevant data nodes and aggregates/merges results before returning to the client. <code>node.role: coordinating_only</code>">
+            <div class="step-num">Optional</div>
+            <div class="step-title">Coordinating</div>
+            <div class="step-tools">Route &amp; Merge</div>
+          </div>
+          <div class="pipe-node" data-info="<strong>Machine Learning (ML) Node (Optional):</strong> Dedicated compute resources for training and running ML models natively (anomaly detection, predictive analytics, recommendations, NLP). <code>node.role: ml</code>">
+            <div class="step-num">Optional</div>
+            <div class="step-title">ML Node</div>
+            <div class="step-tools">Train &amp; Inference</div>
+          </div>
+        </div>
+        <div class="pipe-detail" id="nodeDetail">
+          <strong>Data Node (Required for production):</strong> Holds primary &amp; replica shards, stores/manages data, executes indexing, search queries, and real-time analytics. Provides <em>data resilience, fault tolerance, and high availability</em>. <code>node.role: data</code>
+        </div>
+      </div>
+    </div>
+
+    <div class="card-3d-wrap">
+      <div class="card-3d">
+        <h3>5-Step Cluster Formation Lifecycle (p. 28)</h3>
+        <div class="timeline">
+          <div class="t-item">
+            <div class="t-date">Step 1</div>
+            <strong>Node Provisioning</strong>
+            <p>Deploy nodes with compute/disk resources (on-premises VMs, containers, or cloud).</p>
+          </div>
+          <div class="t-item">
+            <div class="t-date">Step 2</div>
+            <strong>Interconnection</strong>
+            <p>Establish network connectivity (port <code>9300</code>) for node-to-node communication.</p>
+          </div>
+          <div class="t-item">
+            <div class="t-date">Step 3</div>
+            <strong>Configuration</strong>
+            <p>Set <code>cluster.name</code>, node roles, replication rules, and security/TLS settings.</p>
+          </div>
+          <div class="t-item">
+            <div class="t-date">Step 4</div>
+            <strong>Bootstrap</strong>
+            <p>Discover seed hosts, elect the cluster manager node, and establish quorum consistency.</p>
+          </div>
+          <div class="t-item">
+            <div class="t-date">Step 5</div>
+            <strong>Scaling</strong>
+            <p>Add nodes dynamically during peak load; OpenSearch rebalances shards across nodes.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: SHARDS, REPLICAS & SEGMENTS -->
+  <section class="section" id="sec-storage">
+    <div class="section-banner">2. Index Insights: Documents, Shards, Replicas &amp; Segments (pp. 28–30)</div>
+    <div class="grid-2" style="margin-bottom: 20px;">
+      <div class="card-3d-wrap">
+        <div class="card-3d">
+          <h3>Data Hierarchy: Index &rarr; Shard &rarr; Segment</h3>
+          <ul>
+            <li><span class="highlight">Index:</span> Logical namespace of documents sharing a schema (analogous to an RDBMS table) mapped to primary &amp; replica shards.</li>
+            <li><span class="highlight">Document:</span> Basic indexed unit made of JSON key-value fields.</li>
+            <li><span class="highlight">Primary Shard:</span> Independent Lucene sub-index. A hashing algorithm routes each document to a shard (e.g., 5 primaries &asymp; 20% data each).</li>
+            <li><span class="highlight">Replica Shard:</span> Full copy of a primary shard for fault tolerance, HA, and extra parallel read throughput (never placed on the same node as its primary).</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card-3d-wrap">
+        <div class="card-3d">
+          <h3>How Segments Work Under the Hood (p. 30)</h3>
+          <ol>
+            <li><span class="highlight-green">In-Memory Segment:</span> Newly indexed documents are written first to an in-memory segment for fast ingestion and near-real-time visibility.</li>
+            <li><span class="highlight-green">Flush to Disk:</span> OpenSearch periodically flushes in-memory segments to immutable on-disk segments for durability across restarts.</li>
+            <li><span class="highlight-green">Segment Merging:</span> Automatic background merging combines many small segments into larger ones—reducing overhead and speeding up parallel searches.</li>
+            <li><span class="highlight-green">Immutable Updates/Deletes:</span> Old versions are marked obsolete in their current segment while new versions are written to fresh segments.</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+
+    <div class="card-3d-wrap">
+      <div class="card-3d">
+        <h3>Interactive Shard &amp; Replica Placement Simulator</h3>
+        <p>Experiment with primary shards, replicas, and cluster node count to see how OpenSearch distributes shards—and why single-node clusters leave replicas unassigned (<code>yellow</code>).</p>
+        <div class="sim-controls">
+          <label>Primary Shards: <strong id="lbl-p">5</strong> <input type="range" id="rng-p" min="1" max="6" value="5" /></label>
+          <label>Replicas per Primary: <strong id="lbl-r">1</strong> <input type="range" id="rng-r" min="0" max="2" value="1" /></label>
+          <label>Data Nodes: <strong id="lbl-n">2</strong> <input type="range" id="rng-n" min="1" max="3" value="2" /></label>
+          <span class="badge green" id="sim-health">Health: GREEN</span>
+        </div>
+        <div id="sim-summary" style="font-size: 0.86rem; color: #cbd5e1;"></div>
+        <div class="shard-grid" id="sim-grid"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: SYSTEM REQUIREMENTS & PORTS -->
+  <section class="section" id="sec-reqs">
+    <div class="section-banner">3. System Requirements, Java Matrix &amp; Network Ports (pp. 30–32)</div>
+    <div class="grid-2" style="margin-bottom: 20px;">
+      <div class="card-3d-wrap">
+        <div class="card-3d">
+          <h3>Table 2.1: Tested Operating Systems</h3>
+          <table>
+            <thead>
+              <tr><th>Operating System</th><th>Supported Version(s)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>CentOS</td><td>8</td></tr>
+              <tr><td>Rocky Linux</td><td>8</td></tr>
+              <tr><td>Alma Linux</td><td>8</td></tr>
+              <tr><td>Amazon Linux</td><td>2 / 2023</td></tr>
+              <tr><td>Ubuntu</td><td>24.04 LTS</td></tr>
+              <tr><td>Windows Server</td><td>2022</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card-3d-wrap">
+        <div class="card-3d">
+          <h3>Table 2.2: Java Compatibility Matrix</h3>
+          <p>OpenSearch bundles Adoptium JDK; override via <code>OPENSEARCH_JAVA_HOME</code> or <code>JAVA_HOME</code>.</p>
+          <table>
+            <thead>
+              <tr><th>OpenSearch</th><th>Compatible JDK</th><th>Bundled JDK</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>1.0–1.2.x</td><td>11, 15</td><td><code>15.0.1+9</code></td></tr>
+              <tr><td>1.3.x</td><td>8, 11, 14</td><td><code>11.0.23+9</code></td></tr>
+              <tr><td>2.0.0–2.11.x</td><td>11, 17</td><td><code>17.0.2+8</code></td></tr>
+              <tr><td><strong>2.12.0+</strong></td><td>11, 17, 21</td><td><code>21.0.5+11</code></td></tr>
+            </tbody>
+          </table>
+          <pre><button class="copy-btn" onclick="copyCode(this)">Copy</button>export OPENSEARCH_JAVA_HOME=/path/to/opensearch-2.19.2/jdk</pre>
+        </div>
+      </div>
+    </div>
+
+    <div class="card-3d-wrap">
+      <div class="card-3d">
+        <h3>Table 2.3: Required Network Ports (Configurable in <code>opensearch.yml</code>)</h3>
+        <table>
+          <thead>
+            <tr><th>Port</th><th>Component / Purpose</th><th>Notes</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>443</code></td><td>TLS-enabled OpenSearch Dashboards (AWS)</td><td>Used on Amazon OpenSearch Service</td></tr>
+            <tr><td><code>5601</code></td><td>OpenSearch Dashboards</td><td>Default local web UI &amp; Dev Tools</td></tr>
+            <tr><td><code>9200</code></td><td>OpenSearch RESTful API</td><td>HTTP/HTTPS client queries &amp; indexing</td></tr>
+            <tr><td><code>9300</code></td><td>Inter-node communication &amp; transport</td><td>Internal cluster sync &amp; cross-cluster search</td></tr>
+            <tr><td><code>9600</code></td><td>OpenSearch Performance Analyzer</td><td>Metrics &amp; node telemetry</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: CLUSTER CONFIGURATION & SECURITY -->
+  <section class="section" id="sec-config">
+    <div class="section-banner">4. Static vs. Dynamic Settings, Dashboards &amp; Security (pp. 40–44)</div>
+    <div class="grid-2" style="margin-bottom: 20px;">
+      <div class="card-3d-wrap">
+        <div class="card-3d">
+          <h3>Static Settings (<code>opensearch.yml</code> · Restart Required)</h3>
+          <pre><button class="copy-btn" onclick="copyCode(this)">Copy</button>cluster.name: definitive-guide-to-opensearch
+node.name: my-data-1
+node.role: data # cluster_manager, data, ingest, search, ml, remote_cluster_client, coordinating_only
+path.data: [/path/1, /path/2]
+network.host: 0.0.0.0
+http.port: 9200
+discovery.seed_hosts: ["host1", "host2"]
+cluster.initial_master_nodes: ["node-1", "node-2"]</pre>
+        </div>
+      </div>
+
+      <div class="card-3d-wrap">
+        <div class="card-3d">
+          <h3>Dynamic Settings (<code>_cluster/settings</code> · Live!)</h3>
+          <p>Update a running cluster with zero restart using the REST API (<code>persistent</code> survives restarts; <code>transient</code> does not).</p>
+          <pre><button class="copy-btn" onclick="copyCode(this)">Copy</button>curl -X PUT "localhost:9200/_cluster/settings" \
+  -H 'Content-Type: application/json' -d'
+{
+  "persistent": {
+    "cluster.routing.allocation.enable": "all"
+  }
+}'</pre>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card-3d-wrap">
+        <div class="card-3d">
+          <h3>Dashboards Config (<code>opensearch_dashboards.yml</code>)</h3>
+          <pre><button class="copy-btn" onclick="copyCode(this)">Copy</button>server.host: "0.0.0.0"
+server.port: 5601
+opensearch.hosts: ["http://localhost:9200"]
+opensearch.username: "admin"
+opensearch.password: "&lt;your_password&gt;"
+server.ssl.enabled: true
+server.ssl.certificate: /path/to/cert.pem
+server.ssl.key: /path/to/key.pem</pre>
+        </div>
+      </div>
+
+      <div class="card-3d-wrap">
+        <div class="card-3d">
+          <h3>Security Setup: TLS, AuthN &amp; AuthZ (pp. 42–44)</h3>
+          <ul>
+            <li><span class="highlight">Node &amp; HTTP TLS:</span> Enable both <code>plugins.security.ssl.transport.enabled: true</code> (node-to-node) and <code>plugins.security.ssl.http.enabled: true</code> (client-to-node) with JKS keystore &amp; truststore files.</li>
+            <li><span class="highlight">Client-Side TLS:</span> Configure Dashboards &amp; clients to trust the server CA certificate for end-to-end encryption.</li>
+            <li><span class="highlight-green">Authentication (AuthN):</span> Supports Basic Auth, LDAP, Kerberos, SAML, and OpenID Connect.</li>
+            <li><span class="highlight-green">Authorization (AuthZ):</span> Define roles &amp; permissions and associate users via roles mapping (covered deeply in Ch. 12).</li>
+          </ul>
+          <div class="callout-warn">
+            <strong>Production Rule:</strong> Never keep the tarball demo security certificates in production—always replace demo certs and set a strong <code>OPENSEARCH_INITIAL_ADMIN_PASSWORD</code> (required on 2.12+).
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5: INSTALL & FIRST CRUD LAB -->
+  <section class="section" id="sec-lab">
+    <div class="section-banner">5. Installation Commands &amp; Iva's First CRUD Lab (pp. 32–46)</div>
+    <div class="card-3d-wrap" style="margin-bottom: 20px;">
+      <div class="card-3d">
+        <h3>Installation Methods (Switch Method)</h3>
+        <div class="stepper" id="installTabs">
+          <button class="step-pill active" data-inst="docker">Docker (Fastest)</button>
+          <button class="step-pill" data-inst="tar-sec">Tarball (Security Enabled)</button>
+          <button class="step-pill" data-inst="tar-nosec">Tarball (Security Disabled)</button>
+        </div>
+        <div id="installBody"></div>
+      </div>
+    </div>
+
+    <div class="card-3d-wrap">
+      <div class="card-3d">
+        <h3>Initial Exploration: Indexing &amp; Searching Iva's Dress (pp. 44–46)</h3>
+        <p>First hands-on document creation and search query on the <code>fashion</code> index:</p>
+
+        <p style="margin-top: 12px;"><strong>1. Index a Product Document (<code>POST /fashion/_doc</code>):</strong></p>
+        <pre><button class="copy-btn" onclick="copyCode(this)">Copy</button>POST /fashion/_doc
+{
+  "product_id": "123456",
+  "name": "Floral Print Maxi Dress",
+  "category": "Dresses",
+  "price": 59.99,
+  "color": "Blue",
+  "size": ["S", "M", "L"],
+  "description": "Elevate your summer style with this gorgeous floral maxi dress. Featuring a vibrant blue hue and a flattering silhouette, this dress is perfect for any outdoor occasion.",
+  "tags": ["floral", "maxi", "summer", "blue"],
+  "rating": 4.8,
+  "in_stock": true
+}</pre>
+
+        <p style="margin-top: 14px;"><strong>2. Search for Matching Floral Dresses (<code>GET /fashion/_search</code>):</strong></p>
+        <pre><button class="copy-btn" onclick="copyCode(this)">Copy</button>GET /fashion/_search
+{
+  "query": {
+    "match": {
+      "description": "floral"
+    }
+  }
+}</pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 6: 3D FLASHCARDS -->
+  <section class="section" id="sec-cards">
+    <div class="section-banner">6. 3D Active-Recall Revision Flashcards (Click to Flip)</div>
+    <div class="flash-grid">
+      <div class="flashcard" onclick="this.classList.toggle('flipped')">
+        <div class="flash-inner">
+          <div class="flash-front">
+            <span class="flash-tag">Node Roles</span>
+            <div class="flash-q">Which two node roles are required in production vs. optional specialized roles?</div>
+            <span class="flash-hint">Click card to flip ↻</span>
+          </div>
+          <div class="flash-back">
+            <span class="flash-tag">Answer</span>
+            <div class="flash-a"><strong>Required:</strong> <code>cluster_manager</code> (state &amp; quorum) and <code>data</code> (shards &amp; storage).<br><strong>Optional:</strong> <code>ingest</code>, <code>coordinating_only</code>, and <code>ml</code>.</div>
+            <span class="flash-hint">pp. 26–27</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flashcard" onclick="this.classList.toggle('flipped')">
+        <div class="flash-inner">
+          <div class="flash-front">
+            <span class="flash-tag">Segments Lifecycle</span>
+            <div class="flash-q">Why does OpenSearch perform automatic background segment merging?</div>
+            <span class="flash-hint">Click card to flip ↻</span>
+          </div>
+          <div class="flash-back">
+            <span class="flash-tag">Answer</span>
+            <div class="flash-a">Flushing in-memory buffers creates many small immutable on-disk segments. Merging combines smaller segments into larger ones, reducing overhead, reclaiming deleted space, and speeding up searches.</div>
+            <span class="flash-hint">p. 30</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flashcard" onclick="this.classList.toggle('flipped')">
+        <div class="flash-inner">
+          <div class="flash-front">
+            <span class="flash-tag">Networking</span>
+            <div class="flash-q">Contrast ports 9200, 9300, 9600, and 5601 in an OpenSearch deployment.</div>
+            <span class="flash-hint">Click card to flip ↻</span>
+          </div>
+          <div class="flash-back">
+            <span class="flash-tag">Answer</span>
+            <div class="flash-a"><strong>9200:</strong> REST API<br><strong>9300:</strong> Inter-node transport &amp; CCS<br><strong>9600:</strong> Performance Analyzer<br><strong>5601:</strong> OpenSearch Dashboards (443 on AWS TLS).</div>
+            <span class="flash-hint">p. 32</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flashcard" onclick="this.classList.toggle('flipped')">
+        <div class="flash-inner">
+          <div class="flash-front">
+            <span class="flash-tag">Java &amp; Version 2.12+</span>
+            <div class="flash-q">What JDK is bundled with OpenSearch 2.12.0+ and what env var became mandatory in Docker?</div>
+            <span class="flash-hint">Click card to flip ↻</span>
+          </div>
+          <div class="flash-back">
+            <span class="flash-tag">Answer</span>
+            <div class="flash-a">OpenSearch 2.12.0+ bundles <strong>JDK 21.0.5+11</strong> (supports 11, 17, 21). Running 2.12+ requires setting <code>OPENSEARCH_INITIAL_ADMIN_PASSWORD</code>.</div>
+            <span class="flash-hint">pp. 31, 36</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flashcard" onclick="this.classList.toggle('flipped')">
+        <div class="flash-inner">
+          <div class="flash-front">
+            <span class="flash-tag">Cluster Settings</span>
+            <div class="flash-q">What is the operational difference between static and dynamic settings?</div>
+            <span class="flash-hint">Click card to flip ↻</span>
+          </div>
+          <div class="flash-back">
+            <span class="flash-tag">Answer</span>
+            <div class="flash-a"><strong>Static settings</strong> (e.g. <code>cluster.name</code>, <code>path.data</code>) live in <code>opensearch.yml</code> and require a node restart. <strong>Dynamic settings</strong> apply live via <code>PUT /_cluster/settings</code> with zero restart.</div>
+            <span class="flash-hint">pp. 40–41</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flashcard" onclick="this.classList.toggle('flipped')">
+        <div class="flash-inner">
+          <div class="flash-front">
+            <span class="flash-tag">Security &amp; TLS</span>
+            <div class="flash-q">What two TLS layers does OpenSearch separate in <code>opensearch.yml</code>?</div>
+            <span class="flash-hint">Click card to flip ↻</span>
+          </div>
+          <div class="flash-back">
+            <span class="flash-tag">Answer</span>
+            <div class="flash-a"><strong>Transport TLS</strong> (<code>plugins.security.ssl.transport.*</code> for node-to-node) and <strong>HTTP TLS</strong> (<code>plugins.security.ssl.http.*</code> for client-to-node), plus client-side CA trust in Dashboards.</div>
+            <span class="flash-hint">pp. 43–44</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flashcard" onclick="this.classList.toggle('flipped')">
+        <div class="flash-inner">
+          <div class="flash-front">
+            <span class="flash-tag">Sharding Math</span>
+            <div class="flash-q">An index has 5 primary shards and 1 replica. How many total shards exist, and how does OpenSearch assign documents?</div>
+            <span class="flash-hint">Click card to flip ↻</span>
+          </div>
+          <div class="flash-back">
+            <span class="flash-tag">Answer</span>
+            <div class="flash-a"><strong>10 shards total</strong> (5 primary + 5 replica). Incoming documents are routed to a primary shard via a <strong>hashing algorithm</strong> (~20% of data per primary shard).</div>
+            <span class="flash-hint">p. 29</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flashcard" onclick="this.classList.toggle('flipped')">
+        <div class="flash-inner">
+          <div class="flash-front">
+            <span class="flash-tag">AuthN &amp; AuthZ</span>
+            <div class="flash-q">Which authentication protocols does OpenSearch support out of the box?</div>
+            <span class="flash-hint">Click card to flip ↻</span>
+          </div>
+          <div class="flash-back">
+            <span class="flash-tag">Answer</span>
+            <div class="flash-a"><strong>Basic authentication</strong>, <strong>LDAP</strong>, <strong>Kerberos</strong>, <strong>SAML</strong>, and <strong>OpenID Connect (OIDC)</strong>—paired with role mappings for index/cluster authorization.</div>
+            <span class="flash-hint">p. 44</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 7: INTERACTIVE CHAPTER 2 QUIZ -->
+  <section class="section" id="sec-quiz">
+    <div class="section-banner">7. Chapter 2 Interactive Knowledge Check (10 Questions)</div>
+    <div class="card-3d-wrap">
+      <div class="card-3d">
+        <div class="quiz-header">
+          <div>
+            <h3>Chapter 2 Mastery Quiz</h3>
+            <p>Test your knowledge of node roles, shards, segments, ports, setup, and configuration.</p>
+          </div>
+          <div style="display: flex; gap: 10px; align-items: center;">
+            <span class="quiz-score" id="quizScore">Score: 0 / 10</span>
+            <button class="btn" onclick="resetQuiz()">Reset Quiz</button>
+          </div>
+        </div>
+        <div id="quizContainer"></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>The Definitive Guide to OpenSearch &middot; Chapter 2 Revision Deck &amp; Quiz</span>
+    <span>
+      <a href="./index.html">&larr; Ch 01</a> &middot;
+      <a href="../../../index.html">Bookshelf</a>
+    </span>
+  </footer>
+</div>
+
+<script>
+  // Tab switching
+  const tabs = document.querySelectorAll('.tab');
+  const sections = document.querySelectorAll('.section');
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.body.classList.remove('study-all');
+      document.getElementById('toggleAllBtn').classList.remove('active');
+      tabs.forEach(t => t.classList.remove('active'));
+      sections.forEach(s => s.classList.remove('active'));
+      tab.classList.add('active');
+      document.getElementById(tab.dataset.target).classList.add('active');
+    });
+  });
+
+  function toggleAllSections() {
+    const isAll = document.body.classList.toggle('study-all');
+    document.getElementById('toggleAllBtn').classList.toggle('active', isAll);
+    if (!isAll) {
+      const activeTab = document.querySelector('.tab.active') || tabs[0];
+      sections.forEach(s => s.classList.remove('active'));
+      document.getElementById(activeTab.dataset.target).classList.add('active');
+    }
+  }
+
+  let allFlipped = false;
+  function flipAllCards() {
+    allFlipped = !allFlipped;
+    document.querySelectorAll('.flashcard').forEach(c => {
+      c.classList.toggle('flipped', allFlipped);
+    });
+  }
+
+  // Node Role Explorer
+  document.querySelectorAll('#nodeRoles .pipe-node').forEach(node => {
+    node.addEventListener('click', () => {
+      document.querySelectorAll('#nodeRoles .pipe-node').forEach(n => n.classList.remove('selected'));
+      node.classList.add('selected');
+      document.getElementById('nodeDetail').innerHTML = node.dataset.info;
+    });
+  });
+
+  // Shard & Replica Simulator
+  const rngP = document.getElementById('rng-p');
+  const rngR = document.getElementById('rng-r');
+  const rngN = document.getElementById('rng-n');
+
+  function renderShardSim() {
+    const p = Number(rngP.value);
+    const r = Number(rngR.value);
+    const n = Number(rngN.value);
+    document.getElementById('lbl-p').textContent = p;
+    document.getElementById('lbl-r').textContent = r;
+    document.getElementById('lbl-n').textContent = n;
+
+    const nodes = Array.from({ length: n }, () => []);
+    const unassigned = [];
+
+    for (let i = 0; i < p; i++) {
+      const primaryNode = i % n;
+      nodes[primaryNode].push({ type: 'p', label: `P${i}` });
+      for (let copy = 1; copy <= r; copy++) {
+        if (n > copy) {
+          const targetNode = (primaryNode + copy) % n;
+          nodes[targetNode].push({ type: 'r', label: `R${i}` });
+        } else {
+          unassigned.push({ type: 'u', label: `R${i}` });
+        }
+      }
+    }
+
+    const totalShards = p * (1 + r);
+    const healthBadge = document.getElementById('sim-health');
+    if (unassigned.length === 0) {
+      healthBadge.textContent = 'Health: GREEN';
+      healthBadge.style.color = '#34d399';
+      healthBadge.style.borderColor = 'rgba(52, 211, 153, 0.45)';
+    } else {
+      healthBadge.textContent = `Health: YELLOW (${unassigned.length} unassigned)`;
+      healthBadge.style.color = '#fbbf24';
+      healthBadge.style.borderColor = 'rgba(251, 191, 36, 0.5)';
+    }
+
+    const pctPerShard = Math.round(100 / p);
+    document.getElementById('sim-summary').innerHTML =
+      `Total shards: <strong>${totalShards}</strong> (${p} primary &times; ~${pctPerShard}% data each + ${p * r} replica). ` +
+      (unassigned.length > 0
+        ? `OpenSearch refuses to place a replica on the same node as its primary or another identical replica, leaving ${unassigned.length} replica shard(s) unassigned.`
+        : `Every primary and replica sits on a distinct node for full fault tolerance.`);
+
+    const grid = document.getElementById('sim-grid');
+    grid.innerHTML = '';
+    nodes.forEach((shards, idx) => {
+      const box = document.createElement('div');
+      box.className = 'node-box';
+      box.innerHTML = `<h4>Data Node ${idx + 1}</h4><div class="shard-badges">${
+        shards.map(s => `<span class="shard-pill shard-${s.type}">${s.label}</span>`).join('')
+      }</div>`;
+      grid.appendChild(box);
+    });
+
+    if (unassigned.length > 0) {
+      const uBox = document.createElement('div');
+      uBox.className = 'node-box';
+      uBox.style.borderColor = 'rgba(251, 191, 36, 0.45)';
+      uBox.innerHTML = `<h4 style="color:#fbbf24;">Unassigned Shards</h4><div class="shard-badges">${
+        unassigned.map(s => `<span class="shard-pill shard-unassigned">${s.label}</span>`).join('')
+      }</div>`;
+      grid.appendChild(uBox);
+    }
+  }
+
+  [rngP, rngR, rngN].forEach(el => el.addEventListener('input', renderShardSim));
+  renderShardSim();
+
+  // Installation Method Switcher
+  const installSnippets = {
+    docker: `
+      <p><strong>Single-node OpenSearch + Dashboards via Docker (pp. 36–40):</strong></p>
+      <pre><button class="copy-btn" onclick="copyCode(this)">Copy</button># 1. Pull & run OpenSearch (OPENSEARCH_INITIAL_ADMIN_PASSWORD required for 2.12+)
+docker pull opensearchproject/opensearch:latest
+docker run -d --name opensearch -p 9200:9200 -p 9600:9600 \\
+  -e "discovery.type=single-node" \\
+  -e "OPENSEARCH_INITIAL_ADMIN_PASSWORD=&lt;custom-admin-password&gt;" \\
+  opensearchproject/opensearch:latest
+
+# 2. Verify OpenSearch API
+curl -X GET "https://localhost:9200" --insecure -u admin:&lt;custom-admin-password&gt;
+
+# 3. Run OpenSearch Dashboards (http://localhost:5601)
+docker run -d --name opensearch-dashboards -p 5601:5601 \\
+  -e "OPENSEARCH_HOSTS=http://localhost:9200" \\
+  opensearchproject/opensearch-dashboards:latest</pre>`,
+    'tar-sec': `
+      <p><strong>Tarball installation (2.19.2) with demo Security &amp; TLS enabled (pp. 33–34):</strong></p>
+      <pre><button class="copy-btn" onclick="copyCode(this)">Copy</button>wget https://artifacts.opensearch.org/releases/bundle/opensearch/2.19.2/opensearch-2.19.2-linux-x64.tar.gz
+tar -zxvf opensearch-2.19.2-linux-x64.tar.gz
+cd opensearch-2.19.2
+
+# Mandatory admin password & startup with demo TLS certificates
+export OPENSEARCH_INITIAL_ADMIN_PASSWORD=&lt;your_password&gt;
+./opensearch-tar-install.sh
+
+# Verify (--insecure needed for self-signed demo cert)
+curl -X GET https://localhost:9200 -u 'admin:&lt;your_password&gt;' --insecure</pre>`,
+    'tar-nosec': `
+      <p><strong>Tarball installation with Security plugin disabled for local testing (p. 35):</strong></p>
+      <pre><button class="copy-btn" onclick="copyCode(this)">Copy</button># 1. Add to config/opensearch.yml:
+plugins.security.disabled: true
+
+# 2. Start OpenSearch & Dashboards
+./opensearch-tar-install.sh
+curl -X GET http://localhost:9200
+
+# 3. Start OpenSearch Dashboards tarball (http://localhost:5601)
+./bin/opensearch-dashboards</pre>`
+  };
+
+  function setInstallTab(key) {
+    document.querySelectorAll('#installTabs .step-pill').forEach(b => {
+      b.classList.toggle('active', b.dataset.inst === key);
+    });
+    document.getElementById('installBody').innerHTML = installSnippets[key];
+  }
+  document.querySelectorAll('#installTabs .step-pill').forEach(b => {
+    b.addEventListener('click', () => setInstallTab(b.dataset.inst));
+  });
+  setInstallTab('docker');
+
+  // Subtle 3D tilt effect
+  document.querySelectorAll('.card-3d').forEach(card => {
+    card.addEventListener('mousemove', (e) => {
+      const rect = card.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width - 0.5;
+      const y = (e.clientY - rect.top) / rect.height - 0.5;
+      card.style.transform = `rotateY(${x * 4}deg) rotateX(${-y * 4}deg)`;
+    });
+    card.addEventListener('mouseleave', () => {
+      card.style.transform = 'rotateY(0deg) rotateX(0deg)';
+    });
+  });
+
+  function copyCode(btn) {
+    const code = btn.parentElement.innerText.replace(/^Copy\s*/, '');
+    navigator.clipboard.writeText(code);
+    btn.textContent = 'Copied!';
+    setTimeout(() => btn.textContent = 'Copy', 1500);
+  }
+
+  // Built-in Chapter 2 Quiz
+  const quizData = [
+    {
+      q: "1. Which OpenSearch node role (formerly called master node) maintains cluster state, orchestrates index creation/deletion, and maintains quorum?",
+      opts: [
+        "Data node",
+        "Cluster manager node",
+        "Ingest node",
+        "Coordinating node"
+      ],
+      ans: 1,
+      exp: "Cluster manager nodes (previously named master nodes) handle cluster-wide coordination, cluster state, index creation/deletion, and quorum."
+    },
+    {
+      q: "2. What is the role of an optional coordinating node in a distributed OpenSearch cluster?",
+      opts: [
+        "Storing primary and replica Lucene segments on disk",
+        "Running BERT training jobs natively on GPU",
+        "Receiving client requests, routing them to data nodes, and merging search results",
+        "Encrypting inter-node JKS keystores automatically"
+      ],
+      ans: 2,
+      exp: "Coordinating nodes act as intermediaries between clients and data nodes, distributing queries and aggregating/merging results before responding."
+    },
+    {
+      q: "3. When documents are added, updated, or deleted in a shard, how do segments handle durability and optimization?",
+      opts: [
+        "Documents overwrite existing rows in place inside B-Tree pages",
+        "New docs hit an in-memory segment, flush to immutable on-disk segments, and smaller segments merge automatically",
+        "Segments are stored only in RAM unless manually exported via _cat/segments",
+        "Updates pause all searches while rewriting the entire shard file"
+      ],
+      ans: 1,
+      exp: "OpenSearch writes to an in-memory segment, flushes to immutable on-disk segments, marks old versions obsolete on update/delete, and merges small segments in the background."
+    },
+    {
+      q: "4. Which port is used for internal inter-node communication, transport, and cross-cluster search?",
+      opts: ["5601", "9200", "9300", "9600"],
+      ans: 2,
+      exp: "Port 9300 handles internal inter-node transport and cross-cluster search; 9200 is HTTP REST, 5601 is Dashboards, and 9600 is Performance Analyzer."
+    },
+    {
+      q: "5. According to Table 2.2, which JDK version is bundled with OpenSearch 2.12.0 and newer?",
+      opts: [
+        "JDK 8",
+        "JDK 11.0.23+9",
+        "JDK 17.0.2+8",
+        "JDK 21.0.5+11"
+      ],
+      ans: 3,
+      exp: "OpenSearch 2.12.0+ supports JDK 11, 17, and 21, and ships with bundled Adoptium JDK 21.0.5+11."
+    },
+    {
+      q: "6. When starting OpenSearch 2.12+ in Docker with security enabled, which environment variable is required to set the admin password?",
+      opts: [
+        "OPENSEARCH_JAVA_HOME",
+        "OPENSEARCH_INITIAL_ADMIN_PASSWORD",
+        "DISCOVERY_SEED_HOSTS",
+        "PLUGINS_SECURITY_PASSWORD"
+      ],
+      ans: 1,
+      exp: "Starting with OpenSearch 2.12, OPENSEARCH_INITIAL_ADMIN_PASSWORD must be provided to configure the default admin user's password."
+    },
+    {
+      q: "7. Which setting change requires editing opensearch.yml and restarting the node (static setting)?",
+      opts: [
+        "cluster.routing.allocation.enable via PUT /_cluster/settings",
+        "cluster.name or path.data",
+        "Indexing a document via POST /fashion/_doc",
+        "Running GET /_cat/nodes?v"
+      ],
+      ans: 1,
+      exp: "Static settings like cluster.name, node.name, node.role, path.data, and network.host reside in opensearch.yml and require a restart."
+    },
+    {
+      q: "8. Which OpenSearch Dashboards configuration file holds server.host, server.port, and opensearch.hosts?",
+      opts: [
+        "opensearch.yml",
+        "dashboards-cluster.json",
+        "opensearch_dashboards.yml",
+        "jvm.options"
+      ],
+      ans: 2,
+      exp: "OpenSearch Dashboards is configured in opensearch_dashboards.yml (including server.host, server.port, opensearch.hosts, credentials, and server.ssl.*)."
+    },
+    {
+      q: "9. Why does Chapter 2 emphasize configuring both server-side TLS in opensearch.yml and client-side CA trust in Dashboards?",
+      opts: [
+        "To disable the Security plugin automatically",
+        "To create an end-to-end encrypted channel protecting data from eavesdropping or tampering",
+        "To convert dynamic settings into static settings",
+        "To bypass port 9200 in single-node clusters"
+      ],
+      ans: 1,
+      exp: "Server-side transport/HTTP TLS plus client-side truststore/CA configuration ensures end-to-end encryption and server identity verification."
+    },
+    {
+      q: "10. In Chapter 2's initial exploration with Iva, which REST request indexes her 'Floral Print Maxi Dress' into the fashion index?",
+      opts: [
+        "GET /fashion/_search",
+        "POST /fashion/_doc with the JSON product payload",
+        "PUT /_cluster/settings",
+        "DELETE /fashion/_doc/123456"
+      ],
+      ans: 1,
+      exp: "POST /fashion/_doc indexes the JSON dress document, after which GET /fashion/_search queries it (e.g. matching 'floral' in description)."
+    }
+  ];
+
+  let score = 0;
+
+  function renderQuiz() {
+    const container = document.getElementById('quizContainer');
+    container.innerHTML = '';
+    score = 0;
+    document.getElementById('quizScore').textContent = `Score: 0 / ${quizData.length}`;
+
+    quizData.forEach((item, idx) => {
+      const card = document.createElement('div');
+      card.className = 'quiz-item';
+      card.innerHTML = `
+        <div class="quiz-q">${item.q}</div>
+        <div class="quiz-opts" id="opts-${idx}"></div>
+        <div class="quiz-rationale" id="rat-${idx}"></div>
+      `;
+      container.appendChild(card);
+
+      const optsEl = card.querySelector(`#opts-${idx}`);
+      item.opts.forEach((optText, oIdx) => {
+        const btn = document.createElement('button');
+        btn.className = 'quiz-opt';
+        btn.textContent = optText;
+        btn.onclick = () => selectAnswer(idx, oIdx);
+        optsEl.appendChild(btn);
+      });
+    });
+  }
+
+  function selectAnswer(qIdx, chosenIdx) {
+    const item = quizData[qIdx];
+    const buttons = document.querySelectorAll(`#opts-${qIdx} .quiz-opt`);
+    buttons.forEach((btn, idx) => {
+      btn.disabled = true;
+      if (idx === item.ans) btn.classList.add('correct');
+      else if (idx === chosenIdx) btn.classList.add('wrong');
+    });
+
+    if (chosenIdx === item.ans) {
+      score++;
+      document.getElementById('quizScore').textContent = `Score: ${score} / ${quizData.length}`;
+    }
+
+    const rat = document.getElementById(`rat-${qIdx}`);
+    rat.style.display = 'block';
+    rat.innerHTML = `<strong>${chosenIdx === item.ans ? 'Correct!' : 'Review:'}</strong> ${item.exp}`;
+  }
+
+  function resetQuiz() {
+    renderQuiz();
+  }
+
+  renderQuiz();
+</script>
+</body>
+</html>

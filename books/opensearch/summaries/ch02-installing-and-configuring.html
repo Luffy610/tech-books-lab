@@ -4,6 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Chapter 2: Installing and Configuring OpenSearch — 3D Revision Deck & Quiz</title>
+<link rel="stylesheet" href="../../../assets/css/diagrams.css" />
 <style>
   :root {
     --bg: #070b14;
@@ -140,21 +141,21 @@
 
   .tabs {
     display: flex;
+    flex-wrap: wrap;
     gap: 8px;
-    overflow-x: auto;
-    padding-bottom: 8px;
+    padding-bottom: 4px;
     margin-bottom: 24px;
   }
 
   .tab {
     white-space: nowrap;
-    padding: 10px 16px;
+    padding: 9px 13px;
     border-radius: 12px;
     background: rgba(15, 23, 42, 0.65);
     border: 1px solid rgba(148, 163, 184, 0.18);
     color: var(--muted);
     font-weight: 600;
-    font-size: 0.88rem;
+    font-size: 0.82rem;
     cursor: pointer;
     transition: all 0.2s ease;
   }
@@ -595,7 +596,7 @@
   footer a:hover { text-decoration: underline; }
 </style>
 </head>
-<body>
+<body class="study-all">
 <div class="container">
   <header>
     <div>
@@ -609,13 +610,14 @@
     <div class="controls">
       <a class="btn" href="../../../index.html">&larr; Bookshelf</a>
       <a class="btn" href="./index.html">&larr; Ch 01</a>
-      <button class="btn" id="toggleAllBtn" onclick="toggleAllSections()">View All Sections</button>
+      <a class="btn" href="./ch03-deployment-options.html">Ch 03 &rarr;</a>
+      <button class="btn active" id="toggleAllBtn" onclick="toggleAllSections()">View All Sections</button>
       <button class="btn" onclick="flipAllCards()">Flip All Flashcards</button>
     </div>
   </header>
 
   <nav class="tabs" id="navTabs">
-    <button class="tab active" data-target="sec-nodes">1. Nodes &amp; Cluster</button>
+    <button class="tab" data-target="sec-nodes">1. Nodes &amp; Cluster</button>
     <button class="tab" data-target="sec-storage">2. Shards &amp; Segments</button>
     <button class="tab" data-target="sec-reqs">3. System &amp; Ports</button>
     <button class="tab" data-target="sec-config">4. Config &amp; Security</button>
@@ -627,6 +629,50 @@
   <!-- SECTION 1: NODES & CLUSTER BASICS -->
   <section class="section active" id="sec-nodes">
     <div class="section-banner">1. Nodes Basics &amp; Cluster Architecture (pp. 25–28)</div>
+
+    <div class="card-3d-wrap" style="margin-bottom: 20px;">
+      <div class="card-3d">
+        <h3>Interactive 3D Cluster Topology &amp; Request Flow</h3>
+        <p>Orbit all 5 specialized OpenSearch node roles in 3D, watch shard cubes replicate across data nodes, and trigger a live node failure &amp; failover.</p>
+        <div class="dg-theater">
+          <div class="dg-header">
+            <div class="dg-title-group">
+              <span class="dg-badge dg-3d">3D Orbit</span>
+              <span class="dg-badge dg-live">Live Cluster</span>
+              <span class="dg-heading">Node Roles, Port 9300 &amp; Failover</span>
+            </div>
+            <div class="dg-toolbar">
+              <button class="dg-btn is-active" type="button" data-c2-mode="search">Search Flow</button>
+              <button class="dg-btn" type="button" data-c2-mode="write">Write &amp; Replicate</button>
+              <button class="dg-btn is-warn" type="button" data-c2-mode="quorum">Quorum Sync</button>
+              <button class="dg-btn is-danger" type="button" data-c2-mode="failover">Fail Node 2</button>
+              <button class="dg-btn" type="button" id="ch2-cluster-reset">Reset View</button>
+            </div>
+          </div>
+          <div class="dg-stage dg-stage-3d">
+            <div class="dg-hud">
+              <span class="dg-metric is-purple">Scenario:<strong id="ch2-hud-mode">Scatter-Gather</strong></span>
+              <span class="dg-metric">Transport:<strong id="ch2-hud-port">9200 → 9300</strong></span>
+              <span class="dg-metric is-green">Health:<strong id="ch2-hud-health">GREEN</strong></span>
+            </div>
+            <canvas id="ch2-cluster-canvas" aria-label="Interactive 3D OpenSearch cluster topology diagram"></canvas>
+            <span class="dg-orbit-hint">Drag to orbit 360° · Click any node tower</span>
+          </div>
+          <div class="dg-footer">
+            <div class="dg-caption" id="ch2-cluster-caption"></div>
+            <div class="dg-legend">
+              <span class="dg-legend-item"><i class="dg-dot" style="background:#fbbf24;"></i>Cluster Mgr</span>
+              <span class="dg-legend-item"><i class="dg-dot" style="background:#818cf8;"></i>Coordinating</span>
+              <span class="dg-legend-item"><i class="dg-dot" style="background:#f97316;"></i>Ingest</span>
+              <span class="dg-legend-item"><i class="dg-dot" style="background:#38bdf8;"></i>Data / Primary</span>
+              <span class="dg-legend-item"><i class="dg-dot" style="background:#34d399;"></i>Replica</span>
+              <span class="dg-legend-item"><i class="dg-dot" style="background:#f472b6;"></i>ML</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <div class="card-3d-wrap" style="margin-bottom: 20px;">
       <div class="card-3d">
         <h3>Interactive Node Roles Explorer (Click Any Role)</h3>
@@ -739,6 +785,53 @@
         </div>
         <div id="sim-summary" style="font-size: 0.86rem; color: #cbd5e1;"></div>
         <div class="shard-grid" id="sim-grid"></div>
+        <div style="margin-top:12px; display:flex; flex-wrap:wrap; align-items:center; gap:10px;">
+          <button class="dg-btn is-emerald is-active" type="button" id="ch2-route-doc">+ Hash-Route Next Document</button>
+          <span id="ch2-route-log" style="font-size:0.8rem; color:#cbd5e1;">Click to watch <code>hash(doc_id) % P</code> light up its Primary &amp; Replica shards!</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card-3d-wrap" style="margin-top: 20px;">
+      <div class="card-3d">
+        <h3>Interactive Lucene Segment Lifecycle Animator (p. 30)</h3>
+        <p>Segments are <strong>immutable</strong>. Watch new documents hit memory first, flush to disk, get red tombstones (<code>.liv</code>) on update/delete, and merge into fast compact segments.</p>
+        <div class="dg-theater">
+          <div class="dg-header">
+            <div class="dg-title-group">
+              <span class="dg-badge dg-live">Animated Lab</span>
+              <span class="dg-heading">In-Memory Buffer &rarr; Immutable On-Disk Segments &rarr; Merge</span>
+            </div>
+            <div class="dg-toolbar">
+              <button class="dg-btn is-active" type="button" id="ch2-seg-add">+ Index Doc</button>
+              <button class="dg-btn" type="button" id="ch2-seg-flush">Flush to Disk</button>
+              <button class="dg-btn is-warn" type="button" id="ch2-seg-upd">Update / Delete</button>
+              <button class="dg-btn is-emerald is-active" type="button" id="ch2-seg-merge">Merge Segments</button>
+            </div>
+          </div>
+          <div class="dg-seg-row">
+            <div class="dg-seg-box">
+              <div class="dg-seg-box-head"><span>RAM Buffer</span><span style="color:#94a3b8;font-weight:600;">Fast Ingest</span></div>
+              <div class="dg-mem-slots" id="ch2-seg-mem"></div>
+            </div>
+            <div class="dg-flush-arrow">
+              <span>&rarr;</span>
+              <div>FLUSH</div>
+            </div>
+            <div class="dg-seg-box">
+              <div class="dg-seg-box-head"><span>On-Disk Segments (Immutable)</span><span style="color:#6ee7b7;font-weight:600;">Durable</span></div>
+              <div class="dg-disk-segs" id="ch2-seg-disk"></div>
+            </div>
+          </div>
+          <div class="dg-footer">
+            <div class="dg-caption" id="ch2-seg-status"></div>
+            <div class="dg-legend">
+              <span class="dg-legend-item"><i class="dg-dot" style="background:#38bdf8;"></i>Live Doc</span>
+              <span class="dg-legend-item"><i class="dg-dot" style="background:#f87171;"></i>Deleted Tombstone</span>
+              <span class="dg-legend-item"><i class="dg-dot" style="background:#34d399;"></i>Merged Segment</span>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -801,6 +894,86 @@
             <tr><td><code>9600</code></td><td>OpenSearch Performance Analyzer</td><td>Metrics &amp; node telemetry</td></tr>
           </tbody>
         </table>
+      </div>
+    </div>
+
+    <div class="card-3d-wrap" style="margin-top: 20px;">
+      <div class="card-3d">
+        <h3>Animated Network Ports &amp; End-to-End TLS Security Flow</h3>
+        <div class="dg-theater">
+          <div class="dg-header">
+            <div class="dg-title-group">
+              <span class="dg-badge dg-live">Animated 2D</span>
+              <span class="dg-heading">Ports 5601 / 443 · 9200 · 9300 · 9600 &amp; TLS Layers</span>
+            </div>
+            <div class="dg-toolbar">
+              <button class="dg-btn is-warn" type="button" id="ch2-tls-off">Local Dev (Plaintext)</button>
+              <button class="dg-btn is-emerald is-active" type="button" id="ch2-tls-on">Prod TLS + AuthN/AuthZ</button>
+            </div>
+          </div>
+          <div class="dg-svg-wrap">
+            <svg id="ch2-tls-svg" viewBox="0 0 840 198" role="img" aria-label="Animated OpenSearch network ports and TLS flow">
+              <defs>
+                <filter id="ch2Glow" x="-40%" y="-40%" width="180%" height="180%">
+                  <feGaussianBlur stdDeviation="2.8" result="b" />
+                  <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
+                </filter>
+              </defs>
+
+              <!-- Wires -->
+              <path id="ch2-tw1" class="tls-wire" d="M 160 66 L 286 66" stroke="#34d399" stroke-width="2.4" fill="none" />
+              <path id="ch2-tw2" class="tls-wire" d="M 160 134 L 286 106" stroke="#34d399" stroke-width="2.4" fill="none" />
+              <path id="ch2-tw3" class="tls-wire" d="M 454 92 L 578 92" stroke="#34d399" stroke-width="2.4" fill="none" />
+              <path id="ch2-tw4" d="M 454 134 L 578 158" stroke="#818cf8" stroke-width="2" stroke-dasharray="4 4" fill="none" />
+
+              <!-- Nodes -->
+              <rect x="20" y="34" width="140" height="58" rx="12" fill="rgba(15,23,42,0.95)" stroke="#38bdf8" stroke-width="1.6" />
+              <text x="90" y="59" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="800">Dashboards UI</text>
+              <text x="90" y="76" text-anchor="middle" fill="#7dd3fc" font-size="9.5">:5601 (or :443 AWS)</text>
+
+              <rect x="20" y="108" width="140" height="58" rx="12" fill="rgba(15,23,42,0.95)" stroke="#a5b4fc" stroke-width="1.6" />
+              <text x="90" y="133" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="800">REST / SDK Client</text>
+              <text x="90" y="150" text-anchor="middle" fill="#c7d2fe" font-size="9.5">AuthN: IAM/LDAP/OIDC</text>
+
+              <rect x="286" y="42" width="168" height="114" rx="14" fill="rgba(12,35,58,0.95)" stroke="#34d399" stroke-width="1.8" />
+              <text x="370" y="68" text-anchor="middle" fill="#6ee7b7" font-size="9.5" font-weight="800">HTTP TLS + JKS</text>
+              <text x="370" y="92" text-anchor="middle" fill="#fff" font-size="13" font-weight="800">Data Node 1</text>
+              <text x="370" y="112" text-anchor="middle" fill="#bae6fd" font-size="10">REST API · :9200</text>
+              <text x="370" y="130" text-anchor="middle" fill="#94a3b8" font-size="9">Keystore &amp; Truststore</text>
+
+              <rect x="578" y="42" width="234" height="86" rx="14" fill="rgba(15,23,42,0.95)" stroke="#34d399" stroke-width="1.6" />
+              <text x="695" y="68" text-anchor="middle" fill="#6ee7b7" font-size="9.5" font-weight="800">TRANSPORT TLS · :9300</text>
+              <text x="695" y="92" text-anchor="middle" fill="#fff" font-size="13" font-weight="800">Data Node 2 / Peer</text>
+              <text x="695" y="110" text-anchor="middle" fill="#cbd5e1" font-size="9.5">Cluster sync &amp; cross-cluster search</text>
+
+              <rect x="578" y="138" width="234" height="44" rx="10" fill="rgba(30,27,75,0.88)" stroke="#818cf8" stroke-width="1.4" />
+              <text x="695" y="164" text-anchor="middle" fill="#e0e7ff" font-size="10.5" font-weight="700">Performance Analyzer · :9600</text>
+
+              <!-- Lock pills -->
+              <g class="tls-lock" transform="translate(222, 50)">
+                <rect x="-24" y="-10" width="48" height="19" rx="9" fill="#064e3b" stroke="#34d399" />
+                <text x="0" y="3" text-anchor="middle" fill="#d1fae5" font-size="8.5" font-weight="800">🔒 TLS</text>
+              </g>
+              <g class="tls-lock" transform="translate(222, 128)">
+                <rect x="-24" y="-10" width="48" height="19" rx="9" fill="#064e3b" stroke="#34d399" />
+                <text x="0" y="3" text-anchor="middle" fill="#d1fae5" font-size="8.5" font-weight="800">🔒 :9200</text>
+              </g>
+              <g class="tls-lock" transform="translate(516, 74)">
+                <rect x="-26" y="-10" width="52" height="19" rx="9" fill="#064e3b" stroke="#34d399" />
+                <text x="0" y="3" text-anchor="middle" fill="#d1fae5" font-size="8.5" font-weight="800">🔒 mTLS</text>
+              </g>
+
+              <!-- Animated packets -->
+              <circle id="ch2-tp1" r="4.6" fill="#34d399" filter="url(#ch2Glow)" />
+              <circle id="ch2-tp2" r="4.6" fill="#34d399" filter="url(#ch2Glow)" />
+              <circle id="ch2-tp3" r="4.6" fill="#34d399" filter="url(#ch2Glow)" />
+              <circle id="ch2-tp4" r="3.8" fill="#818cf8" filter="url(#ch2Glow)" />
+            </svg>
+          </div>
+          <div class="dg-footer">
+            <div class="dg-caption" id="ch2-tls-caption"></div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -1068,11 +1241,14 @@ server.ssl.key: /path/to/key.pem</pre>
     <span>The Definitive Guide to OpenSearch &middot; Chapter 2 Revision Deck &amp; Quiz</span>
     <span>
       <a href="./index.html">&larr; Ch 01</a> &middot;
+      <a href="./ch03-deployment-options.html">Ch 03 &rarr;</a> &middot;
       <a href="../../../index.html">Bookshelf</a>
     </span>
   </footer>
 </div>
 
+<script src="../../../assets/js/diagrams.js"></script>
+<script src="../../../assets/js/ch02-diagrams.js"></script>
 <script>
   // Tab switching
   const tabs = document.querySelectorAll('.tab');
@@ -1085,17 +1261,23 @@ server.ssl.key: /path/to/key.pem</pre>
       sections.forEach(s => s.classList.remove('active'));
       tab.classList.add('active');
       document.getElementById(tab.dataset.target).classList.add('active');
+      window.dispatchEvent(new Event('resize'));
     });
   });
 
   function toggleAllSections() {
     const isAll = document.body.classList.toggle('study-all');
     document.getElementById('toggleAllBtn').classList.toggle('active', isAll);
-    if (!isAll) {
+    if (isAll) {
+      tabs.forEach(t => t.classList.remove('active'));
+    } else {
       const activeTab = document.querySelector('.tab.active') || tabs[0];
+      tabs.forEach(t => t.classList.remove('active'));
+      activeTab.classList.add('active');
       sections.forEach(s => s.classList.remove('active'));
       document.getElementById(activeTab.dataset.target).classList.add('active');
     }
+    window.dispatchEvent(new Event('resize'));
   }
 
   let allFlipped = false;

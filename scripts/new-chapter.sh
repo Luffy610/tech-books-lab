@@ -80,7 +80,7 @@ cat > "$SUMMARY_FILE" <<EOF
   <link rel="stylesheet" href="../../../assets/css/theme.css" />
   <script defer src="../../../assets/js/main.js"></script>
 </head>
-<body>
+<body class="study-all">
   <header class="site-header">
     <div class="header-inner">
       <a class="brand" href="../../../index.html">

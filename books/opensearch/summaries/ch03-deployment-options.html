@@ -1,0 +1,1487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Chapter 3: Deployment Options — AWS OpenSearch Service &amp; Serverless</title>
+<link rel="stylesheet" href="../../../assets/css/diagrams.css" />
+<style>
+  :root {
+    --bg: #070b14;
+    --surface: #0f172a;
+    --surface-2: #162038;
+    --border: rgba(56, 189, 248, 0.22);
+    --accent: #38bdf8;
+    --accent-2: #818cf8;
+    --accent-3: #34d399;
+    --warn: #fbbf24;
+    --danger: #f87171;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --code-bg: #050811;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    background: radial-gradient(circle at 15% 10%, #111c36 0%, #070b14 55%, #04060c 100%);
+    color: var(--text);
+    min-height: 100vh;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(56, 189, 248, 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(56, 189, 248, 0.04) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    position: relative;
+    z-index: 1;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 28px 20px 64px;
+  }
+
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+    padding: 20px 24px;
+    background: rgba(15, 23, 42, 0.82);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45);
+  }
+
+  .badge-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 6px;
+  }
+
+  .badge {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(56, 189, 248, 0.14);
+    color: var(--accent);
+    border: 1px solid rgba(56, 189, 248, 0.3);
+  }
+
+  .badge.green {
+    background: rgba(52, 211, 153, 0.14);
+    color: var(--accent-3);
+    border-color: rgba(52, 211, 153, 0.3);
+  }
+
+  .badge.purple {
+    background: rgba(129, 140, 248, 0.16);
+    color: #c7d2fe;
+    border-color: rgba(129, 140, 248, 0.38);
+  }
+
+  h1 {
+    font-size: clamp(1.42rem, 2.5vw, 1.98rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    background: linear-gradient(90deg, #ffffff, #7dd3fc, #a5b4fc);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .subtitle {
+    color: var(--muted);
+    font-size: 0.92rem;
+    margin-top: 2px;
+  }
+
+  .controls {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .btn {
+    background: var(--surface-2);
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 9px 14px;
+    border-radius: 10px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.2s ease;
+  }
+
+  .btn:hover {
+    border-color: var(--accent);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px rgba(56, 189, 248, 0.18);
+  }
+
+  .btn.active {
+    background: linear-gradient(135deg, rgba(56, 189, 248, 0.25), rgba(129, 140, 248, 0.25));
+    border-color: var(--accent);
+    color: #fff;
+  }
+
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-bottom: 4px;
+    margin-bottom: 24px;
+  }
+
+  .tab {
+    white-space: nowrap;
+    padding: 9px 13px;
+    border-radius: 12px;
+    background: rgba(15, 23, 42, 0.65);
+    border: 1px solid rgba(148, 163, 184, 0.18);
+    color: var(--muted);
+    font-weight: 600;
+    font-size: 0.82rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .tab:hover { color: var(--text); border-color: rgba(56, 189, 248, 0.4); }
+
+  .tab.active {
+    background: linear-gradient(135deg, #0284c7, #4f46e5);
+    color: #fff;
+    border-color: transparent;
+    box-shadow: 0 8px 20px rgba(2, 132, 199, 0.35);
+  }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 20px;
+  }
+
+  .card-3d-wrap { perspective: 1100px; }
+
+  .card-3d {
+    background: linear-gradient(160deg, rgba(22, 32, 56, 0.9), rgba(11, 17, 32, 0.95));
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 22px;
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.4);
+    transform-style: preserve-3d;
+    transition: transform 0.18s ease-out, border-color 0.25s ease, box-shadow 0.25s ease;
+    position: relative;
+  }
+
+  .card-3d:hover {
+    border-color: rgba(56, 189, 248, 0.55);
+    box-shadow: 0 22px 45px rgba(2, 132, 199, 0.18);
+  }
+
+  .card-3d h3 {
+    font-size: 1.08rem;
+    color: #fff;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .card-3d p, .card-3d li {
+    color: #cbd5e1;
+    font-size: 0.92rem;
+  }
+
+  .card-3d ul, .card-3d ol { padding-left: 18px; margin-top: 8px; }
+  .card-3d li { margin-bottom: 6px; }
+
+  .highlight { color: var(--accent); font-weight: 600; }
+  .highlight-green { color: var(--accent-3); font-weight: 600; }
+  .highlight-warn { color: var(--warn); font-weight: 600; }
+
+  .section { display: none; animation: fadeIn 0.25s ease; }
+  .section.active { display: block; }
+  body.study-all .section { display: block; margin-bottom: 36px; }
+  body.study-all .section-banner { display: flex; }
+
+  .section-banner {
+    display: none;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+    color: var(--accent);
+    font-weight: 700;
+    font-size: 1.1rem;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .pipe-detail {
+    margin-top: 12px;
+    padding: 14px 16px;
+    border-radius: 12px;
+    background: rgba(5, 8, 17, 0.75);
+    border-left: 3px solid var(--accent);
+    font-size: 0.92rem;
+    color: #e2e8f0;
+  }
+
+  .callout-warn {
+    margin-top: 14px;
+    padding: 14px 16px;
+    border-radius: 12px;
+    background: rgba(251, 191, 36, 0.08);
+    border: 1px solid rgba(251, 191, 36, 0.35);
+    font-size: 0.9rem;
+    color: #fef3c7;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+    font-size: 0.88rem;
+  }
+
+  th, td {
+    padding: 10px 12px;
+    text-align: left;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.15);
+  }
+
+  th {
+    color: var(--accent);
+    font-weight: 700;
+    background: rgba(56, 189, 248, 0.08);
+  }
+
+  .timeline {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+    gap: 12px;
+    margin-top: 12px;
+  }
+
+  .t-item {
+    background: rgba(5, 8, 17, 0.65);
+    border: 1px solid rgba(56, 189, 248, 0.22);
+    border-radius: 12px;
+    padding: 14px;
+  }
+
+  .t-date {
+    font-size: 0.76rem;
+    font-weight: 800;
+    color: var(--accent-3);
+    text-transform: uppercase;
+  }
+
+  .partner-card {
+    background: rgba(5, 8, 17, 0.72);
+    border: 1px solid rgba(56, 189, 248, 0.24);
+    border-radius: 14px;
+    padding: 16px;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+  }
+
+  .partner-card:hover {
+    border-color: rgba(56, 189, 248, 0.6);
+    transform: translateY(-2px);
+  }
+
+  .partner-tag {
+    display: inline-block;
+    font-size: 0.68rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 2px 8px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+    background: rgba(52, 211, 153, 0.14);
+    color: var(--accent-3);
+    border: 1px solid rgba(52, 211, 153, 0.3);
+  }
+
+  pre {
+    background: var(--code-bg);
+    border: 1px solid rgba(56, 189, 248, 0.22);
+    border-radius: 10px;
+    padding: 12px 14px;
+    overflow-x: auto;
+    font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    font-size: 0.81rem;
+    color: #bae6fd;
+    margin-top: 8px;
+    position: relative;
+  }
+
+  .copy-btn {
+    float: right;
+    background: rgba(56, 189, 248, 0.15);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    color: var(--accent);
+    font-size: 0.75rem;
+    padding: 3px 8px;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+
+  .copy-btn:hover { background: rgba(56, 189, 248, 0.3); }
+
+  .flash-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 18px;
+  }
+
+  .flashcard { height: 225px; perspective: 1000px; cursor: pointer; }
+
+  .flash-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    transform-style: preserve-3d;
+  }
+
+  .flashcard.flipped .flash-inner { transform: rotateY(180deg); }
+
+  .flash-front, .flash-back {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    border-radius: 16px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border: 1px solid var(--border);
+  }
+
+  .flash-front { background: linear-gradient(145deg, #16223d, #0d1527); }
+
+  .flash-back {
+    background: linear-gradient(145deg, #0f293a, #172554);
+    border-color: var(--accent-3);
+    transform: rotateY(180deg);
+  }
+
+  .flash-tag {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  .flash-back .flash-tag { color: var(--accent-3); }
+  .flash-q { font-size: 0.96rem; font-weight: 700; color: #fff; }
+  .flash-a { font-size: 0.85rem; color: #e2e8f0; }
+  .flash-hint { font-size: 0.75rem; color: var(--muted); }
+
+  .quiz-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+
+  .quiz-score {
+    font-weight: 700;
+    color: var(--accent-3);
+    background: rgba(52, 211, 153, 0.12);
+    border: 1px solid rgba(52, 211, 153, 0.3);
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 0.88rem;
+  }
+
+  .quiz-item {
+    background: rgba(5, 8, 17, 0.6);
+    border: 1px solid rgba(148, 163, 184, 0.2);
+    border-radius: 14px;
+    padding: 18px;
+    margin-bottom: 16px;
+  }
+
+  .quiz-q {
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 12px;
+    font-size: 0.96rem;
+  }
+
+  .quiz-opts { display: grid; gap: 8px; }
+
+  .quiz-opt {
+    text-align: left;
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: var(--surface-2);
+    border: 1px solid rgba(148, 163, 184, 0.25);
+    color: var(--text);
+    font-size: 0.88rem;
+    cursor: pointer;
+    transition: all 0.18s ease;
+  }
+
+  .quiz-opt:hover:not(:disabled) {
+    border-color: var(--accent);
+    background: rgba(56, 189, 248, 0.12);
+  }
+
+  .quiz-opt.correct {
+    background: rgba(52, 211, 153, 0.18);
+    border-color: var(--accent-3);
+    color: #ecfdf5;
+  }
+
+  .quiz-opt.wrong {
+    background: rgba(248, 113, 113, 0.18);
+    border-color: var(--danger);
+    color: #fef2f2;
+  }
+
+  .quiz-rationale {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    background: rgba(15, 23, 42, 0.9);
+    border-left: 3px solid var(--accent);
+    display: none;
+  }
+
+  footer {
+    margin-top: 40px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    color: var(--muted);
+    font-size: 0.84rem;
+    padding-top: 18px;
+    border-top: 1px solid rgba(148, 163, 184, 0.16);
+  }
+
+  footer a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  footer a:hover { text-decoration: underline; }
+</style>
+</head>
+<body class="study-all">
+<div class="container">
+  <header>
+    <div>
+      <div class="badge-row">
+        <span class="badge">Day 3 · Chapter 3 (pp. 47–63)</span>
+        <span class="badge purple">3D Interactive Architecture + Live Labs</span>
+        <span class="badge green">10-Q Mastery Quiz</span>
+      </div>
+      <h1>Deployment Options: AWS Managed &amp; Serverless</h1>
+      <p class="subtitle">The Definitive Guide to OpenSearch · Managed Domains, Rightsizing, ISM Tiering, Serverless OCUs, Security &amp; Hosting Partners</p>
+    </div>
+    <div class="controls">
+      <a class="btn" href="../../../index.html">&larr; Bookshelf</a>
+      <a class="btn" href="./ch02-installing-and-configuring.html">&larr; Ch 02</a>
+      <button class="btn active" id="toggleAllBtn" onclick="toggleAllSections()">View All Sections</button>
+      <button class="btn" onclick="flipAllCards()">Flip All Flashcards</button>
+    </div>
+  </header>
+
+  <nav class="tabs" id="navTabs">
+    <button class="tab" data-target="sec-managed">1. Managed Clusters</button>
+    <button class="tab" data-target="sec-sizing">2. Rightsizing &amp; ISM</button>
+    <button class="tab" data-target="sec-serverless">3. Serverless &amp; OCUs</button>
+    <button class="tab" data-target="sec-security">4. Ingest, Security &amp; Ops</button>
+    <button class="tab" data-target="sec-decide">5. Compare &amp; Partners</button>
+    <button class="tab" data-target="sec-cards">6. 3D Flashcards</button>
+    <button class="tab" data-target="sec-quiz">7. Chapter 3 Quiz (10 Qs)</button>
+  </nav>
+
+  <!-- SECTION 1: MANAGED CLUSTERS -->
+  <section class="section active" id="sec-managed">
+    <div class="section-banner">1. Amazon OpenSearch Service Managed Clusters (pp. 48–51)</div>
+
+    <div class="card-3d-wrap" style="margin-bottom: 20px;">
+      <div class="card-3d">
+        <h3>3D Managed Domain Architecture &amp; Cross-AZ Explorer (Fig. 3.1)</h3>
+        <p>A managed deployment creates a <strong>domain</strong> containing your OpenSearch cluster, EC2 hardware, and management plane inside an AWS VPC.</p>
+
+        <div class="dg-theater">
+          <div class="dg-header">
+            <div class="dg-title-group">
+              <span class="dg-badge dg-3d">3D Orbit</span>
+              <span class="dg-badge dg-live">Live Flow</span>
+              <span class="dg-heading">Multi-AZ OpenSearch Service Domain</span>
+            </div>
+            <div class="dg-toolbar">
+              <button class="dg-btn is-active" type="button" data-m3-mode="search">Search Flow</button>
+              <button class="dg-btn" type="button" data-m3-mode="write">Cross-AZ Write</button>
+              <button class="dg-btn is-warn" type="button" data-m3-mode="failover">Leader Failover</button>
+              <button class="dg-btn is-emerald" type="button" data-m3-mode="snapshot">Auto-Snapshot</button>
+              <button class="dg-btn" type="button" data-m3-az="1">1-AZ</button>
+              <button class="dg-btn" type="button" data-m3-az="2">2-AZ</button>
+              <button class="dg-btn is-active" type="button" data-m3-az="3">3-AZ</button>
+              <button class="dg-btn" type="button" id="ch3-managed-reset">Reset View</button>
+            </div>
+          </div>
+          <div class="dg-stage dg-stage-3d">
+            <div class="dg-hud">
+              <span class="dg-metric">Topology:<strong id="ch3-hud-az">3-AZ</strong></span>
+              <span class="dg-metric is-green">SLA:<strong id="ch3-hud-sla">99.99% SLA</strong></span>
+              <span class="dg-metric is-warn">Quorum:<strong id="ch3-hud-leader">CM-1 Active</strong></span>
+            </div>
+            <canvas id="ch3-managed-canvas" aria-label="Interactive 3D Amazon OpenSearch Service Managed Domain diagram"></canvas>
+            <span class="dg-orbit-hint">Drag to orbit 360° · Double-click to reset</span>
+          </div>
+          <div class="dg-footer">
+            <div class="dg-caption" id="ch3-managed-caption">
+              <strong>Search Flow:</strong> Dashboards &amp; REST APIs hit the <strong>Application Load Balancer</strong> &rarr; optional <strong>Coordinator nodes</strong> &rarr; parallel queries across <strong>Hot Data</strong> &amp; <strong>UltraWarm</strong> nodes.
+            </div>
+            <div class="dg-legend">
+              <span class="dg-legend-item"><i class="dg-dot" style="background:#818cf8;"></i>ALB / Coord</span>
+              <span class="dg-legend-item"><i class="dg-dot" style="background:#38bdf8;"></i>Hot Data</span>
+              <span class="dg-legend-item"><i class="dg-dot" style="background:#14b8a6;"></i>UltraWarm</span>
+              <span class="dg-legend-item"><i class="dg-dot" style="background:#fbbf24;"></i>Cluster Mgr</span>
+              <span class="dg-legend-item"><i class="dg-dot" style="background:#34d399;"></i>S3 Snapshots</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card-3d-wrap" style="margin-bottom: 20px;">
+      <div class="card-3d">
+        <h3>Animated AWS Data Integration Pipeline (Fig. 3.2)</h3>
+        <p>How diverse AWS and open-source tools stream, buffer, transform, and query data inside Amazon OpenSearch Service.</p>
+
+        <div class="dg-theater">
+          <div class="dg-header">
+            <div class="dg-title-group">
+              <span class="dg-badge dg-live">Animated 2D</span>
+              <span class="dg-heading">Collection &rarr; Buffering &rarr; Transformation &rarr; Query</span>
+            </div>
+            <div class="dg-toolbar">
+              <button class="dg-btn" type="button" id="ch3-int-reset">Show All Tools</button>
+            </div>
+          </div>
+          <div class="dg-svg-wrap">
+            <svg id="ch3-int-svg" viewBox="0 0 860 278" role="img" aria-label="Animated AWS integrations architecture diagram">
+              <defs>
+                <filter id="ch3Glow" x="-40%" y="-40%" width="180%" height="180%">
+                  <feGaussianBlur stdDeviation="3" result="b" />
+                  <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
+                </filter>
+              </defs>
+
+              <!-- Column backdrops -->
+              <rect x="14" y="16" width="186" height="246" rx="14" fill="rgba(15,23,42,0.72)" stroke="rgba(56,189,248,0.28)" />
+              <rect x="228" y="16" width="194" height="246" rx="14" fill="rgba(15,23,42,0.72)" stroke="rgba(129,140,248,0.28)" />
+              <rect x="450" y="16" width="194" height="246" rx="14" fill="rgba(15,23,42,0.72)" stroke="rgba(249,115,22,0.28)" />
+              <rect x="672" y="16" width="174" height="246" rx="14" fill="rgba(15,23,42,0.72)" stroke="rgba(52,211,153,0.34)" />
+
+              <text x="107" y="40" text-anchor="middle" fill="#7dd3fc" font-size="11" font-weight="800" letter-spacing="1.2">1. COLLECTION</text>
+              <text x="325" y="40" text-anchor="middle" fill="#a5b4fc" font-size="11" font-weight="800" letter-spacing="1.2">2. BUFFERING</text>
+              <text x="547" y="40" text-anchor="middle" fill="#fdba74" font-size="11" font-weight="800" letter-spacing="1.2">3. TRANSFORMATION</text>
+              <text x="759" y="40" text-anchor="middle" fill="#6ee7b7" font-size="11" font-weight="800" letter-spacing="1.2">4. QUERY &amp; VIZ</text>
+
+              <!-- Animated connector paths -->
+              <path id="ch3-iw1" d="M 200 139 C 212 139, 216 139, 228 139" stroke="#38bdf8" stroke-width="2.5" fill="none" opacity="0.65" />
+              <path id="ch3-iw2" d="M 422 139 C 434 139, 438 139, 450 139" stroke="#818cf8" stroke-width="2.5" fill="none" opacity="0.65" />
+              <path id="ch3-iw3" d="M 644 139 C 656 139, 660 139, 672 139" stroke="#34d399" stroke-width="2.5" fill="none" opacity="0.65" />
+
+              <circle id="ch3-id1" r="4.5" fill="#38bdf8" filter="url(#ch3Glow)" />
+              <circle id="ch3-id2" r="4" fill="#7dd3fc" filter="url(#ch3Glow)" />
+              <circle id="ch3-id3" r="4.5" fill="#a5b4fc" filter="url(#ch3Glow)" />
+              <circle id="ch3-id4" r="4" fill="#fbbf24" filter="url(#ch3Glow)" />
+              <circle id="ch3-id5" r="4.5" fill="#34d399" filter="url(#ch3Glow)" />
+              <circle id="ch3-id6" r="4" fill="#6ee7b7" filter="url(#ch3Glow)" />
+
+              <!-- Collection chips -->
+              <g class="dg-svg-node" data-group="col" data-info="<strong>Kinesis Agent &amp; CloudWatch Agent:</strong> Lightweight AWS host agents shipping EC2/on-prem logs and metrics into streaming buffers.">
+                <rect x="28" y="58" width="158" height="32" rx="8" fill="#0f2540" stroke="#38bdf8" stroke-width="1.2" />
+                <text x="107" y="78" text-anchor="middle" fill="#e0f2fe" font-size="10.5" font-weight="700">Kinesis / CloudWatch Agent</text>
+              </g>
+              <g class="dg-svg-node" data-group="col" data-info="<strong>Fluentd &amp; Fluent Bit:</strong> Open-source CNCF log shippers—Fluent Bit excels in Kubernetes containers with tiny memory footprint.">
+                <rect x="28" y="102" width="158" height="32" rx="8" fill="#0f2540" stroke="#38bdf8" stroke-width="1.2" />
+                <text x="107" y="122" text-anchor="middle" fill="#e0f2fe" font-size="10.5" font-weight="700">Fluentd &amp; Fluent Bit</text>
+              </g>
+              <g class="dg-svg-node" data-group="col" data-info="<strong>OpenTelemetry Collector:</strong> Vendor-neutral collector for unified logs, metrics, and distributed traces across microservices.">
+                <rect x="28" y="146" width="158" height="32" rx="8" fill="#0f2540" stroke="#38bdf8" stroke-width="1.2" />
+                <text x="107" y="166" text-anchor="middle" fill="#e0f2fe" font-size="10.5" font-weight="700">OpenTelemetry Collector</text>
+              </g>
+              <g class="dg-svg-node" data-group="col" data-info="<strong>Direct App / DynamoDB / DocumentDB:</strong> Application sources emit events directly into OpenSearch Ingestion pipelines or streams.">
+                <rect x="28" y="190" width="158" height="32" rx="8" fill="#0f2540" stroke="#38bdf8" stroke-width="1.2" />
+                <text x="107" y="210" text-anchor="middle" fill="#e0f2fe" font-size="10.5" font-weight="700">DynamoDB / DocumentDB</text>
+              </g>
+
+              <!-- Buffering chips -->
+              <g class="dg-svg-node" data-group="buf" data-info="<strong>Amazon OpenSearch Ingestion (Data Prepper):</strong> Serverless, autoscaled ETL pipeline buffering, enriching, and routing data to domains or Serverless collections.">
+                <rect x="242" y="58" width="166" height="32" rx="8" fill="#1e1b4b" stroke="#818cf8" stroke-width="1.4" />
+                <text x="325" y="78" text-anchor="middle" fill="#e0e7ff" font-size="10.5" font-weight="700">OpenSearch Ingestion</text>
+              </g>
+              <g class="dg-svg-node" data-group="buf" data-info="<strong>Amazon Kinesis Data Streams &amp; Firehose:</strong> Real-time streaming ingestion handling massive telemetry throughput with near-zero ops.">
+                <rect x="242" y="102" width="166" height="32" rx="8" fill="#1e1b4b" stroke="#818cf8" stroke-width="1.2" />
+                <text x="325" y="122" text-anchor="middle" fill="#e0e7ff" font-size="10.5" font-weight="700">Kinesis &amp; Data Firehose</text>
+              </g>
+              <g class="dg-svg-node" data-group="buf" data-info="<strong>Amazon SQS &amp; Amazon S3:</strong> Durable decoupling queues (SQS) and object-lake staging (S3) for burst absorption and replay.">
+                <rect x="242" y="146" width="166" height="32" rx="8" fill="#1e1b4b" stroke="#818cf8" stroke-width="1.2" />
+                <text x="325" y="166" text-anchor="middle" fill="#e0e7ff" font-size="10.5" font-weight="700">Amazon SQS / S3</text>
+              </g>
+              <g class="dg-svg-node" data-group="buf" data-info="<strong>Amazon MSK (Managed Kafka):</strong> High-throughput distributed event log for multi-consumer architectures feeding OpenSearch.">
+                <rect x="242" y="190" width="166" height="32" rx="8" fill="#1e1b4b" stroke="#818cf8" stroke-width="1.2" />
+                <text x="325" y="210" text-anchor="middle" fill="#e0e7ff" font-size="10.5" font-weight="700">Amazon MSK (Kafka)</text>
+              </g>
+
+              <!-- Transformation chips -->
+              <g class="dg-svg-node" data-group="tr" data-info="<strong>OpenSearch Ingestion / Data Prepper:</strong> Filters, normalizes, enriches, and aggregates raw logs before indexing into OpenSearch.">
+                <rect x="464" y="58" width="166" height="32" rx="8" fill="#2d1912" stroke="#f97316" stroke-width="1.3" />
+                <text x="547" y="78" text-anchor="middle" fill="#ffedd5" font-size="10.5" font-weight="700">OpenSearch Ingestion</text>
+              </g>
+              <g class="dg-svg-node" data-group="tr" data-info="<strong>AWS Glue (Python / Spark-Scala):</strong> Serverless ETL jobs transforming large batch or streaming datasets before loading collections.">
+                <rect x="464" y="102" width="166" height="32" rx="8" fill="#2d1912" stroke="#f97316" stroke-width="1.2" />
+                <text x="547" y="122" text-anchor="middle" fill="#ffedd5" font-size="10.5" font-weight="700">AWS Glue (Spark / Python)</text>
+              </g>
+              <g class="dg-svg-node" data-group="tr" data-info="<strong>AWS Lambda &amp; Data Firehose:</strong> Event-driven serverless transformation triggered by S3/Kinesis events to reshape JSON documents.">
+                <rect x="464" y="146" width="166" height="32" rx="8" fill="#2d1912" stroke="#f97316" stroke-width="1.2" />
+                <text x="547" y="166" text-anchor="middle" fill="#ffedd5" font-size="10.5" font-weight="700">Lambda / Data Firehose</text>
+              </g>
+              <g class="dg-svg-node" data-group="tr" data-info="<strong>Apache Spark Streaming &amp; Apache Flink:</strong> Stateful distributed stream processing for windowing, joins, and real-time enrichment.">
+                <rect x="464" y="190" width="166" height="32" rx="8" fill="#2d1912" stroke="#f97316" stroke-width="1.2" />
+                <text x="547" y="210" text-anchor="middle" fill="#ffedd5" font-size="10.5" font-weight="700">Spark Streaming &amp; Flink</text>
+              </g>
+
+              <!-- Query & Viz destination -->
+              <g class="dg-svg-node" data-group="all" data-info="<strong>Amazon OpenSearch Service:</strong> Managed domains and Serverless collections supporting direct federated queries over S3 &amp; CloudWatch Logs.">
+                <rect x="686" y="74" width="146" height="58" rx="11" fill="#06302a" stroke="#34d399" stroke-width="1.8" />
+                <text x="759" y="100" text-anchor="middle" fill="#ecfdf5" font-size="11" font-weight="800">OpenSearch Service</text>
+                <text x="759" y="117" text-anchor="middle" fill="#6ee7b7" font-size="9.2">Domain / Serverless</text>
+              </g>
+              <g class="dg-svg-node" data-group="all" data-info="<strong>OpenSearch Dashboards UI Applications:</strong> Unified user-defined workspaces combining domains, collections, S3, and CloudWatch Logs.">
+                <rect x="686" y="152" width="146" height="58" rx="11" fill="#0d2a3d" stroke="#38bdf8" stroke-width="1.6" />
+                <text x="759" y="177" text-anchor="middle" fill="#f0f9ff" font-size="10.8" font-weight="800">OpenSearch Dashboards</text>
+                <text x="759" y="194" text-anchor="middle" fill="#7dd3fc" font-size="9.2">UI Workspaces + S3/CW</text>
+              </g>
+            </svg>
+          </div>
+          <div class="dg-footer">
+            <div class="dg-caption" id="ch3-int-caption">
+              Click any AWS/OSS tool above to spotlight its pipeline stage from <strong>Figure 3.2</strong>: Collection &rarr; Buffering &rarr; Transformation &rarr; Query &amp; Visualization.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card-3d-wrap">
+        <div class="card-3d">
+          <h3>Core Service Capabilities (pp. 49–50)</h3>
+          <ul>
+            <li><span class="highlight">Managed Ops:</span> Automated patching, updates, 24&times;7 monitoring &amp; self-healing, plus CloudWatch metrics &amp; CloudWatch Logs auditing.</li>
+            <li><span class="highlight">Security &amp; Compliance:</span> VPC isolation, IAM AuthN, fine-grained RBAC down to <strong>field level</strong> (managed) or account-level policies (serverless), encryption at rest &amp; in transit, SOC / PCI DSS / HIPAA.</li>
+            <li><span class="highlight-green">Resiliency:</span> Multi-AZ deployments with up to <strong>four nines (99.99%) SLA</strong>; hourly snapshots retained for 2 weeks + manual S3 snapshots.</li>
+            <li><span class="highlight-green">Direct Zero-ETL Queries:</span> Query data sitting in <strong>Amazon S3</strong> &amp; <strong>CloudWatch Logs</strong> directly via OpenSearch Dashboards UI Workspaces.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card-3d-wrap">
+        <div class="card-3d">
+          <h3>4 Ways to Provision Domains (pp. 50–51)</h3>
+          <p>Select EC2 instance types per node role and deploy via:</p>
+          <ul>
+            <li><span class="highlight">AWS Management Console:</span> Visual guided domain setup.</li>
+            <li><span class="highlight">Infrastructure as Code (IaC):</span> AWS <strong>CDK</strong>, <strong>CloudFormation</strong>, or <strong>Terraform</strong>.</li>
+            <li><span class="highlight">AWS CLI:</span> Scriptable terminal automation.</li>
+            <li><span class="highlight">AWS SDKs:</span> Programmatic domain lifecycle control.</li>
+          </ul>
+          <div class="callout-warn">
+            <strong>Version Note (June 2025, p. 51):</strong> Managed clusters support <strong>OpenSearch 2.19</strong>, adding features like the <em>ML inferencing search request extension</em> (passing extra input fields outside search queries).
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: RIGHTSIZING, SCALING & ISM -->
+  <section class="section" id="sec-sizing">
+    <div class="section-banner">2. Rightsizing, Scaling, Snapshots &amp; ISM Tiering (pp. 51–55)</div>
+
+    <div class="card-3d-wrap" style="margin-bottom: 20px;">
+      <div class="card-3d">
+        <h3>Interactive Rightsizing Calculator &amp; Scaling Trade-offs (pp. 51–53)</h3>
+        <div class="dg-theater">
+          <div class="dg-header">
+            <div class="dg-title-group">
+              <span class="dg-badge dg-live">Live Formula</span>
+              <span class="dg-heading">OpenSearch Domain Rightsizing Estimator</span>
+            </div>
+            <div class="dg-toolbar">
+              <button class="dg-btn is-active" type="button" data-ch3-wl="search">Search (30 GB/shard)</button>
+              <button class="dg-btn" type="button" data-ch3-wl="timeseries">Time-Series (50 GB/shard)</button>
+            </div>
+          </div>
+          <div class="dg-calc-grid">
+            <div class="dg-sliders">
+              <div class="dg-slider-row">
+                <div class="dg-slider-head"><span>Raw Data Volume</span><strong id="ch3-lbl-raw">100 GB</strong></div>
+                <input type="range" id="ch3-calc-raw" min="10" max="1000" step="10" value="100" />
+              </div>
+              <div class="dg-slider-row">
+                <div class="dg-slider-head"><span>Index Overhead (-30% to +30%, conservative +30%)</span><strong id="ch3-lbl-ov">+30%</strong></div>
+                <input type="range" id="ch3-calc-ov" min="-30" max="30" step="5" value="30" />
+              </div>
+              <div class="dg-slider-row">
+                <div class="dg-slider-head"><span>Number of Replicas</span><strong id="ch3-lbl-rep">1</strong></div>
+                <input type="range" id="ch3-calc-rep" min="0" max="3" step="1" value="1" />
+              </div>
+            </div>
+            <div class="dg-calc-out">
+              <div class="dg-formula" id="ch3-formula-out">(100 GB + +30 GB) &times; (1 + 1) &times; 1.25 = <strong>325 GB</strong></div>
+              <div class="dg-stat-grid">
+                <div class="dg-stat-box">
+                  <div class="val" id="ch3-res-total">325 GB</div>
+                  <div class="lbl">Total Storage (+25% free buffer)</div>
+                </div>
+                <div class="dg-stat-box">
+                  <div class="val" id="ch3-res-shards" style="color:#38bdf8;">5P / 10 Total</div>
+                  <div class="lbl">Target Primaries &amp; Active Shards</div>
+                </div>
+                <div class="dg-stat-box">
+                  <div class="val" id="ch3-res-cpu" style="color:#fbbf24;">15 vCPUs</div>
+                  <div class="lbl">1.5 vCPU &times; Active Shards</div>
+                </div>
+                <div class="dg-stat-box">
+                  <div class="val" id="ch3-res-heap" style="color:#a5b4fc;">32 GB / node</div>
+                  <div class="lbl">JVM Heap (capped &le; 32 GB)</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div style="padding: 12px 16px; border-top: 1px solid rgba(56,189,248,0.14); background: rgba(7,12,24,0.8);">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+              <strong style="font-size:0.84rem; color:#fff;">Scaling Strategy Visualizer:</strong>
+              <div class="dg-toolbar">
+                <button class="dg-btn is-warn" type="button" id="ch3-scale-v">Vertical (Resize Nodes)</button>
+                <button class="dg-btn is-emerald is-active" type="button" id="ch3-scale-h">Horizontal (Add Nodes)</button>
+              </div>
+            </div>
+            <div id="ch3-scale-out"></div>
+          </div>
+        </div>
+        <p style="margin-top:10px; font-size:0.85rem; color:#94a3b8;">
+          <em>Note:</em> Open-source OpenSearch defaults to <strong>1 primary shard</strong> per new index; managed clusters default to <strong>5 primary shards</strong> (p. 52). Full deep dive in Chapter 14.
+        </p>
+      </div>
+    </div>
+
+    <div class="card-3d-wrap" style="margin-bottom: 20px;">
+      <div class="card-3d">
+        <h3>Animated ISM Storage Lifecycle Conveyor (Fig. 3.3, pp. 53–55)</h3>
+        <div class="dg-theater">
+          <div class="dg-header">
+            <div class="dg-title-group">
+              <span class="dg-badge dg-live">Live Conveyor</span>
+              <span class="dg-heading">Hot &rarr; UltraWarm &rarr; Cold Storage (S3) &rarr; Delete</span>
+            </div>
+            <div class="dg-toolbar">
+              <button class="dg-btn is-warn" type="button" id="ch3-ism-roll">Trigger Rollover</button>
+              <button class="dg-btn" type="button" id="ch3-ism-pause">Pause</button>
+            </div>
+          </div>
+          <div class="dg-svg-wrap">
+            <svg id="ch3-ism-svg" viewBox="0 0 820 206" role="img" aria-label="Animated ISM storage lifecycle conveyor">
+              <!-- Temperature Gradient Conveyor Track -->
+              <defs>
+                <linearGradient id="ismGrad" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#f97316" stop-opacity="0.32" />
+                  <stop offset="42%" stop-color="#14b8a6" stop-opacity="0.28" />
+                  <stop offset="76%" stop-color="#38bdf8" stop-opacity="0.25" />
+                  <stop offset="100%" stop-color="#f87171" stop-opacity="0.25" />
+                </linearGradient>
+              </defs>
+
+              <!-- Stage lanes -->
+              <rect x="26" y="42" width="230" height="132" rx="14" fill="rgba(249,115,22,0.08)" stroke="rgba(249,115,22,0.45)" />
+              <rect x="272" y="42" width="194" height="132" rx="14" fill="rgba(20,184,166,0.08)" stroke="rgba(20,184,166,0.45)" />
+              <rect x="482" y="42" width="194" height="132" rx="14" fill="rgba(56,189,248,0.08)" stroke="rgba(56,189,248,0.45)" />
+              <rect x="692" y="42" width="102" height="132" rx="14" fill="rgba(248,113,113,0.08)" stroke="rgba(248,113,113,0.45)" />
+
+              <text x="141" y="64" text-anchor="middle" fill="#fdba74" font-size="11" font-weight="800">1–2. INGEST &amp; HOT NODES</text>
+              <text x="141" y="80" text-anchor="middle" fill="#cbd5e1" font-size="9">Fast SSD/EBS · Rollover @ 40gb / 10d</text>
+
+              <text x="369" y="64" text-anchor="middle" fill="#5eead4" font-size="11" font-weight="800">3. ULTRAWARM NODES</text>
+              <text x="369" y="80" text-anchor="middle" fill="#cbd5e1" font-size="9">S3-backed · Low-cost read-only</text>
+
+              <text x="579" y="64" text-anchor="middle" fill="#7dd3fc" font-size="11" font-weight="800">4. COLD STORAGE (S3)</text>
+              <text x="579" y="80" text-anchor="middle" fill="#cbd5e1" font-size="9">Detached indices · Lowest cost</text>
+
+              <text x="743" y="64" text-anchor="middle" fill="#fca5a5" font-size="11" font-weight="800">5. DELETE</text>
+              <text x="743" y="80" text-anchor="middle" fill="#cbd5e1" font-size="9">End retention</text>
+
+              <!-- Conveyor belt bar -->
+              <rect x="34" y="108" width="752" height="28" rx="14" fill="url(#ismGrad)" stroke="rgba(255,255,255,0.12)" />
+
+              <!-- Moving index blocks injected by JS -->
+              <g id="ch3-ism-blocks"></g>
+
+              <!-- Speed vs Cost footer arrow -->
+              <text x="34" y="196" fill="#fdba74" font-size="10" font-weight="700">⚡ Highest Speed / Higher Cost</text>
+              <text x="786" y="196" text-anchor="end" fill="#7dd3fc" font-size="10" font-weight="700">💰 Lowest Cost / Long-Term Compliance &rarr;</text>
+            </svg>
+          </div>
+          <div class="dg-footer">
+            <div class="dg-caption" id="ch3-ism-caption">
+              <strong>ISM Automation:</strong> When <code>logs-*</code> hits <code>"min_size": "40gb"</code> (or <code>"min_index_age": "10d"</code>), OpenSearch creates a fresh write index. <em>Previous index is not auto-marked read-only—set it read-only explicitly!</em>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card-3d-wrap">
+        <div class="card-3d">
+          <h3>Verbatim ISM Rollover Policy JSON (pp. 54–55)</h3>
+          <pre><button class="copy-btn" onclick="copyCode(this)">Copy</button>{ "policy":
+  { "policy_id": "rollover_policy",
+    "default_state": "rollover",
+    "states": [ {
+      "name": "rollover",
+      "actions": [ {
+        "rollover": { "min_size": "40gb" }
+      } ],
+      "transitions": []
+    } ],
+    "ism_template": {
+      "index_patterns": [ "logs-*" ],
+      "priority": 0,
+      "last_updated_time": 1627132417234
+    }
+  }
+}</pre>
+          <p style="margin-top:8px; font-size:0.84rem;">Swap <code>"min_size": "40gb"</code> for <code>"min_index_age": "10d"</code> to roll over on a time schedule.</p>
+        </div>
+      </div>
+
+      <div class="card-3d-wrap">
+        <div class="card-3d">
+          <h3>Snapshots &amp; Storage Tiers (p. 53)</h3>
+          <ul>
+            <li><span class="highlight">Manual Snapshots:</span> User-initiated on-demand or scheduled backups of cluster data &amp; metadata stored in your <strong>Amazon S3</strong> bucket.</li>
+            <li><span class="highlight">Automated Snapshots:</span> Hourly, daily, or weekly snapshots with service-managed creation, retention, and deletion lifecycle.</li>
+            <li><span class="highlight-green">EBS Storage:</span> Built-in redundancy &amp; fault tolerance; size during domain creation or resize later.</li>
+            <li><span class="highlight-green">UltraWarm Storage:</span> S3-backed tier slashing cost vs. EBS/on-instance SSDs while remaining queryable for compliance &amp; analytics.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: OPEN-SEARCH SERVERLESS -->
+  <section class="section" id="sec-serverless">
+    <div class="section-banner">3. Amazon OpenSearch Serverless &amp; OCUs (pp. 55–57)</div>
+
+    <div class="card-3d-wrap" style="margin-bottom: 20px;">
+      <div class="card-3d">
+        <h3>3D Decoupled Serverless Architecture &amp; OCU Autoscaler (Fig. 3.4)</h3>
+        <p>Collections group one or more indices by workload (<strong>time series</strong>, <strong>full-text search</strong>, or <strong>vector search</strong>), completely decoupling <strong>S3 storage</strong> from elastic <strong>OpenSearch Compute Units (OCUs)</strong>.</p>
+
+        <div class="dg-theater">
+          <div class="dg-header">
+            <div class="dg-title-group">
+              <span class="dg-badge dg-3d">3D Orbit</span>
+              <span class="dg-badge dg-live">Autoscale Sim</span>
+              <span class="dg-heading">Decoupled Indexing &amp; Search OCU Pools</span>
+            </div>
+            <div class="dg-toolbar">
+              <button class="dg-btn is-active" type="button" data-sl-mode="idle">Idle (4 OCUs)</button>
+              <button class="dg-btn is-warn" type="button" data-sl-mode="ingest">Ingest Burst</button>
+              <button class="dg-btn" type="button" data-sl-mode="search">Search Spike</button>
+              <button class="dg-btn is-danger" type="button" data-sl-mode="surge">Dual Surge</button>
+              <button class="dg-btn" type="button" id="ch3-sl-red">Redundancy: ON (Full OCUs)</button>
+              <button class="dg-btn" type="button" id="ch3-sl-reset">Reset View</button>
+            </div>
+          </div>
+          <div class="dg-stage dg-stage-3d">
+            <div class="dg-hud">
+              <span class="dg-metric is-warn">Indexing:<strong id="ch3-sl-idx">2 OCU</strong></span>
+              <span class="dg-metric">Search:<strong id="ch3-sl-src">2 OCU</strong></span>
+              <span class="dg-metric is-green">Total:<strong id="ch3-sl-tot">4 OCU (HA)</strong></span>
+            </div>
+            <canvas id="ch3-sl-canvas" aria-label="Interactive 3D Amazon OpenSearch Serverless OCU scaling diagram"></canvas>
+            <span class="dg-orbit-hint">Drag to orbit 360° · Watch compute scale independently</span>
+          </div>
+          <div class="dg-footer">
+            <div class="dg-caption" id="ch3-sl-caption">
+              <strong>Default Baseline:</strong> First collection deploys <strong>4 OCUs</strong> (2 Indexing + 2 Search; each = <code>1 vCPU · 6 GB RAM · 120 GB</code>). Disable redundancy for <strong>4 half-OCUs</strong> to cut cost!
+            </div>
+            <div class="dg-legend">
+              <span class="dg-legend-item"><i class="dg-dot" style="background:#f97316;"></i>Indexing OCUs</span>
+              <span class="dg-legend-item"><i class="dg-dot" style="background:#38bdf8;"></i>Search OCUs</span>
+              <span class="dg-legend-item"><i class="dg-dot" style="background:#34d399;"></i>Shared S3</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card-3d-wrap">
+        <div class="card-3d">
+          <h3>OCU Spec, Sharing &amp; Billing (p. 56)</h3>
+          <ul>
+            <li><span class="highlight">1 OCU =</span> <strong>1 vCPU</strong> + <strong>6 GB RAM</strong> + <strong>120 GB storage</strong>.</li>
+            <li><span class="highlight">Shared Pool:</span> All collections in an account share OCUs when using the <strong>same encryption key</strong>.</li>
+            <li><span class="highlight-green">Minimum Footprint:</span> Deploys <strong>4 OCUs</strong> by default on first collection; disable redundancy to drop to <strong>4 half-OCUs</strong> (2 OCU equiv.).</li>
+            <li><span class="highlight-warn">Pay-Per-Use Billing:</span> Billed hourly for <strong>OCUs consumed</strong> + <strong>Amazon S3 storage</strong> + <strong>outbound data transfer</strong>.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card-3d-wrap">
+        <div class="card-3d">
+          <h3>5-Step Collection Creation &amp; Capacity Controls (p. 57)</h3>
+          <ol>
+            <li>Open OpenSearch Service console &rarr; <strong>Serverless</strong> (left nav).</li>
+            <li>Click <strong>Create collection</strong> and enter a name.</li>
+            <li>Choose <strong>collection type</strong> (determines storage, APIs &amp; features), <strong>redundancy</strong>, and <strong>security config</strong>.</li>
+            <li>Review &amp; create &mdash; then modify, tag, monitor (CloudWatch), or delete when idle.</li>
+            <li>Set <strong>Max OCUs</strong> under <code>Serverless &gt; Dashboard &gt; Capacity Management</code> (AWS also enforces per-collection &amp; regional hard limits).</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: INGEST, SECURITY, SUPPORTED OPS & MONITORING -->
+  <section class="section" id="sec-security">
+    <div class="section-banner">4. Ingestion, Security Policies, Supported Ops &amp; Monitoring (pp. 57–61)</div>
+
+    <div class="grid-2" style="margin-bottom: 20px;">
+      <div class="card-3d-wrap">
+        <div class="card-3d">
+          <h3>5 Ways to Ingest into Serverless (pp. 57–58)</h3>
+          <ul>
+            <li><span class="highlight">OpenSearch APIs:</span> Direct HTTP or language client libraries.</li>
+            <li><span class="highlight">Amazon OpenSearch Ingestion:</span> Serverless pipeline powered by <strong>Data Prepper</strong> (filter, enrich, transform, normalize, aggregate).</li>
+            <li><span class="highlight">AWS Lambda:</span> Event-triggered indexing from S3 or Kinesis streams.</li>
+            <li><span class="highlight">AWS Glue:</span> Serverless ETL supporting <strong>Python</strong> &amp; <strong>Spark (Scala)</strong>.</li>
+            <li><span class="highlight">Amazon Data Firehose:</span> Capture &amp; load CloudWatch Logs or S3 streams automatically.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card-3d-wrap">
+        <div class="card-3d">
+          <h3>Multi-Faceted Serverless Security (pp. 58–59)</h3>
+          <ul>
+            <li><span class="highlight">Data Access Policies:</span> IAM identities &rarr; collection/index permissions.</li>
+            <li><span class="highlight">Encryption Policies:</span> <strong>AES-256 at rest</strong> via AWS-owned or customer-managed <strong>AWS KMS</strong> keys.</li>
+            <li><span class="highlight">Network Policies:</span> Public or <strong>service-managed VPC endpoint (ENI)</strong> over <strong>PrivateLink TLS 1.2+</strong> (<code>ConnectionTimeout</code>), stateful 5-tuple Security Groups + stateless subnet NACLs.</li>
+            <li><span class="highlight-green">CloudTrail Audit Logging:</span> Immutable JSON events (<code>requestParameters</code>, <code>userIdentity</code>, <code>responseElements</code>) delivered to S3.</li>
+            <li><span class="highlight-green">Live CVE Patching:</span> Transparently applied with <strong>zero maintenance windows</strong>.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card-3d-wrap">
+        <div class="card-3d">
+          <h3>Supported Ops &amp; Plugins (pp. 59–60)</h3>
+          <ul>
+            <li><span class="highlight">Search:</span> Full-text, structured, relevance ranking, aggregations, plus <strong>exact, approximate &amp; hybrid vector search</strong>.</li>
+            <li><span class="highlight">Ingestion &amp; Mgmt:</span> Single &amp; <code>_bulk</code> indexing, create/update/delete, reindex/migrate, aliases, rollover &amp; lifecycle, collection stats.</li>
+            <li><span class="highlight">Security:</span> Collection &amp; index-level access, CMK encryption, in-flight TLS.</li>
+            <li><span class="highlight-green">Plugins:</span> <strong>OpenSearch Dashboards</strong>, <strong>PPL</strong>, and <strong>SQL</strong>.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card-3d-wrap">
+        <div class="card-3d">
+          <h3>Monitoring &amp; Observability Stack (pp. 60–61)</h3>
+          <ul>
+            <li><span class="highlight">Amazon CloudWatch Metrics:</span> Searchable document count, indexing rate/success/latency, search rate/success/latency, and <strong>Search vs. Indexing OCUs consumed</strong>.</li>
+            <li><span class="highlight">AWS CloudTrail:</span> Captures every service-API action (who deleted a collection, timestamp, source IP).</li>
+            <li><span class="highlight">Amazon EventBridge:</span> Emits threshold &amp; critical-event triggers for automated downstream workflows and alerts.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5: DECISION MATRIX & HOSTING PARTNERS -->
+  <section class="section" id="sec-decide">
+    <div class="section-banner">5. Managed vs. Serverless &amp; OpenSearch Hosting Partners (pp. 61–62)</div>
+
+    <div class="card-3d-wrap" style="margin-bottom: 20px;">
+      <div class="card-3d">
+        <h3>Managed Clusters vs. Serverless Decision Matrix</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Dimension</th>
+              <th>Managed Clusters (Domain)</th>
+              <th>OpenSearch Serverless (Collection)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Infra &amp; Control</strong></td>
+              <td>Choose EC2 types, AZs, shard/index strategy &amp; plugins</td>
+              <td>Fully abstracted; AWS auto-scales OCUs</td>
+            </tr>
+            <tr>
+              <td><strong>Best Workload</strong></td>
+              <td>Steady traffic (e-commerce catalog, high-volume logging)</td>
+              <td>Intermittent / bursty (IoT, event-driven, startups, healthcare)</td>
+            </tr>
+            <tr>
+              <td><strong>Storage Tiering</strong></td>
+              <td>Manual EBS + ISM + UltraWarm + Cold Storage (S3)</td>
+              <td>All data in S3; automatic tiering</td>
+            </tr>
+            <tr>
+              <td><strong>Versions &amp; Access</strong></td>
+              <td>Many OpenSearch versions (e.g., 2.19); field-level RBAC</td>
+              <td>Managed core engine; collection/index data access policies</td>
+            </tr>
+            <tr>
+              <td><strong>GenAI / Pricing</strong></td>
+              <td>Dedicated EC2 + EBS + snapshots (predictable steady cost)</td>
+              <td>Hourly OCUs + S3 + egress; native <strong>Amazon Bedrock KB</strong></td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h4 style="margin:18px 0 8px; font-size:0.94rem; color:#7dd3fc;">Interactive Workload Recommender (Pick a Scenario)</h4>
+        <div class="dg-quiz-pills">
+          <button class="dg-btn is-active" type="button" data-rec-wl="ecommerce">E-Commerce Catalog</button>
+          <button class="dg-btn" type="button" data-rec-wl="logs">50 TB/day Time-Series Logs</button>
+          <button class="dg-btn" type="button" data-rec-wl="iot">Bursty IoT / Startup</button>
+          <button class="dg-btn" type="button" data-rec-wl="rag">Bedrock GenAI RAG</button>
+          <button class="dg-btn" type="button" data-rec-wl="multicloud">Multi-Cloud / K8s</button>
+        </div>
+        <div class="dg-rec-result" id="ch3-rec-out">
+          <strong style="color:#38bdf8;">Recommended: Managed Clusters (OpenSearch Service Domain)</strong><br>
+          Steady predictable traffic benefits from dedicated EC2 resources, deep shard/index tuning, newest OpenSearch versions, and tight latency vs. cost trade-offs.
+        </div>
+      </div>
+    </div>
+
+    <div class="card-3d-wrap">
+      <div class="card-3d">
+        <h3>4 Key OpenSearch Hosting Partners (pp. 61–62)</h3>
+        <div class="grid-2" style="margin-top: 12px;">
+          <div class="partner-card">
+            <span class="partner-tag">OCI Native &amp; AI/ML</span>
+            <h4 style="color:#fff; margin-bottom:6px;">Oracle Cloud Infrastructure (OCI)</h4>
+            <p>Fully managed search, log analysis, Observability &amp; Security Analytics plugins, semantic search &amp; RAG—with fine-grained core, memory &amp; storage provisioning.</p>
+          </div>
+          <div class="partner-card">
+            <span class="partner-tag">Multi-Cloud Control Plane</span>
+            <h4 style="color:#fff; margin-bottom:6px;">Bonsai</h4>
+            <p>Unique multi-cloud architecture across <strong>AWS, GCP &amp; Azure</strong> with proprietary control plane, cross-cloud replication, automated backups, rolling upgrades &amp; sovereignty.</p>
+          </div>
+          <div class="partner-card">
+            <span class="partner-tag">Kubernetes-Powered</span>
+            <h4 style="color:#fff; margin-bottom:6px;">Instaclustr</h4>
+            <p>Kubernetes-orchestrated OpenSearch with dedicated cluster manager, data &amp; client nodes, 24/7 expert monitoring, automated backups &amp; security best practices.</p>
+          </div>
+          <div class="partner-card">
+            <span class="partner-tag">Kubernetes Cloud Data</span>
+            <h4 style="color:#fff; margin-bottom:6px;">Aiven</h4>
+            <p>Kubernetes-based platform with dedicated data, cluster manager &amp; ingest roles, HA auto-failover, backup/restore, observability tools &amp; enterprise security.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 6: 3D FLASHCARDS -->
+  <section class="section" id="sec-cards">
+    <div class="section-banner">6. Chapter 3 3D Active-Recall Flashcards (Click to Flip)</div>
+    <div class="flash-grid">
+      <div class="flashcard" onclick="this.classList.toggle('flipped')">
+        <div class="flash-inner">
+          <div class="flash-front">
+            <span class="flash-tag">Rightsizing Math</span>
+            <div class="flash-q">Write the exact Chapter 3 storage sizing formula including headroom buffer.</div>
+            <span class="flash-hint">Click card to flip ↻</span>
+          </div>
+          <div class="flash-back">
+            <span class="flash-tag">Answer</span>
+            <div class="flash-a"><code>(Data Volume + Index Overhead) &times; (1 + Replicas) &times; 1.25</code>. Use <strong>+30%</strong> overhead as a conservative initial estimate (typical range: -30% to +30%).</div>
+            <span class="flash-hint">p. 51</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flashcard" onclick="this.classList.toggle('flipped')">
+        <div class="flash-inner">
+          <div class="flash-front">
+            <span class="flash-tag">Shard &amp; CPU Sizing</span>
+            <div class="flash-q">What target shard sizes and vCPU-per-active-shard ratio does Chapter 3 recommend?</div>
+            <span class="flash-hint">Click card to flip ↻</span>
+          </div>
+          <div class="flash-back">
+            <span class="flash-tag">Answer</span>
+            <div class="flash-a"><strong>30 GB</strong> per shard (search) &amp; <strong>50 GB</strong> (time-series). Deploy <strong>1.5 vCPUs per active shard</strong>, with JVM heap up to <strong>32 GB</strong> + off-heap RAM cache.</div>
+            <span class="flash-hint">p. 52</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flashcard" onclick="this.classList.toggle('flipped')">
+        <div class="flash-inner">
+          <div class="flash-front">
+            <span class="flash-tag">Managed Defaults</span>
+            <div class="flash-q">How does the default primary shard count differ between open-source OpenSearch and managed clusters?</div>
+            <span class="flash-hint">Click card to flip ↻</span>
+          </div>
+          <div class="flash-back">
+            <span class="flash-tag">Answer</span>
+            <div class="flash-a">Open-source OpenSearch defaults to <strong>1 primary shard</strong> per index; Amazon OpenSearch Service managed clusters default to <strong>5 primary shards</strong>.</div>
+            <span class="flash-hint">p. 52</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flashcard" onclick="this.classList.toggle('flipped')">
+        <div class="flash-inner">
+          <div class="flash-front">
+            <span class="flash-tag">ISM Rollover Gotcha</span>
+            <div class="flash-q">When ISM rolls over Index 1 to Index 2, what happens to Index 1's write mode?</div>
+            <span class="flash-hint">Click card to flip ↻</span>
+          </div>
+          <div class="flash-back">
+            <span class="flash-tag">Answer</span>
+            <div class="flash-a">Index 1 is <strong>NOT automatically marked read-only</strong>—you should explicitly set it read-only to prevent stray writes while keeping queries running smoothly.</div>
+            <span class="flash-hint">p. 54</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flashcard" onclick="this.classList.toggle('flipped')">
+        <div class="flash-inner">
+          <div class="flash-front">
+            <span class="flash-tag">Serverless OCU</span>
+            <div class="flash-q">What resources are inside 1 OCU, and how many OCUs launch by default?</div>
+            <span class="flash-hint">Click card to flip ↻</span>
+          </div>
+          <div class="flash-back">
+            <span class="flash-tag">Answer</span>
+            <div class="flash-a"><strong>1 OCU = 1 vCPU, 6 GB RAM, 120 GB storage.</strong> First collection deploys <strong>4 OCUs</strong> by default—or <strong>4 half-OCUs</strong> if redundancy is disabled to save cost.</div>
+            <span class="flash-hint">p. 56</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flashcard" onclick="this.classList.toggle('flipped')">
+        <div class="flash-inner">
+          <div class="flash-front">
+            <span class="flash-tag">Serverless Policies</span>
+            <div class="flash-q">Name the 3 security policy types in Amazon OpenSearch Serverless.</div>
+            <span class="flash-hint">Click card to flip ↻</span>
+          </div>
+          <div class="flash-back">
+            <span class="flash-tag">Answer</span>
+            <div class="flash-a"><strong>Data Access</strong> (IAM &rarr; resources), <strong>Encryption</strong> (AWS-owned or KMS CMK, AES-256), and <strong>Network</strong> (public vs. PrivateLink VPC endpoint ENIs, TLS 1.2+).</div>
+            <span class="flash-hint">p. 58</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flashcard" onclick="this.classList.toggle('flipped')">
+        <div class="flash-inner">
+          <div class="flash-front">
+            <span class="flash-tag">Scaling Trade-off</span>
+            <div class="flash-q">Why is horizontal scaling usually preferred over vertical scaling?</div>
+            <span class="flash-hint">Click card to flip ↻</span>
+          </div>
+          <div class="flash-back">
+            <span class="flash-tag">Answer</span>
+            <div class="flash-a">Vertical scaling packs more data per node, slowing recovery. Horizontal scaling recovers in parallel across nodes and breaks past node-local limits (heap, queues, shards/node).</div>
+            <span class="flash-hint">pp. 52–53</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flashcard" onclick="this.classList.toggle('flipped')">
+        <div class="flash-inner">
+          <div class="flash-front">
+            <span class="flash-tag">Hosting Partners</span>
+            <div class="flash-q">Which partner's standout feature is multi-cloud deployment across AWS, GCP, and Azure?</div>
+            <span class="flash-hint">Click card to flip ↻</span>
+          </div>
+          <div class="flash-back">
+            <span class="flash-tag">Answer</span>
+            <div class="flash-a"><strong>Bonsai</strong> (proprietary multi-cloud control plane). Meanwhile, <strong>Instaclustr</strong> &amp; <strong>Aiven</strong> run on Kubernetes, and <strong>OCI Search</strong> integrates natively with Oracle Cloud.</div>
+            <span class="flash-hint">p. 62</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 7: INTERACTIVE CHAPTER 3 QUIZ -->
+  <section class="section" id="sec-quiz">
+    <div class="section-banner">7. Chapter 3 Interactive Knowledge Check (10 Questions)</div>
+    <div class="card-3d-wrap">
+      <div class="card-3d">
+        <div class="quiz-header">
+          <div>
+            <h3>Chapter 3 Mastery Quiz</h3>
+            <p>Test your mastery of AWS managed domains, rightsizing math, ISM, Serverless OCUs, security &amp; partners.</p>
+          </div>
+          <div style="display: flex; gap: 10px; align-items: center;">
+            <span class="quiz-score" id="quizScore">Score: 0 / 10</span>
+            <button class="btn" onclick="resetQuiz()">Reset Quiz</button>
+          </div>
+        </div>
+        <div id="quizContainer"></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>The Definitive Guide to OpenSearch &middot; Chapter 3 Revision Deck &amp; Quiz</span>
+    <span>
+      <a href="./ch02-installing-and-configuring.html">&larr; Ch 02</a> &middot;
+      <a href="../../../index.html">Bookshelf</a>
+    </span>
+  </footer>
+</div>
+
+<script src="../../../assets/js/diagrams.js"></script>
+<script src="../../../assets/js/ch03-diagrams.js"></script>
+<script>
+  const tabs = document.querySelectorAll('.tab');
+  const sections = document.querySelectorAll('.section');
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.body.classList.remove('study-all');
+      document.getElementById('toggleAllBtn').classList.remove('active');
+      tabs.forEach(t => t.classList.remove('active'));
+      sections.forEach(s => s.classList.remove('active'));
+      tab.classList.add('active');
+      document.getElementById(tab.dataset.target).classList.add('active');
+      window.dispatchEvent(new Event('resize'));
+    });
+  });
+
+  function toggleAllSections() {
+    const isAll = document.body.classList.toggle('study-all');
+    document.getElementById('toggleAllBtn').classList.toggle('active', isAll);
+    if (isAll) {
+      tabs.forEach(t => t.classList.remove('active'));
+    } else {
+      const activeTab = document.querySelector('.tab.active') || tabs[0];
+      tabs.forEach(t => t.classList.remove('active'));
+      activeTab.classList.add('active');
+      sections.forEach(s => s.classList.remove('active'));
+      document.getElementById(activeTab.dataset.target).classList.add('active');
+    }
+    window.dispatchEvent(new Event('resize'));
+  }
+
+  let allFlipped = false;
+  function flipAllCards() {
+    allFlipped = !allFlipped;
+    document.querySelectorAll('.flashcard').forEach(c => {
+      c.classList.toggle('flipped', allFlipped);
+    });
+  }
+
+  document.querySelectorAll('.card-3d').forEach(card => {
+    card.addEventListener('mousemove', (e) => {
+      const rect = card.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width - 0.5;
+      const y = (e.clientY - rect.top) / rect.height - 0.5;
+      card.style.transform = `rotateY(${x * 3}deg) rotateX(${-y * 3}deg)`;
+    });
+    card.addEventListener('mouseleave', () => {
+      card.style.transform = 'rotateY(0deg) rotateX(0deg)';
+    });
+  });
+
+  function copyCode(btn) {
+    const code = btn.parentElement.innerText.replace(/^Copy\s*/, '');
+    navigator.clipboard.writeText(code);
+    btn.textContent = 'Copied!';
+    setTimeout(() => btn.textContent = 'Copy', 1500);
+  }
+
+  const quizData = [
+    {
+      q: "1. Using Chapter 3's conservative rightsizing formula, how much total storage should you budget for 100 GB of raw data with +30% index overhead and 1 replica?",
+      opts: ["260 GB", "325 GB", "200 GB", "450 GB"],
+      ans: 1,
+      exp: "(100 + 30) × (1 + 1) = 260 GB; multiplying by 1.25 for 25% free space yields 325 GB."
+    },
+    {
+      q: "2. What target shard size and CPU ratio does Chapter 3 suggest when sizing search vs. time-series workloads?",
+      opts: [
+        "10 GB search / 20 GB time-series with 4 CPUs per shard",
+        "30 GB search / 50 GB time-series with 1.5 CPUs per active shard",
+        "100 GB search / 100 GB time-series with 0.5 CPUs per shard",
+        "5 GB search / 15 GB time-series with 1 CPU per node"
+      ],
+      ans: 1,
+      exp: "Divide unreplicated storage by 30 GB (search) or 50 GB (time-series) and provision roughly 1.5 vCPUs per active shard."
+    },
+    {
+      q: "3. Why is horizontal scaling often preferred over vertical scaling for OpenSearch Service domains?",
+      opts: [
+        "Vertical scaling disables Amazon S3 snapshots",
+        "Concentrating more data on one node increases recovery time, whereas horizontal scaling distributes recovery in parallel across nodes",
+        "Horizontal scaling eliminates all inter-node network communication",
+        "Vertical scaling cannot resize EBS volumes"
+      ],
+      ans: 1,
+      exp: "Recovery happens in parallel across nodes; bigger single nodes take longer to recover. Adding nodes breaks past node-local limits (heap, queue, shards/node), though it adds slight scatter-gather overhead."
+    },
+    {
+      q: "4. Which node type in a managed OpenSearch Service domain provides S3-backed, lower-cost storage for historical time-series data?",
+      opts: ["Coordinator nodes", "UltraWarm nodes", "Cluster manager nodes", "Ingest nodes"],
+      ans: 1,
+      exp: "UltraWarm nodes store infrequently accessed historical data on Amazon S3 at much lower cost than EBS or on-instance SSDs while keeping it queryable."
+    },
+    {
+      q: "5. In ISM rollover management, what happens immediately after OpenSearch creates Index 2 when Index 1 hits min_size: '40gb'?",
+      opts: [
+        "Index 1 is permanently deleted immediately",
+        "Index 1 is automatically marked read-only by OpenSearch",
+        "Index 1 is NOT auto-marked read-only; it is recommended to set it read-only explicitly",
+        "Index 1 stops accepting search queries"
+      ],
+      ans: 2,
+      exp: "Chapter 3 explicitly warns that the rolled-over index is not automatically set read-only—you should mark it read-only to prevent further writes."
+    },
+    {
+      q: "6. How does Amazon OpenSearch Serverless decouple compute from storage?",
+      opts: [
+        "Uses local EBS volumes paired with fixed EC2 nodes",
+        "Stores all index data in Amazon S3 and independently auto-scales Indexing & Search OCUs",
+        "Requires manual Terraform resize calls on every spike",
+        "Combines indexing and searching onto a single shared cluster manager node"
+      ],
+      ans: 1,
+      exp: "Serverless collections store data in S3 while allocating independent Indexing and Search OCU pools behind an API gateway."
+    },
+    {
+      q: "7. What compute/storage capacity is bundled in 1 OCU, and how can you lower the 4-OCU default baseline?",
+      opts: [
+        "2 vCPU / 16 GB RAM / 500 GB; disable backups",
+        "1 vCPU / 6 GB RAM / 120 GB storage; disable redundancy to drop to four half-OCUs",
+        "4 vCPU / 32 GB RAM / 1 TB; switch to UltraWarm",
+        "1 vCPU / 4 GB RAM / 50 GB; delete the encryption policy"
+      ],
+      ans: 1,
+      exp: "Each OCU provides 1 vCPU, 6 GB RAM, and 120 GB storage. Default is 4 OCUs on your first collection, or 4 half-OCUs when redundancy is disabled."
+    },
+    {
+      q: "8. Which OpenSearch Serverless policy controls PrivateLink VPC endpoints (ENIs), TLS 1.2+, and public vs. private endpoint exposure?",
+      opts: ["Data access policy", "Encryption policy", "Network policy", "ISM rollover policy"],
+      ans: 2,
+      exp: "Network policies govern public vs. VPC endpoint access over PrivateLink TLS 1.2+, alongside stateful 5-tuple security groups and stateless NACLs."
+    },
+    {
+      q: "9. Which AWS service captures OpenSearch Serverless administrative API calls (originating IAM role, timestamp, source IP) for forensic auditing?",
+      opts: ["AWS Glue", "AWS CloudTrail", "Amazon SQS", "Amazon Data Firehose"],
+      ans: 1,
+      exp: "CloudTrail records immutable management-event JSON entries (requestParameters, userIdentity, responseElements) to an S3 bucket for auditing & forensics."
+    },
+    {
+      q: "10. Which OpenSearch hosting partner differentiates itself with a multi-cloud control plane spanning AWS, GCP, and Azure?",
+      opts: ["Oracle OCI Search", "Bonsai", "Instaclustr", "Aiven"],
+      ans: 1,
+      exp: "Bonsai's unique selling point is its multi-cloud architecture across AWS, GCP, and Azure; Instaclustr and Aiven leverage Kubernetes, and OCI offers native Oracle Cloud integration."
+    }
+  ];
+
+  let score = 0;
+  function renderQuiz() {
+    const container = document.getElementById('quizContainer');
+    container.innerHTML = '';
+    score = 0;
+    document.getElementById('quizScore').textContent = `Score: 0 / ${quizData.length}`;
+    quizData.forEach((item, idx) => {
+      const card = document.createElement('div');
+      card.className = 'quiz-item';
+      card.innerHTML = `
+        <div class="quiz-q">${item.q}</div>
+        <div class="quiz-opts" id="opts-${idx}"></div>
+        <div class="quiz-rationale" id="rat-${idx}"></div>
+      `;
+      container.appendChild(card);
+      const optsEl = card.querySelector(`#opts-${idx}`);
+      item.opts.forEach((optText, oIdx) => {
+        const btn = document.createElement('button');
+        btn.className = 'quiz-opt';
+        btn.textContent = optText;
+        btn.onclick = () => selectAnswer(idx, oIdx);
+        optsEl.appendChild(btn);
+      });
+    });
+  }
+
+  function selectAnswer(qIdx, chosenIdx) {
+    const item = quizData[qIdx];
+    const buttons = document.querySelectorAll(`#opts-${qIdx} .quiz-opt`);
+    buttons.forEach((btn, idx) => {
+      btn.disabled = true;
+      if (idx === item.ans) btn.classList.add('correct');
+      else if (idx === chosenIdx) btn.classList.add('wrong');
+    });
+    if (chosenIdx === item.ans) {
+      score++;
+      document.getElementById('quizScore').textContent = `Score: ${score} / ${quizData.length}`;
+    }
+    const rat = document.getElementById(`rat-${qIdx}`);
+    rat.style.display = 'block';
+    rat.innerHTML = `<strong>${chosenIdx === item.ans ? 'Correct!' : 'Review:'}</strong> ${item.exp}`;
+  }
+
+  function resetQuiz() { renderQuiz(); }
+  renderQuiz();
+</script>
+</body>
+</html>

@@ -4,6 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Chapter 1: Overview of OpenSearch — 3D Revision Deck & Quiz</title>
+<link rel="stylesheet" href="../../../assets/css/diagrams.css" />
 <style>
   :root {
     --bg: #070b14;
@@ -140,21 +141,21 @@
 
   .tabs {
     display: flex;
+    flex-wrap: wrap;
     gap: 8px;
-    overflow-x: auto;
-    padding-bottom: 8px;
+    padding-bottom: 4px;
     margin-bottom: 24px;
   }
 
   .tab {
     white-space: nowrap;
-    padding: 10px 16px;
+    padding: 9px 13px;
     border-radius: 12px;
     background: rgba(15, 23, 42, 0.65);
     border: 1px solid rgba(148, 163, 184, 0.18);
     color: var(--muted);
     font-weight: 600;
-    font-size: 0.88rem;
+    font-size: 0.82rem;
     cursor: pointer;
     transition: all 0.2s ease;
   }
@@ -514,7 +515,7 @@
   }
 </style>
 </head>
-<body>
+<body class="study-all">
 <div class="container">
   <header>
     <div>
@@ -528,13 +529,14 @@
     <div class="controls">
       <a class="btn" href="../../../index.html">&larr; Bookshelf</a>
       <a class="btn" href="./ch02-installing-and-configuring.html">Ch 02 &rarr;</a>
-      <button class="btn" id="toggleAllBtn" onclick="toggleAllSections()">View All Sections</button>
+      <a class="btn" href="./ch03-deployment-options.html">Ch 03 &rarr;</a>
+      <button class="btn active" id="toggleAllBtn" onclick="toggleAllSections()">View All Sections</button>
       <button class="btn" onclick="flipAllCards()">Flip All Flashcards</button>
     </div>
   </header>
 
   <nav class="tabs" id="navTabs">
-    <button class="tab active" data-target="sec-arch">1. History & Pipeline</button>
+    <button class="tab" data-target="sec-arch">1. History & Pipeline</button>
     <button class="tab" data-target="sec-caps">2. 4 Core Capabilities</button>
     <button class="tab" data-target="sec-search">3. Lexical vs Semantic vs Hybrid</button>
     <button class="tab" data-target="sec-usecases">4. E-Commerce & Observability</button>
@@ -601,40 +603,88 @@
 
     <div class="card-3d-wrap" style="margin-top: 20px;">
       <div class="card-3d">
-        <h3>Interactive Component Architecture (Click Any Stage)</h3>
-        <div class="pipeline" id="pipelineStages">
-          <div class="pipe-node selected" data-info="<strong>1. Corpus:</strong> Your raw source data—product catalogs, enterprise documents, application logs, or web pages.">
-            <div class="step-num">Stage 1</div>
-            <div class="step-title">Corpus</div>
-            <div class="step-tools">DB / Docs / Web</div>
+        <h3>Animated Component Architecture &amp; Burst Buffer Simulator</h3>
+        <div class="dg-theater">
+          <div class="dg-header">
+            <div class="dg-title-group">
+              <span class="dg-badge dg-live">Animated 2D</span>
+              <span class="dg-heading">5-Stage Search &amp; Ingestion Pipeline</span>
+            </div>
+            <div class="dg-toolbar">
+              <button class="dg-btn is-warn" type="button" id="ch1-burst-btn">Simulate Burst Spike</button>
+              <button class="dg-btn" type="button" id="ch1-pipe-pause">Pause</button>
+            </div>
           </div>
-          <div class="pipe-arrow">→</div>
-          <div class="pipe-node" data-info="<strong>2. Collection Agent / Crawler:</strong> Discovers and extracts raw records. Uses custom ingestion scripts for apps or web crawlers like <em>Apache Nutch</em>.">
-            <div class="step-num">Stage 2</div>
-            <div class="step-title">Collector</div>
-            <div class="step-tools">Custom / Nutch</div>
+          <div class="dg-svg-wrap">
+            <svg id="ch1-pipe-svg" viewBox="0 0 860 176" role="img" aria-label="Animated 5-stage OpenSearch ingestion pipeline">
+              <defs>
+                <filter id="ch1Glow" x="-40%" y="-40%" width="180%" height="180%">
+                  <feGaussianBlur stdDeviation="3" result="b" />
+                  <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
+                </filter>
+              </defs>
+
+              <!-- Connecting paths -->
+              <path id="ch1-p1" d="M 152 94 L 194 94" stroke="rgba(56,189,248,0.5)" stroke-width="2.6" fill="none" />
+              <path id="ch1-p2" d="M 326 94 L 368 94" stroke="rgba(56,189,248,0.5)" stroke-width="2.6" fill="none" />
+              <path id="ch1-p3" d="M 512 94 L 554 94" stroke="rgba(52,211,153,0.55)" stroke-width="2.6" fill="none" />
+              <path id="ch1-p4" d="M 684 94 L 722 94" stroke="rgba(129,140,248,0.55)" stroke-width="2.6" fill="none" />
+
+              <!-- HUD readouts inside SVG -->
+              <text x="16" y="26" fill="#94a3b8" font-size="10" font-weight="700">INGEST RATE: <tspan id="ch1-pipe-rate" fill="#38bdf8">1,200 docs/s</tspan></text>
+              <text x="368" y="26" fill="#94a3b8" font-size="10" font-weight="700">KAFKA / PREPPER QUEUE: <tspan id="ch1-pipe-queue" fill="#34d399">28% buffered</tspan></text>
+
+              <!-- Stage 1 -->
+              <g class="dg-svg-node" data-info="<strong>1. Corpus:</strong> Your raw source data—product catalogs, enterprise documents, application logs, or web pages.">
+                <rect class="stage-ring" x="18" y="52" width="134" height="84" rx="13" fill="rgba(15,23,42,0.95)" stroke="#38bdf8" stroke-width="2.4" />
+                <text x="85" y="74" text-anchor="middle" fill="#38bdf8" font-size="9.5" font-weight="800">STAGE 1</text>
+                <text x="85" y="96" text-anchor="middle" fill="#fff" font-size="13" font-weight="800">Corpus</text>
+                <text x="85" y="116" text-anchor="middle" fill="#94a3b8" font-size="9.5">DB · Docs · Web</text>
+              </g>
+
+              <!-- Stage 2 -->
+              <g class="dg-svg-node" data-info="<strong>2. Collection Agent / Crawler:</strong> Discovers and extracts raw records. Uses custom ingestion scripts for apps or web crawlers like <em>Apache Nutch</em>.">
+                <rect class="stage-ring" x="194" y="52" width="132" height="84" rx="13" fill="rgba(15,23,42,0.95)" stroke="rgba(129,140,248,0.42)" stroke-width="1.4" />
+                <text x="260" y="74" text-anchor="middle" fill="#7dd3fc" font-size="9.5" font-weight="800">STAGE 2</text>
+                <text x="260" y="96" text-anchor="middle" fill="#fff" font-size="13" font-weight="800">Collector</text>
+                <text x="260" y="116" text-anchor="middle" fill="#94a3b8" font-size="9.5">Custom / Nutch</text>
+              </g>
+
+              <!-- Stage 3 with live animated buffer gauge -->
+              <g class="dg-svg-node" data-info="<strong>3. Buffer &amp; Transform:</strong> Decouples spikes, cleans, enriches, and normalizes formats before indexing. Powered by <em>Apache Kafka</em> or <em>OpenSearch Data Prepper</em>.">
+                <rect class="stage-ring" x="368" y="52" width="144" height="84" rx="13" fill="rgba(15,23,42,0.95)" stroke="rgba(129,140,248,0.42)" stroke-width="1.4" />
+                <rect x="484" y="78" width="14" height="42" rx="4" fill="rgba(5,8,17,0.9)" stroke="rgba(52,211,153,0.4)" />
+                <rect id="ch1-buf-fill" x="486" y="106" width="10" height="12" rx="2" fill="#34d399" />
+                <text x="428" y="74" text-anchor="middle" fill="#6ee7b7" font-size="9.5" font-weight="800">STAGE 3</text>
+                <text x="428" y="96" text-anchor="middle" fill="#fff" font-size="12.2" font-weight="800">Buffer / ETL</text>
+                <text x="428" y="116" text-anchor="middle" fill="#94a3b8" font-size="9.2">Kafka / Prepper</text>
+              </g>
+
+              <!-- Stage 4 -->
+              <g class="dg-svg-node" data-info="<strong>4. Delivery:</strong> Pushes normalized JSON payloads into OpenSearch over HTTP/REST APIs (single or <code>_bulk</code> ingestion).">
+                <rect class="stage-ring" x="554" y="52" width="130" height="84" rx="13" fill="rgba(15,23,42,0.95)" stroke="rgba(129,140,248,0.42)" stroke-width="1.4" />
+                <text x="619" y="74" text-anchor="middle" fill="#a5b4fc" font-size="9.5" font-weight="800">STAGE 4</text>
+                <text x="619" y="96" text-anchor="middle" fill="#fff" font-size="13" font-weight="800">Delivery</text>
+                <text x="619" y="116" text-anchor="middle" fill="#94a3b8" font-size="9.5">REST / _bulk</text>
+              </g>
+
+              <!-- Stage 5 -->
+              <g class="dg-svg-node" data-info="<strong>5. OpenSearch (Indexing + Search Modules):</strong> Indexing module builds inverted &amp; vector indices; Search module executes queries, scores relevance (BM25 / k-NN), and returns JSON hits in milliseconds.">
+                <rect class="stage-ring" x="722" y="52" width="122" height="84" rx="13" fill="rgba(10,36,56,0.95)" stroke="rgba(52,211,153,0.6)" stroke-width="1.8" />
+                <text x="783" y="74" text-anchor="middle" fill="#34d399" font-size="9.5" font-weight="800">STAGE 5</text>
+                <text x="783" y="96" text-anchor="middle" fill="#fff" font-size="12.5" font-weight="800">OpenSearch</text>
+                <text x="783" y="116" text-anchor="middle" fill="#bae6fd" font-size="9.2">Index + Search</text>
+              </g>
+
+              <!-- Dynamic packet container -->
+              <g id="ch1-packets"></g>
+            </svg>
           </div>
-          <div class="pipe-arrow">→</div>
-          <div class="pipe-node" data-info="<strong>3. Buffer & Transform:</strong> Decouples spikes, cleans, enriches, and normalizes formats before indexing. Powered by <em>Apache Kafka</em> or <em>OpenSearch Data Prepper</em>.">
-            <div class="step-num">Stage 3</div>
-            <div class="step-title">Buffer / Transform</div>
-            <div class="step-tools">Kafka / Data Prepper</div>
+          <div class="dg-footer">
+            <div class="dg-caption" id="pipeDetail">
+              <strong>1. Corpus:</strong> Your raw source data—product catalogs, enterprise documents, application logs, or web pages. <em>Click any stage or hit Simulate Burst Spike!</em>
+            </div>
           </div>
-          <div class="pipe-arrow">→</div>
-          <div class="pipe-node" data-info="<strong>4. Delivery:</strong> Pushes normalized JSON payloads into OpenSearch over HTTP/REST APIs (single or <code>_bulk</code> ingestion).">
-            <div class="step-num">Stage 4</div>
-            <div class="step-title">Delivery</div>
-            <div class="step-tools">REST API / _bulk</div>
-          </div>
-          <div class="pipe-arrow">→</div>
-          <div class="pipe-node" data-info="<strong>5. OpenSearch (Indexing + Search Modules):</strong> Indexing module builds inverted & vector indices; Search module executes queries, scores relevance (BM25 / k-NN), and returns JSON hits in milliseconds.">
-            <div class="step-num">Stage 5</div>
-            <div class="step-title">OpenSearch</div>
-            <div class="step-tools">Index + Search Engine</div>
-          </div>
-        </div>
-        <div class="pipe-detail" id="pipeDetail">
-          <strong>1. Corpus:</strong> Your raw source data—product catalogs, enterprise documents, application logs, or web pages.
         </div>
       </div>
     </div>
@@ -693,7 +743,7 @@
 
       <div class="card-3d-wrap">
         <div class="card-3d">
-          <h3>Capability 4: Log Analytics & Observability</h3>
+          <h3>Capability 4: Log Analytics &amp; Observability</h3>
           <p>Evolved directly from e-commerce faceted aggregations. Parses semi-structured logs (like a 1995 NASA Apache <code>httpd</code> line) into enriched JSON for real-time time-series analytics:</p>
           <pre>192.168.81.55 - - [01/Jul/1995:00:00:01 -0400] "GET /history/apollo/ HTTP/1.0" 200 6245
    ──(Parse + IP Geo-Enrich)──▶
@@ -705,11 +755,105 @@
         </div>
       </div>
     </div>
+
+    <div class="card-3d-wrap" style="margin-top: 20px;">
+      <div class="card-3d">
+        <h3>Interactive English Text Analyzer &amp; Inverted Index Conveyor</h3>
+        <p>Type any phrase or pick a preset to watch OpenSearch tokenize, strip stop words, stem roots, and populate the inverted index posting list in real time.</p>
+        <div class="dg-theater" id="ch1-analyzer">
+          <div class="dg-header">
+            <div class="dg-title-group">
+              <span class="dg-badge dg-live">Animated Lab</span>
+              <span class="dg-heading">Analyzer Pipeline: Text &rarr; Inverted Index</span>
+            </div>
+            <div class="dg-toolbar">
+              <button class="dg-btn is-active" type="button" data-az-preset="the quick brown fox jumped over the lazy dog">Book Fox Example</button>
+              <button class="dg-btn" type="button" data-az-preset="running shoes for marathon runners">Running Shoes</button>
+              <button class="dg-btn" type="button" data-az-preset="searching floral dresses for a summer party">Floral Dresses</button>
+            </div>
+          </div>
+          <div class="dg-input-row">
+            <input id="ch1-az-input" class="dg-text-input" type="text" value="the quick brown fox jumped over the lazy dog" aria-label="Text to analyze" />
+            <button class="dg-btn is-emerald is-active" type="button" id="ch1-az-run">Analyze &amp; Animate &rarr;</button>
+          </div>
+          <div class="dg-analyzer-grid">
+            <div class="dg-stage-col">
+              <div class="dg-col-head">1. Tokenizer <span class="dg-col-sub">lowercase</span></div>
+              <div class="dg-token-stream" id="ch1-az-tok"></div>
+            </div>
+            <div class="dg-stage-col is-drop">
+              <div class="dg-col-head">2. Stop Words <span class="dg-col-sub">filtered out</span></div>
+              <div class="dg-token-stream" id="ch1-az-stop"></div>
+            </div>
+            <div class="dg-stage-col is-stem">
+              <div class="dg-col-head">3. Stemmer <span class="dg-col-sub">root form</span></div>
+              <div class="dg-token-stream" id="ch1-az-stem"></div>
+            </div>
+            <div class="dg-stage-col">
+              <div class="dg-col-head">4. Inverted Index <span class="dg-col-sub">posting list</span></div>
+              <table class="dg-posting-table">
+                <thead><tr><th>Term</th><th>Matching Docs</th></tr></thead>
+                <tbody id="ch1-az-post"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
   </section>
 
   <!-- SECTION 3: SEARCH PARADIGMS DEEP COMPARISON -->
   <section class="section" id="sec-search">
     <div class="section-banner">3. Lexical vs. Semantic vs. Hybrid Search (pp. 8–11)</div>
+
+    <div class="card-3d-wrap" style="margin-bottom: 20px;">
+      <div class="card-3d">
+        <h3>Interactive 3D Vector Embedding Space &amp; HNSW Explorer</h3>
+        <p>Orbit a live 3D projection of dense embeddings! Compare brute-force <strong>Exact k-NN</strong>, multi-layer <strong>ANN (HNSW)</strong> graph hops, and <strong>Hybrid (BM25 + k-NN)</strong> score fusion.</p>
+        <div class="dg-theater">
+          <div class="dg-header">
+            <div class="dg-title-group">
+              <span class="dg-badge dg-3d">3D Orbit</span>
+              <span class="dg-badge dg-live">Live Search</span>
+              <span class="dg-heading">Embedding Space · Exact vs. HNSW vs. Hybrid</span>
+            </div>
+            <div class="dg-toolbar">
+              <button class="dg-btn is-warn" type="button" data-vec-mode="exact">Exact k-NN</button>
+              <button class="dg-btn is-active" type="button" data-vec-mode="hnsw">ANN (HNSW)</button>
+              <button class="dg-btn is-emerald" type="button" data-vec-mode="hybrid">Hybrid Fuse</button>
+              <button class="dg-btn" type="button" id="ch1-vec-reset">Reset View</button>
+            </div>
+          </div>
+          <div class="dg-input-row">
+            <span style="font-size:0.74rem; color:#94a3b8; font-weight:700;">QUERY:</span>
+            <button class="dg-btn is-active" type="button" data-vec-query="puppy">"loyal young canine"</button>
+            <button class="dg-btn" type="button" data-vec-query="gown">"blue evening gown"</button>
+            <button class="dg-btn is-warn" type="button" data-vec-query="sku">"Eastman 10733LF" (SKU)</button>
+          </div>
+          <div class="dg-stage dg-stage-3d">
+            <div class="dg-hud">
+              <span class="dg-metric is-purple">Algorithm:<strong id="ch1-vec-hud-mode">ANN · HNSW</strong></span>
+              <span class="dg-metric">Scanned:<strong id="ch1-vec-hud-visited">4 / 12 hops</strong></span>
+              <span class="dg-metric is-green">Latency:<strong id="ch1-vec-hud-lat">~4 ms (O(log N))</strong></span>
+            </div>
+            <canvas id="ch1-vec-canvas" aria-label="Interactive 3D vector embedding space and HNSW graph"></canvas>
+            <span class="dg-orbit-hint">Drag to orbit 360° · Click any vector orb</span>
+          </div>
+          <div class="dg-bars" id="ch1-vec-bars"></div>
+          <div class="dg-footer">
+            <div class="dg-caption" id="ch1-vec-caption"></div>
+            <div class="dg-legend">
+              <span class="dg-legend-item"><i class="dg-dot" style="background:#38bdf8;"></i>Animals</span>
+              <span class="dg-legend-item"><i class="dg-dot" style="background:#34d399;"></i>Fashion</span>
+              <span class="dg-legend-item"><i class="dg-dot" style="background:#818cf8;"></i>Buildings</span>
+              <span class="dg-legend-item"><i class="dg-dot" style="background:#fbbf24;"></i>Exact SKU</span>
+              <span class="dg-legend-item"><i class="dg-dot" style="background:#f472b6;"></i>Query Vector</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <div class="card-3d-wrap">
       <div class="card-3d">
         <h3>Engineering Trade-off Matrix</h3>
@@ -800,6 +944,37 @@
             <li><span class="highlight-green">Enterprise Log Giants:</span> Streaming <strong>50 TB to 100 TB/day</strong> of telemetry logs for fraud forensics & SRE observability.</li>
             <li><span class="highlight-green">Conversational & Media:</span> RAG knowledge bases, typo-tolerant catalog search, and personalized recommendations.</li>
           </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="card-3d-wrap" style="margin-top: 20px;">
+      <div class="card-3d">
+        <h3>Live Log-to-Insight Streaming Visualizer (NASA 1995 Apache Logs)</h3>
+        <p>Watch raw unstructured log lines get parsed into structured JSON fields, enriched with geo tags, and aggregated into real-time dashboard metrics.</p>
+        <div class="dg-theater">
+          <div class="dg-header">
+            <div class="dg-title-group">
+              <span class="dg-badge dg-live">Streaming</span>
+              <span class="dg-heading">Parse &rarr; Enrich &rarr; Aggregate &rarr; Alert</span>
+            </div>
+            <div class="dg-toolbar">
+              <button class="dg-btn is-danger" type="button" id="ch1-log-spike">Inject 4xx/5xx Spike</button>
+              <button class="dg-btn" type="button" id="ch1-log-toggle">Pause Stream</button>
+            </div>
+          </div>
+          <div class="dg-log-split">
+            <div class="dg-log-feed" id="ch1-log-feed" aria-live="polite"></div>
+            <div class="dg-dash-panel">
+              <div style="font-size:0.74rem; font-weight:800; color:#7dd3fc; text-transform:uppercase; letter-spacing:0.06em;">Real-Time Request Histogram</div>
+              <div class="dg-hist" id="ch1-log-hist"></div>
+              <div class="dg-kpi-row">
+                <div class="dg-kpi"><div class="dg-kpi-val" id="ch1-kpi-total">1,420</div><div class="dg-kpi-lbl">Total Logs</div></div>
+                <div class="dg-kpi"><div class="dg-kpi-val" id="ch1-kpi-err" style="color:#fbbf24;">3.0%</div><div class="dg-kpi-lbl">Error Rate</div></div>
+                <div class="dg-kpi"><div class="dg-kpi-val" id="ch1-kpi-bytes" style="color:#34d399;">13.0 KB</div><div class="dg-kpi-lbl">Avg Bytes</div></div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -1000,6 +1175,8 @@
   </footer>
 </div>
 
+<script src="../../../assets/js/diagrams.js"></script>
+<script src="../../../assets/js/ch01-diagrams.js"></script>
 <script>
   // Tab switching
   const tabs = document.querySelectorAll('.tab');
@@ -1012,6 +1189,7 @@
       sections.forEach(s => s.classList.remove('active'));
       tab.classList.add('active');
       document.getElementById(tab.dataset.target).classList.add('active');
+      window.dispatchEvent(new Event('resize'));
     });
   });
 
@@ -1019,11 +1197,16 @@
   function toggleAllSections() {
     const isAll = document.body.classList.toggle('study-all');
     document.getElementById('toggleAllBtn').classList.toggle('active', isAll);
-    if (!isAll) {
+    if (isAll) {
+      tabs.forEach(t => t.classList.remove('active'));
+    } else {
       const activeTab = document.querySelector('.tab.active') || tabs[0];
+      tabs.forEach(t => t.classList.remove('active'));
+      activeTab.classList.add('active');
       sections.forEach(s => s.classList.remove('active'));
       document.getElementById(activeTab.dataset.target).classList.add('active');
     }
+    window.dispatchEvent(new Event('resize'));
   }
 
   // Flip all flashcards

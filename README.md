@@ -16,8 +16,15 @@ tech-books-lab/
 ├── README.md
 ├── .gitignore
 ├── assets/
-│   ├── css/theme.css                 # Shared responsive light/dark styling
-│   └── js/main.js                    # Theme toggle, breadcrumbs, copy & quiz helpers
+│   ├── css/
+│   │   ├── theme.css                 # Shared responsive light/dark styling
+│   │   └── diagrams.css              # Interactive 2D/3D diagram theater styling
+│   └── js/
+│       ├── main.js                   # Theme toggle, breadcrumbs, copy & quiz helpers
+│       ├── diagrams.js               # Zero-dependency 3D orbit canvas & SVG animation engine
+│       ├── ch01-diagrams.js          # Chapter 1 animated 2D/3D diagrams
+│       ├── ch02-diagrams.js          # Chapter 2 animated 2D/3D diagrams
+│       └── ch03-diagrams.js          # Chapter 3 animated 2D/3D diagrams
 ├── scripts/
 │   ├── new-book.sh                   # Scaffold a new book folder
 │   └── new-chapter.sh                # Scaffold a chapter summary, exercise, and quiz
@@ -27,7 +34,8 @@ tech-books-lab/
         ├── docker-compose.yml
         ├── summaries/
         │   ├── index.html
-        │   └── ch02-installing-and-configuring.html
+        │   ├── ch02-installing-and-configuring.html
+        │   └── ch03-deployment-options.html
         └── exercises/
             └── ch01-setup/
                 ├── README.md
